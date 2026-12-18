@@ -16,11 +16,11 @@ QShell 是一款面向工程师与运维人员的 Windows 桌面终端工作台�
 
 ## 下载
 
-前往 **[Releases](../../releases/latest)** 下载最新版本（当前 v1.5.9）：
+前往 **[Releases](../../releases/latest)** 下载最新版本（当前 v1.5.10）：
 
 | 文件 | 说明 |
 |---|---|
-| `QShell-Setup-v1.5.9.exe` | Windows 图形安装程序（按用户安装，无需管理员权限，支持应用内在线更新） |
+| `QShell-Setup-v1.5.10.exe` | Windows 图形安装程序（按用户安装，无需管理员权限，支持应用内在线更新） |
 | `QShell.exe` | Windows 便携版，下载即用 |
 | `serialcal.exe` | 串口帧格式 / 波特率校准工具（Windows，配合 RS232 / 串口设备使用） |
 | `SHA256SUMS.txt` | 以上 Windows 文件的 SHA-256 校验值 |
@@ -33,6 +33,7 @@ QShell 是一款面向工程师与运维人员的 Windows 桌面终端工作台�
 
 ### 会话与终端
 - 协议：SSH、Telnet、RLogin、串口（RS232 / USB 转串口）、本地终端（PowerShell / CMD / WSL / Git Bash）、AWS SSM。
+- SSH 算法全面兼容：现代算法优先、老旧算法兜底（含 `aes*-cbc`、`3des-cbc`、`cast128-cbc`、`blowfish-cbc`、`arcfour`、`hmac-md5`、`hmac-ripemd160`、`diffie-hellman-group1-sha1`、`group14-sha1`、`ssh-rsa`、`ssh-dss` 等），老服务器 / 交换机 / 路由器同样能连。
 - 多标签页、最多 4 窗格分屏、广播输入、标签拖拽排序 / 重命名 / 颜色标记、顶部分组栏、启动恢复上次标签页。
 - 256 色 / 真彩色、可调字体与编码、搜索、会话日志、快速命令栏、快捷键与宏录制回放。
 - 关键字高亮规则、可点击 URL、多行粘贴确认、锁定终端、断线自动重连。
@@ -77,6 +78,14 @@ QShell 是一款面向工程师与运维人员的 Windows 桌面终端工作台�
 - 在应用内「帮助 → 授权管理…」输入授权码即可激活，激活后立即生效。
 
 ## 更新日志
+### v1.5.10
+- **SSH 算法全面兼容**：与 Xshell 一样尽量不做算法限制，现代算法优先、老旧算法兜底，可连接只支持老算法或老主机密钥的服务器、交换机与路由器。
+  - 密钥交换：`mlkem768x25519-sha256`、`curve25519-sha256`、`ecdh-sha2-nistp256/384/521`、`diffie-hellman-group-exchange-sha256` / `sha1`、`group18/16/15-sha512`、`group14-sha256` / `sha1`、`group1-sha1`。
+  - 加密：`chacha20-poly1305`、`aes128/256-gcm`、`aes128/192/256-ctr`、`aes128/192/256-cbc`、`rijndael-cbc@lysator.liu.se`、`3des-cbc`、`cast128-cbc`、`blowfish-cbc`、`arcfour` / `arcfour128` / `arcfour256`。
+  - MAC：`hmac-sha2-256/512(-etm)`、`hmac-sha1(-etm)`、`hmac-sha1-96`、`hmac-md5`、`hmac-md5-96`、`hmac-ripemd160(@openssh.com)`。
+  - 主机密钥：`ssh-ed25519`、`ecdsa-sha2-*`、`rsa-sha2-256/512`、`ssh-rsa`、`ssh-dss` 以及证书与 ML-DSA 类型。
+- 握手没有共同算法时，错误提示直接列出服务器提供的算法名。
+
 ### v1.5.9
 - **SFTP 远程文件编辑**：在 SFTP 面板选中远程文件，点工具栏的「编辑」按钮 → 用系统默认编辑器打开 → 保存后自动上传回远端原路径，右下角提示「已保存并上传到远端」并刷新远程列表，可连续多次保存。
 - **自定义快捷键**：设置 → 快捷键 可对 25 个常用操作逐项录制新组合键（支持 Ctrl / Alt / Shift、功能键与字母数字等），按 Backspace / Delete 禁用，一键恢复默认；冲突组合实时提示占用者，F1 快捷键帮助与菜单标注同步显示当前生效的组合。
