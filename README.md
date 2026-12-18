@@ -16,11 +16,11 @@ QShell 是一款面向工程师与运维人员的 Windows 桌面终端工作台�
 
 ## 下载
 
-前往 **[Releases](../../releases/latest)** 下载最新版本（当前 v1.5.10）：
+前往 **[Releases](../../releases/latest)** 下载最新版本（当前 v1.5.11）：
 
 | 文件 | 说明 |
 |---|---|
-| `QShell-Setup-v1.5.10.exe` | Windows 图形安装程序（按用户安装，无需管理员权限，支持应用内在线更新） |
+| `QShell-Setup-v1.5.11.exe` | Windows 图形安装程序（按用户安装，无需管理员权限，支持应用内在线更新） |
 | `QShell.exe` | Windows 便携版，下载即用 |
 | `serialcal.exe` | 串口帧格式 / 波特率校准工具（Windows，配合 RS232 / 串口设备使用） |
 | `SHA256SUMS.txt` | 以上 Windows 文件的 SHA-256 校验值 |
@@ -78,6 +78,9 @@ QShell 是一款面向工程师与运维人员的 Windows 桌面终端工作台�
 - 在应用内「帮助 → 授权管理…」输入授权码即可激活，激活后立即生效。
 
 ## 更新日志
+### v1.5.11
+- 修复工具栏「新建会话」按钮右侧箭头（更多新建选项）点了没反应的问题：点击箭头弹出下拉菜单——新建会话…、新建本地终端、快速连接、新建分组…、从 Xshell / PuTTY / OpenSSH 导入…（前三项显示当前快捷键）；箭头打开时旋转高亮，再点箭头、点击外部或按 Esc 关闭。
+
 ### v1.5.10
 - **SSH 算法全面兼容**：与 Xshell 一样尽量不做算法限制，现代算法优先、老旧算法兜底，可连接只支持老算法或老主机密钥的服务器、交换机与路由器。
   - 密钥交换：`mlkem768x25519-sha256`、`curve25519-sha256`、`ecdh-sha2-nistp256/384/521`、`diffie-hellman-group-exchange-sha256` / `sha1`、`group18/16/15-sha512`、`group14-sha256` / `sha1`、`group1-sha1`。
