@@ -10,7 +10,7 @@
 
 ---
 
-QShell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端工作台：SSH、Telnet、RLogin、串口、本地终端、SFTP 文件传输、端口转发、AWS SSM 会话、ZMODEM（rz / sz）文件传输、多标签分屏与广播输入，一处完成。原生桌面客户端，安装即用，轻量、启动快、占用低。
+QShell 是一款面向工程师与运维人员的 Windows 桌面终端工作台（macOS 版按需提供，见下方说明）：SSH、Telnet、RLogin、串口、本地终端、SFTP 文件传输、端口转发、AWS SSM 会话、ZMODEM（rz / sz）文件传输、多标签分屏与广播输入，一处完成。原生桌面客户端，安装即用，轻量、启动快、占用低。
 
 > 本仓库只提供产品介绍与安装包下载，不包含源代码。
 
@@ -22,12 +22,11 @@ QShell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端�
 |---|---|
 | `QShell-Setup-v1.5.7.exe` | Windows 图形安装程序（按用户安装，无需管理员权限，支持应用内在线更新） |
 | `QShell.exe` | Windows 便携版，下载即用 |
-| `QShell-v1.5.7-macos-universal.zip` | macOS 通用包（Apple Silicon + Intel），解压得到 `QShell.app` |
 | `serialcal.exe` | 串口帧格式 / 波特率校准工具（Windows，配合 RS232 / 串口设备使用） |
-| `SHA256SUMS.txt` | Windows 安装包 / 便携版 / 校准工具的 SHA-256 校验值 |
+| `SHA256SUMS.txt` | 以上 Windows 文件的 SHA-256 校验值 |
 
 - Windows 10 / 11，需要系统自带的 WebView2 运行时。
-- macOS 版未签名 / 未公证，首次打开请在「系统设置 → 隐私与安全性」中允许，或执行 `xattr -cr QShell.app`；建议把 `QShell.app` 拖入「应用程序」文件夹，之后可在应用内检查更新。
+- **macOS 版按需发布**：不随每个版本公开提供；需要 macOS 版请加 QQ 群 **747478069** 联系作者。
 - 安装 v1.5.0 及以上版本后，可在「帮助 → 检查更新…」里一键升级到新版本。
 
 ## 功能一览
