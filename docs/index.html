@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Qshell · 终端工作台 — SSH / Telnet / 串口 / AWS SSM / SFTP</title>
+  <meta name="description" content="Qshell 是一款 Go 原生内核的专业终端工作台：SSH、Telnet、RLogin、串口、本地终端、AWS SSM、SFTP/QFTP 文件传输、端口转发、ZMODEM 与多标签分屏，轻量、快速、可靠。" />
+  <meta name="theme-color" content="#070b12" />
+  <link rel="icon" href="assets/site/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="assets/site/appicon.png" />
+  <link rel="stylesheet" href="assets/site/site.css" />
+</head>
+<body class="landing">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="index.html" aria-label="Qshell 首页">
+        <img src="assets/site/appicon.png" alt="" />
+        <b>Qshell</b>
+        <small>v1.5.56</small>
+      </a>
+      <nav class="site-nav" data-site-nav aria-label="主导航">
+        <a href="#features">功能</a>
+        <a href="#tour">界面</a>
+        <a href="manual.html">使用手册</a>
+        <a href="#download">下载</a>
+        <a href="#pro">Pro 与交流群</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="https://github.com/flyinggood/QShell" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .6a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.25.78-.55v-2.1c-3.17.69-3.84-1.35-3.84-1.35-.52-1.31-1.27-1.66-1.27-1.66-1.03-.71.08-.7.08-.7 1.14.08 1.74 1.17 1.74 1.17 1.01 1.74 2.66 1.24 3.31.95.1-.73.4-1.24.72-1.52-2.53-.29-5.2-1.27-5.2-5.64 0-1.25.45-2.27 1.17-3.07-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.18-1.48 3.14-1.17 3.14-1.17.62 1.57.23 2.73.11 3.02.73.8 1.17 1.82 1.17 3.07 0 4.38-2.67 5.35-5.22 5.63.41.36.78 1.06.78 2.14v3.18c0 .3.2.66.79.55A11.4 11.4 0 0 0 12 .6z"/></svg>
+        </a>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换主题">
+          <svg class="ico-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+          <svg class="ico-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2z"/></svg>
+        </button>
+        <a class="btn sm header-download" href="#download">下载</a>
+        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="打开导航">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ── Hero ─────────────────────────────────────── -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div data-reveal>
+            <span class="eyebrow"><span class="dot"></span>Professional Terminal Workspace</span>
+            <h1>连接世界，<span class="grad">从一个终端开始。</span></h1>
+            <p class="lead">Qshell 是面向工程师与运维人员的桌面终端工作台：SSH、Telnet、RLogin、串口、本地终端、AWS SSM、SFTP / QFTP、端口转发与 ZMODEM，一处完成。Go 原生内核，单个可执行文件，轻量而可靠。</p>
+            <div class="hero-actions">
+              <a class="btn primary" href="#download">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
+                下载 Windows 版
+              </a>
+              <a class="btn ghost" href="manual.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16.5H6.5A2.5 2.5 0 0 0 4 22V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></svg>
+                阅读使用手册
+              </a>
+            </div>
+            <div class="hero-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>v1.5.56 最新正式版</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Windows 10 / 11 · 无需管理员权限</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>免费版即可使用 · 14 天 Pro 体验</span>
+            </div>
+          </div>
+          <div class="hero-visual" data-reveal data-delay="1">
+            <div class="window-shot">
+              <div class="shot"><img src="assets/site/screens/workspace-dark.webp" width="1600" height="927" alt="Qshell 主界面：深色主题、会话列表与终端工作区" /></div>
+            </div>
+            <div class="float-chip one"><i></i><span><b>SSH · 已连接</b><small>全算法兼容 · 主机密钥校验</small></span></div>
+            <div class="float-chip two"><i></i><span><b>SFTP 队列</b><small>断点续传 · 暂停与恢复</small></span></div>
+          </div>
+        </div>
+
+        <div class="stats" data-reveal data-delay="2">
+          <div class="stat"><b>6 种</b><span>SSH / Telnet / RLogin / 串口 / 本地 / SSM</span></div>
+          <div class="stat"><b>8 套</b><span>统一主题 · 可自定义强调色</span></div>
+          <div class="stat"><b>~15 MB</b><span>单可执行文件 · Go 原生内核</span></div>
+          <div class="stat"><b>100%</b><span>本地凭据 DPAPI 加密 · 离线授权</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Features ─────────────────────────────────── -->
+    <section class="section alt" id="features">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <span class="kicker">Everything in one workspace</span>
+          <h2>为长时间运维而生的终端工作台</h2>
+          <p>不是简单套壳终端，而是把连接管理、终端体验、文件传输与网络工具做成一套完整、顺手的工作流。</p>
+        </div>
+        <div class="bento">
+          <div class="card feature-main dark-tile" data-reveal>
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9 3 3-3 3M12.5 15H17"/></svg></div>
+            <h3>专业 SSH 与多协议终端</h3>
+            <p>SSH 支持密码、公钥、SSH 用户证书与键盘交互认证；算法全面放开，现代算法优先、老旧设备兜底。配合跳板机、HTTP / SOCKS5 / SOCKS4 代理、SSH Agent 与 X11 转发，再难连的环境也能一次打通。</p>
+            <div class="tags"><span class="tag">SSH2</span><span class="tag">ProxyJump</span><span class="tag">SOCKS4/4a/5</span><span class="tag">Agent Forward</span><span class="tag">X11</span><span class="tag">Telnet</span><span class="tag">RLogin</span><span class="tag">Serial</span></div>
+          </div>
+          <div class="card feature-side" data-reveal data-delay="1">
+            <div class="ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/><path d="M12 11v6m0 0-2.5-2.5M12 17l2.5-2.5"/></svg></div>
+            <h3>QFTP · Xftp 风格文件传输</h3>
+            <p>独立双栏 SFTP 窗口，本地磁盘与常用位置、历史导航、拖拽上传下载、排序筛选与传输队列一应俱全。</p>
+            <ul><li>暂停 / 继续 / 断点续传，队列跨重启保存</li><li>多选批量、冲突策略、目录比较与差异同步</li><li>远程编辑、chmod、资源管理器拖入上传</li></ul>
+          </div>
+
+          <div class="card third" data-reveal>
+            <div class="ico violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H4z"/><path d="M8 21h8M12 17v4M8 9h8M8 12h5"/></svg></div>
+            <h3>多标签 · 分屏 · 广播</h3>
+            <p>最多 4 窗格分屏、克隆会话复用凭据、广播输入、标签拖拽 / 颜色 / 收藏 / 拖入分组。</p>
+          </div>
+          <div class="card third" data-reveal data-delay="1">
+            <div class="ico amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16a4 4 0 0 1 .5-8A6 6 0 0 1 18 9a3.5 3.5 0 0 1 0 7H6z"/><path d="M12 12v6m0 0-2-2m2 2 2-2"/></svg></div>
+            <h3>AWS SSM 会话</h3>
+            <p>账号 / 角色与 MFA、EC2 在线实例与标签发现，一键保存为可复用会话，支持 Shell、RDP、SOCKS5 与端口转发。</p>
+          </div>
+          <div class="card third" data-reveal data-delay="2">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18 4.5 4.5 0 0 1 0-9 4.5 4.5 0 0 0 0-9z"/></svg></div>
+            <h3>主题与个性化</h3>
+            <p>8 套统一主题、终端独立暗色、自定义强调色、终端背景图片与透明度、可调标签宽度。</p>
+          </div>
+
+          <div class="card third" data-reveal>
+            <div class="ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10H7z"/><path d="M4 10V4h6M20 14v6h-6M4 14v6h6M20 10V4h-6"/></svg></div>
+            <h3>ZMODEM / XMODEM / YMODEM</h3>
+            <p>终端内直接 rz / sz，自动弹出系统选择框与下载目录；适合交换机、路由器与嵌入式设备传输。</p>
+          </div>
+          <div class="card third" data-reveal data-delay="1">
+            <div class="ico violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="8"/></svg></div>
+            <h3>端口转发与网络工具箱</h3>
+            <p>本地 / 远程 / 动态 SOCKS5 隧道可保存并自动启动；内置端口检测、HTTP 探测、DNS 解析与证书 SPKI Pin。</p>
+          </div>
+          <div class="card third" data-reveal data-delay="2">
+            <div class="ico amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <h3>凭据安全与离线授权</h3>
+            <p>密码、私钥口令与 AWS 凭据经 Windows DPAPI 加密；导出不含凭据，在线更新校验 SHA-256。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Product tour ─────────────────────────────── -->
+    <section class="section" id="tour">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <span class="kicker">Interface tour</span>
+          <h2>看得见的效率</h2>
+          <p>从深色到浅色，从终端到文件传输，Qshell 的每一处都为高频操作打磨。</p>
+        </div>
+        <div class="tour-shell" data-reveal>
+          <div class="tour-tabs" role="tablist" aria-label="产品界面">
+            <button class="tour-tab active" type="button" role="tab" aria-selected="true" data-src="assets/site/screens/workspace-dark.webp" data-title="主程序 · 深色主题" data-desc="曜石黑主题下，侧边会话管理、顶部分组栏与终端工作区层次清晰；标题栏显示 Qshell 字标与版本。">
+              <span class="num">01</span><span><b>终端工作台</b><small>深色主题 · 会话与分组</small></span>
+            </button>
+            <button class="tour-tab" type="button" role="tab" aria-selected="false" data-src="assets/site/screens/qftp.webp" data-title="QFTP · 独立文件传输窗口" data-desc="Xftp 风格双栏文件管理器，本地与远程目录并排，工具栏、传输队列与状态栏完整铺开。">
+              <span class="num">02</span><span><b>QFTP 文件传输</b><small>双栏 · 队列 · 断点续传</small></span>
+            </button>
+            <button class="tour-tab" type="button" role="tab" aria-selected="false" data-src="assets/site/screens/appearance.webp" data-title="设置 · 外观与主题" data-desc="8 套统一主题、终端独立配色与自定义强调色，所有修改实时预览，取消自动回滚。">
+              <span class="num">03</span><span><b>主题与外观</b><small>8 套主题 · 强调色</small></span>
+            </button>
+            <button class="tour-tab" type="button" role="tab" aria-selected="false" data-src="assets/site/screens/editor.webp" data-title="新建会话 · 分步向导" data-desc="按步骤配置协议、认证、登录脚本、终端与端口转发，底部步骤提示清晰，保存即可直连。">
+              <span class="num">04</span><span><b>会话编辑器</b><small>分步配置 · 实时预览</small></span>
+            </button>
+            <button class="tour-tab" type="button" role="tab" aria-selected="false" data-src="assets/site/screens/workspace-light.webp" data-title="主程序 · 浅色主题" data-desc="云母白主题适合明亮办公环境，界面与终端配色保持统一，也可为终端单独指定暗色方案。">
+              <span class="num">05</span><span><b>浅色主题</b><small>云母白 · 日光办公</small></span>
+            </button>
+          </div>
+          <div class="tour-stage">
+            <div class="tour-image-wrap"><img id="tourImage" src="assets/site/screens/workspace-dark.webp" width="1600" height="927" alt="Qshell 界面预览" loading="lazy" /></div>
+            <div class="tour-caption">
+              <div><b id="tourTitle">主程序 · 深色主题</b><p id="tourDesc"></p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Manual entry ─────────────────────────────── -->
+    <section class="section alt" id="manual">
+      <div class="wrap">
+        <div class="manual-banner" data-reveal>
+          <div>
+            <span class="kicker">User manual</span>
+            <h2>完整使用手册，从入门到熟练</h2>
+            <p>覆盖安装升级、会话管理、协议与认证、终端效率技巧、SFTP / QFTP 传输、端口转发、AWS SSM、安全设置与快捷键速查。支持页内搜索、打印与 Markdown 原稿。</p>
+            <a class="btn primary" href="manual.html">阅读使用手册
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg>
+            </a>
+          </div>
+          <div class="manual-topics">
+            <a class="manual-topic" href="manual.html#quick-start"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>快速开始与安装</a>
+            <a class="manual-topic" href="manual.html#terminal"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 7l4 5-4 5M12 17h7"/></svg></span>终端效率技巧</a>
+            <a class="manual-topic" href="manual.html#file-transfer"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9 12h6"/></svg></span>SFTP / QFTP 传输</a>
+            <a class="manual-topic" href="manual.html#aws-ssm"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3v18M5 8h14M5 16h14"/></svg></span>AWS SSM 会话</a>
+            <a class="manual-topic" href="manual.html#shortcuts"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16v12H4zM8 10h2M12 10h4M8 14h8"/></svg></span>快捷键速查</a>
+            <a class="manual-topic" href="manual.html#faq"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-.9.6-1.5 1.1-1.5 2.3M12 17h.01"/></svg></span>常见问题 FAQ</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Download ─────────────────────────────────── -->
+    <section class="section" id="download">
+      <div class="wrap">
+        <div class="download-card" data-reveal>
+          <div>
+            <div class="dl-brand">
+              <img src="assets/site/appicon.png" alt="Qshell 图标" />
+              <div><b>Qshell for Windows</b><span>版本 v1.5.56 · Windows 10 / 11 · WebView2</span></div>
+            </div>
+            <h2>下载 Qshell</h2>
+            <p>推荐使用安装程序：按当前用户安装、无需管理员权限，自动创建 Qshell 桌面与开始菜单快捷方式，支持应用内在线更新。也可以直接下载便携版，解压即用。</p>
+            <div class="dl-actions">
+              <a class="btn primary" href="https://github.com/flyinggood/QShell/releases/latest/download/QShell-Setup-v1.5.56.exe">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
+                下载安装程序
+              </a>
+              <a class="btn ghost" href="https://github.com/flyinggood/QShell/releases/latest/download/QShell.exe">下载便携版</a>
+              <a class="btn ghost" href="https://github.com/flyinggood/QShell/releases" target="_blank" rel="noopener">全部版本</a>
+            </div>
+            <div class="dl-note">安装包文件名：QShell-Setup-v1.5.56.exe · 快捷方式显示为 Qshell · 卸载时保留您的会话与设置（%APPDATA%\QShell）。</div>
+          </div>
+          <div>
+            <div class="asset-list">
+              <a class="asset" href="https://github.com/flyinggood/QShell/releases/latest/download/QShell-Setup-v1.5.56.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>QShell-Setup-v1.5.56.exe<span>Windows 安装程序</span></a>
+              <a class="asset" href="https://github.com/flyinggood/QShell/releases/latest/download/QShell.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5h14v14H5z"/><path d="m9 9 2 3-2 3M13 15h3"/></svg>QShell.exe<span>便携版</span></a>
+              <a class="asset" href="https://github.com/flyinggood/QShell/releases/latest/download/serialcal.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h16v8H4zM8 12h.01M12 12h.01M16 12h.01"/></svg>serialcal.exe<span>串口校准工具</span></a>
+              <a class="asset" href="https://github.com/flyinggood/QShell/releases/latest/download/SHA256SUMS.txt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg>SHA256SUMS.txt<span>SHA-256 校验值</span></a>
+            </div>
+            <div class="dl-note">macOS 版按需发布，请加入 QQ 群 747478069 联系作者获取。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Pro & community ──────────────────────────── -->
+    <section class="section alt" id="pro">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <span class="kicker">Plans & community</span>
+          <h2>免费开始，需要时升级 Pro</h2>
+          <p>首次启动自动赠送 14 天 Pro 体验，到期自动回到免费版，不影响终端日常使用。</p>
+        </div>
+        <div class="plans" data-reveal>
+          <div class="plan-card">
+            <h3>版本功能对比</h3>
+            <table class="plan-table">
+              <thead><tr><th>功能</th><th>免费版</th><th>Pro</th></tr></thead>
+              <tbody>
+                <tr><td>SSH / Telnet / RLogin / 串口 / 本地终端 / AWS SSM</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+                <tr><td>会话管理、分组、8 套主题、关键字高亮</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+                <tr><td>ZMODEM 传输、在线更新、网络工具箱</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+                <tr><td>多标签分屏、广播输入</td><td class="no">—</td><td class="yes">✓</td></tr>
+                <tr><td>SFTP / QFTP 文件传输、端口转发</td><td class="no">—</td><td class="yes">✓</td></tr>
+              </tbody>
+            </table>
+            <div class="dl-note">离线授权：在应用内「帮助 → 授权管理…」输入授权码即可激活，可选机器码绑定。个人 / 企业授权与定制请联系作者。</div>
+          </div>
+          <div class="plan-card qq-card">
+            <img src="assets/qq-group.jpg" alt="Qshell 交流群二维码" />
+            <h3>加入 Qshell 交流群</h3>
+            <p>使用问题、版本更新、功能建议、Pro 授权与企业定制，都欢迎进群交流。</p>
+            <div class="qq-group-no">QQ 群 747478069</div>
+            <button class="btn sm" type="button" data-copy="747478069">复制群号</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand"><img src="assets/site/appicon.png" alt="" /><b>Qshell</b><span>终端工作台</span></div>
+      <div class="footer-links">
+        <a href="manual.html">使用手册</a>
+        <a href="manual.html#shortcuts">快捷键</a>
+        <a href="https://github.com/flyinggood/QShell/releases" target="_blank" rel="noopener">更新日志</a>
+        <a href="https://github.com/flyinggood/QShell" target="_blank" rel="noopener">GitHub</a>
+        <a href="#pro">交流群</a>
+      </div>
+      <div class="footer-copy">
+        <span>© 2026 Qshell · 终端工作台</span>
+        <span>Go 原生内核 · Wails v2 · xterm.js</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" type="button" aria-label="回到顶部" title="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-5 5m5-5 5 5"/></svg>
+  </button>
+  <script src="assets/site/site.js"></script>
+</body>
+</html>
