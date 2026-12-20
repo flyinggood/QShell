@@ -17,7 +17,7 @@
       <a class="brand-link" href="index.html" aria-label="Qshell 首页">
         <img src="assets/site/appicon.png" alt="" />
         <b>Qshell</b>
-        <small>v1.5.59</small>
+        <small>v1.5.60</small>
       </a>
       <nav class="site-nav" data-site-nav aria-label="主导航">
         <a href="index.html#features">功能</a>
@@ -48,7 +48,7 @@
       <h1>Qshell 使用手册</h1>
       <p class="sub">从安装、第一个 SSH 会话，到 QFTP 断点续传、AWS SSM、端口转发与效率技巧，一份手册覆盖日常使用的全部关键操作。</p>
       <div class="manual-meta">
-        <span class="pill accent">适用版本 v1.5.59</span>
+        <span class="pill accent">适用版本 v1.5.60</span>
         <span class="pill">Windows 10 / 11</span>
         <span class="pill">约 20 分钟阅读</span>
         <button class="pill btn-like" type="button" data-print>打印 / 另存为 PDF</button>
@@ -175,7 +175,7 @@
       <article class="manual-article">
 <h1 id="qshell">Qshell 使用手册</h1>
 <blockquote>
-<p><strong>适用版本：v1.5.59</strong> · 更新日期：2026-12-20 · 适用平台：Windows 10 / 11（macOS 版按需提供）</p>
+<p><strong>适用版本：v1.5.60</strong> · 更新日期：2026-12-20 · 适用平台：Windows 10 / 11（macOS 版按需提供）</p>
 </blockquote>
 <p>Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH、Telnet、RLogin、串口、本地终端、AWS SSM、SFTP / QFTP 文件传输、端口转发、ZMODEM 传输、多标签分屏与广播输入放进一个轻量的原生窗口里。本手册按「装好就能用」的顺序编写，既适合第一次接触 Qshell 的用户，也适合作为日常查阅的速查文档。</p>
 <h2 id="quick-start">1. 快速开始</h2>
@@ -208,7 +208,7 @@
 </table>
 <h3 id="12">1.2 安装</h3>
 <ol>
-<li>打开<a href="index.html#download">下载页面</a>或 GitHub Releases，下载 <code>QShell-Setup-v1.5.59.exe</code>。</li>
+<li>打开<a href="index.html#download">下载页面</a>或 GitHub Releases，下载 <code>QShell-Setup-v1.5.60.exe</code>。</li>
 <li>双击运行安装程序，按向导确认安装位置与选项：
    - 是否创建桌面快捷方式与开始菜单快捷方式（快捷方式显示为 <strong>Qshell</strong>，文件名为 <code>Qshell.lnk</code>）；
    - 可附加安装 Android / 串口校准工具 <code>serialcal.exe</code>、AWS SSM 依赖检测等。</li>
@@ -228,7 +228,7 @@
 <li><strong>新建连接</strong>：顶部工具栏点「新建会话」，选择协议，填写主机、端口、用户名与认证方式。</li>
 <li><strong>保存并连接</strong>：点击「保存并连接」后，首次连接 SSH 会显示主机密钥指纹，确认后输入密码或完成认证。</li>
 <li><strong>打开文件面板</strong>：点击工具栏的 SFTP 按钮或按 <code>Ctrl+Shift+E</code>，右侧会出现 SFTP 双栏文件面板；也可在 SSH 会话上右键选择「用 QFTP 打开」打开独立文件传输窗口。</li>
-<li><strong>多标签与分屏</strong>：双击标签可克隆当前会话到新标签；按住标签向右拖拽创建左右分屏、向下拖拽创建上下分屏，也可右键标签选择分屏方向，最多 4 个窗格；分屏后每个窗格顶部都有独立标签栏（标签 + <code>+</code> 新建），焦点窗格强调色高亮。</li>
+<li><strong>多标签与分屏</strong>：双击标签可克隆当前会话到新标签；按住标签向右拖拽创建左右分屏、向下拖拽创建上下分屏，拖拽分屏会把当前所有标签页按顺序一起排入布局（各自保留会话），也可右键标签选择分屏方向，最多 4 个窗格；分屏后每个窗格顶部都有独立标签栏（标签 + <code>+</code> 新建），焦点窗格强调色高亮。</li>
 <li><strong>调整外观</strong>：设置 → 外观可切换 8 套统一主题、终端独立配色与自定义强调色。</li>
 </ol>
 <h2 id="ui-tour">2. 界面导览</h2>
@@ -262,7 +262,7 @@
 </tr>
 <tr>
 <td>标签栏</td>
-<td>多标签页，支持拖拽排序；按住标签向右拖动创建左右分屏、向下拖动创建上下分屏；分屏后每个窗格顶部显示独立标签栏（状态圆点 + 序号 + 标题 + 关闭 + <code>+</code> 新建本地终端），焦点窗格强调色高亮；双击重命名、中键关闭、收藏到分组栏、标签颜色、克隆标签；标签右侧的 <code>+</code> 用于快速新建本地终端</td>
+<td>多标签页，支持拖拽排序；按住标签向右拖动创建左右分屏、向下拖动创建上下分屏（把当前所有标签页按顺序一起排入分屏）；分屏后每个窗格顶部显示独立标签栏（状态圆点 + 序号 + 标题 + 关闭 + <code>+</code> 新建本地终端），焦点窗格强调色高亮；双击重命名、中键关闭、收藏到分组栏、标签颜色、克隆标签；标签右侧的 <code>+</code> 用于快速新建本地终端</td>
 </tr>
 <tr>
 <td>工作区</td>
@@ -364,8 +364,9 @@
 <li>双击标签可把当前会话克隆到新标签，自动复用内存中的连接凭据；右键标签可重命名（<code>F2</code>）、选择标签颜色、收藏、关闭其他标签等。</li>
 <li>标签栏支持拖拽排序与滚轮横向滚动；中键点击标签快速关闭。</li>
 <li><strong>拖拽标签分屏（Xshell 风格）</strong>：</li>
-<li>按住标签页<strong>向右水平拖拽</strong>：终端区域右半侧出现「左右分屏」虚线预览，松手后在该标签页创建左右分屏窗格。</li>
-<li>按住标签页<strong>向下垂直拖拽</strong>：终端区域下半侧出现「上下分屏」虚线预览，松手后创建上下分屏窗格。</li>
+<li>按住标签页<strong>向右水平拖拽</strong>：终端区域右半侧出现「左右分屏」虚线预览，松手后把<strong>当前打开的所有标签页</strong>按标签顺序一起排入左右分屏，每个标签页成为一个窗格并保留自己的会话与连接。</li>
+<li>按住标签页<strong>向下垂直拖拽</strong>：终端区域下半侧出现「上下分屏」虚线预览，松手后把所有当前标签页按标签顺序排入上下分屏。</li>
+<li>被拖拽的标签页成为当前焦点窗格；只有一个标签页时仍克隆当前会话完成分屏；所有标签页的窗格总数超过 4 个时会提示上限并保持原状。</li>
 <li>向左或向上拖拽不会分屏；在标签栏内左右拖拽仍是调整标签顺序；拖拽结束后预览自动收起。</li>
 <li>也可右键标签选择「垂直分屏（左右）/ 水平分屏（上下）」，一个标签内最多 4 个窗格；每个窗格可独立重连或关闭。</li>
 <li><strong>分屏窗格标签栏（Xshell 风格）</strong>：分屏完成后，每个窗格顶部显示自己的标签栏——状态圆点、标签序号、会话标题、关闭按钮，以及紧跟标签的 <code>+</code> 新建按钮；当前焦点窗格的标签栏以主题强调色高亮，点击其他窗格的标签即可切换焦点，<code>+</code> 直接新建本地终端标签页。单窗格标签页不显示窗格标签栏，保持简洁外观。</li>
@@ -739,7 +740,7 @@ QShell.exe --open-session s-xxxxxxxx
 <li>反馈问题时建议附上：Qshell 版本号（设置 → 关于）、Windows 版本、协议与目标设备类型、完整错误提示或相关日志片段（请勿发送密码、私钥或未脱敏的敏感信息）。</li>
 </ul>
 <h2 id="changelog">15. 版本与更新</h2>
-<p>本手册对应 <strong>Qshell v1.5.59</strong>。当前版本已包含分屏窗格独立标签栏（每个分屏窗格自带标签 + <code>+</code> 新建按钮，焦点窗格强调色高亮）、标签拖拽分屏（向右拖左右分屏、向下拖上下分屏，带方向预览）、标签配色跟随界面主题、快捷键提示同步、Qshell 品牌字标、快捷方式名称同步、界面强调色、Toast 与弹窗优化、手动选择文件解析导入会话等更新。完整更新日志请查看 <a href="https://github.com/flyinggood/QShell/releases">GitHub Releases</a> 或应用内「帮助 → 更新内容」。</p>
+<p>本手册对应 <strong>Qshell v1.5.60</strong>。当前版本已包含拖拽分屏基于当前所有标签（所有标签页按顺序一起排入分屏、各自保留会话）、分屏窗格独立标签栏（每个分屏窗格自带标签 + <code>+</code> 新建按钮，焦点窗格强调色高亮）、标签拖拽分屏（向右拖左右分屏、向下拖上下分屏，带方向预览）、标签配色跟随界面主题、快捷键提示同步、Qshell 品牌字标、快捷方式名称同步、界面强调色、Toast 与弹窗优化、手动选择文件解析导入会话等更新。完整更新日志请查看 <a href="https://github.com/flyinggood/QShell/releases">GitHub Releases</a> 或应用内「帮助 → 更新内容」。</p>
       </article>
     </main>
   </div>
@@ -754,7 +755,7 @@ QShell.exe --open-session s-xxxxxxxx
         <a href="https://github.com/flyinggood/QShell" target="_blank" rel="noopener">GitHub</a>
         <a href="index.html#pro">交流群</a>
       </div>
-      <div class="footer-copy"><span>© 2026 Qshell · 终端工作台</span><span>本手册对应 Qshell v1.5.59</span></div>
+      <div class="footer-copy"><span>© 2026 Qshell · 终端工作台</span><span>本手册对应 Qshell v1.5.60</span></div>
     </div>
   </footer>
   <button class="back-top" id="backTop" type="button" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-5 5m5-5 5 5"/></svg></button>
