@@ -17,7 +17,7 @@
       <a class="brand-link" href="index.html" aria-label="Qshell 首页">
         <img src="assets/site/appicon.png" alt="" />
         <b>Qshell</b>
-        <small>v1.5.66</small>
+        <small>v1.5.67</small>
       </a>
       <nav class="site-nav" data-site-nav aria-label="主导航">
         <a href="index.html#features">功能</a>
@@ -48,7 +48,7 @@
       <h1>Qshell 使用手册</h1>
       <p class="sub">从安装、第一个 SSH 会话，到 QFTP 断点续传、AWS SSM、端口转发与效率技巧，一份手册覆盖日常使用的全部关键操作。</p>
       <div class="manual-meta">
-        <span class="pill accent">适用版本 v1.5.66</span>
+        <span class="pill accent">适用版本 v1.5.67</span>
         <span class="pill">Windows 10 / 11</span>
         <span class="pill">约 20 分钟阅读</span>
         <button class="pill btn-like" type="button" data-print>打印 / 另存为 PDF</button>
@@ -80,7 +80,7 @@
 <ul>
 <li><a href="#31">3.1 新建会话</a></li>
 <li><a href="#32">3.2 快速连接</a></li>
-<li><a href="#33">3.3 分组、搜索与收藏</a></li>
+<li><a href="#33">3.3 分组、搜索与分组栏链接</a></li>
 <li><a href="#34">3.4 导入、导出与从其他客户端迁移</a></li>
 <li><a href="#35">3.5 启动恢复与多窗口</a></li>
 </ul>
@@ -175,7 +175,7 @@
       <article class="manual-article">
 <h1 id="qshell">Qshell 使用手册</h1>
 <blockquote>
-<p><strong>适用版本：v1.5.66</strong> · 更新日期：2026-12-21 · 适用平台：Windows 10 / 11（macOS 版按需提供）</p>
+<p><strong>适用版本：v1.5.67</strong> · 更新日期：2026-12-21 · 适用平台：Windows 10 / 11（macOS 版按需提供）</p>
 </blockquote>
 <p>Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH、Telnet、RLogin、串口、本地 Shell（含 WSL）、AWS SSM、SFTP / QFTP 文件传输、端口转发、ZMODEM 传输、多标签分屏与广播输入放进一个轻量的原生窗口里。本手册按「装好就能用」的顺序编写，既适合第一次接触 Qshell 的用户，也适合作为日常查阅的速查文档。</p>
 <h2 id="quick-start">1. 快速开始</h2>
@@ -208,7 +208,7 @@
 </table>
 <h3 id="12">1.2 安装</h3>
 <ol>
-<li>打开<a href="index.html#download">下载页面</a>、GitHub Releases 或 Gitee 国内镜像（<code>https://gitee.com/liwq12/qshell/releases</code>），下载 <code>QShell-Setup-v1.5.66.exe</code>。</li>
+<li>打开<a href="index.html#download">下载页面</a>、GitHub Releases 或 Gitee 国内镜像（<code>https://gitee.com/liwq12/qshell/releases</code>），下载 <code>QShell-Setup-v1.5.67.exe</code>。</li>
 <li>双击运行安装程序，按向导确认安装位置与选项：
    - 是否创建桌面快捷方式与开始菜单快捷方式（快捷方式显示为 <strong>Qshell</strong>，文件名为 <code>Qshell.lnk</code>）；
    - 可附加安装 Android / 串口校准工具 <code>serialcal.exe</code>、AWS SSM 依赖检测等。</li>
@@ -254,7 +254,7 @@
 </tr>
 <tr>
 <td>侧边会话栏</td>
-<td>分组树管理保存的会话，支持搜索、收藏、双击打开、拖拽到分组、右键菜单；按 <code>Ctrl+Shift+B</code> 显示或收起</td>
+<td>分组树管理保存的会话，支持搜索、分组栏快捷链接、双击打开、拖拽到分组、右键菜单；按 <code>Ctrl+Shift+B</code> 显示或收起</td>
 </tr>
 <tr>
 <td>顶部分组栏</td>
@@ -262,7 +262,7 @@
 </tr>
 <tr>
 <td>标签栏</td>
-<td>多标签页，支持拖拽排序；按住标签向右拖动创建左右分屏、向下拖动创建上下分屏（把当前所有标签页按顺序一起排入分屏，拖拽时显示将合并的标签页 / 窗格数量与超限警示）；分屏后每个窗格顶部显示独立标签栏（状态圆点 + 序号 + 标题 + 关闭 + 最大化 / 还原 + <code>+</code> 新建本地终端），焦点窗格强调色高亮；分屏时隐藏全局标签栏，由窗格标签栏占据最上方一排，其他标签页可通过最后一个窗格标签栏的切换按钮选择；双击重命名、中键关闭、收藏到分组栏、标签颜色、克隆标签；标签右侧的 <code>+</code> 用于快速新建本地终端</td>
+<td>多标签页，支持拖拽排序；按住标签向右拖动创建左右分屏、向下拖动创建上下分屏（把当前所有标签页按顺序一起排入分屏，拖拽时显示将合并的标签页 / 窗格数量与超限警示）；分屏后每个窗格顶部显示独立标签栏（状态圆点 + 序号 + 标题 + 关闭 + 最大化 / 还原 + <code>+</code> 新建本地终端），焦点窗格强调色高亮；分屏时隐藏全局标签栏，由窗格标签栏占据最上方一排，其他标签页可通过最后一个窗格标签栏的切换按钮选择；双击重命名、中键关闭、添加到分组栏 / 取消收藏、标签颜色、克隆标签；标签右侧的 <code>+</code> 用于快速新建本地终端</td>
 </tr>
 <tr>
 <td>工作区</td>
@@ -298,20 +298,19 @@
 <li>直接输入主机名或 IP 时按默认 SSH 处理</li>
 </ul>
 <p>在<strong>本地 Shell</strong>里直接输入 <code>ssh root@主机 -p 端口</code> 并回车时，Qshell 会拦截该命令并打开新的 SSH 标签；若未写用户名，会先弹出用户名输入框，再进入密码 / 主机密钥验证。若匹配到已保存会话，则直接复用已保存凭据。</p>
-<h3 id="33">3.3 分组、搜索与收藏</h3>
+<h3 id="33">3.3 分组、搜索与分组栏链接</h3>
 <ul>
 <li>左侧边栏的「+」或分组右键可新建分组；分组名支持双击、铅笔按钮或右键菜单重命名。</li>
 <li>侧栏顶部搜索框按名称、主机、用户名、标签或系统类型实时过滤会话；<code>Ctrl+Shift+P</code> 可聚焦搜索。</li>
 <li>右键会话可新建、编辑、复制、移动到其他分组、删除或导出。</li>
-<li>标签右键「收藏」可把会话固定到顶部分组栏的星标区，单击星标直接打开；也可把标签或收藏拖到分组芯片上移动分组。</li>
+<li>标签右键「添加到分组栏」可把当前标签加入顶部分组栏的「分组栏链接」区域（已添加时菜单显示「取消收藏」）；链接 chip 单击直接打开对应会话，悬停显示 <code>×</code> 可取消收藏，右键菜单也可「取消收藏」，也可把链接 chip 拖到分组芯片上移动分组。</li>
 <li>顶部分组栏支持重命名、删除分组与在该组新建会话。</li>
 </ul>
 <h3 id="34">3.4 导入、导出与从其他客户端迁移</h3>
 <ul>
 <li><strong>导入 / 导出中心</strong>：点击侧栏底部「导入 / 导出」按钮，或菜单「文件 → 导入 / 导出中心…」。中心内可按 <strong>系统类型 / 标签 / 分组</strong> 筛选并实时预览符合条件的会话数量与系统类型分布。</li>
 <li><strong>会话表格（规范模板 CSV）</strong>：固定 10 列 <code>主机名称,协议,主机地址,端口,用户名,认证方式,分组,标签,备注,系统类型</code>，标签列用分号 <code>;</code> 分隔。可「下载空白模板…」「导出会话表格（CSV）…」「按系统类型分别导出…」（在所选文件夹生成 <code>会话-linux.csv</code>、<code>会话-未设置.csv</code> 等）以及「导入表格 CSV…」。导出文件为 UTF-8 带 BOM、CRLF 换行，可直接用 Excel / WPS 编辑；导入时自动识别列名与表头顺序，兼容 UTF-8 / UTF-16 / GB18030，主机地址自动去空格，重复会话跳过，无效行按「第 N 行：原因」提示。</li>
-<li><strong>其他资源导出</strong>：按当前筛选条件导出快速命令、密钥库公钥（仅公钥）、已知主机指纹、脚本、宏清单（不含录制按键）、AWS SSM 连接配置（CSV）；「完整会话备份（JSON）」可导出并再次导入。所有导出均<strong>不包含密码、私钥口令、私钥与宏按键</strong>。</li>
-<li><strong>导入 / 导出 JSON</strong>：侧栏底部或菜单「会话 → 导入会话 / 导出会话」。导出的 JSON <strong>不包含密码、私钥口令等凭据</strong>；导入时重复会话会跳过。</li>
+<li><strong>其他资源导出</strong>：按当前筛选条件导出快速命令、密钥库公钥（仅公钥）、已知主机指纹、脚本、宏清单（不含录制按键）、AWS SSM 连接配置（CSV）。会话导入 / 导出仅提供表格规范模板（CSV），所有导出均<strong>不包含密码、私钥口令、私钥与宏按键</strong>。</li>
 <li><strong>从 Xshell / PuTTY / OpenSSH 导入</strong>：菜单「会话 → 从 Xshell / PuTTY / OpenSSH 导入…」，不检测软件安装位置，直接选择文件解析：</li>
 <li>OpenSSH：选择任意 <code>config</code> 文件（支持 Host / HostName / User / Port / IdentityFile / ServerAliveInterval / ForwardAgent，跳过通配符 Host 块）；</li>
 <li>Xshell：选择单个 <code>.xsh</code> 文件，或包含 <code>.xsh</code> 的会话文件夹（递归解析，最多 500 个文件）；</li>
@@ -364,7 +363,7 @@
 <h3 id="51">5.1 标签页、分屏与广播</h3>
 <ul>
 <li>新建标签：<code>Ctrl+Shift+T</code>（本地 Shell）或双击标签栏空白处 / 从侧栏双击已保存会话。</li>
-<li>双击标签可把当前会话克隆到新标签，自动复用内存中的连接凭据；右键标签可重命名（<code>F2</code>）、选择标签颜色、收藏、关闭其他标签等。</li>
+<li>双击标签可把当前会话克隆到新标签，自动复用内存中的连接凭据；右键标签可重命名（<code>F2</code>）、选择标签颜色、添加到分组栏 / 取消收藏、关闭其他标签等。</li>
 <li>标签栏支持拖拽排序与滚轮横向滚动；中键点击标签快速关闭。</li>
 <li><strong>拖拽标签分屏（Xshell 风格）</strong>：</li>
 <li>按住标签页<strong>向右水平拖拽</strong>：终端区域右半侧出现「左右分屏」虚线预览，松手后把<strong>当前打开的所有标签页</strong>按标签顺序一起排入左右分屏，每个标签页成为一个窗格并保留自己的会话与连接。</li>
@@ -464,7 +463,7 @@
 <li><strong>远程转发</strong>：在远端监听端口并转发到本机可访问的主机（类似 <code>ssh -R</code>）。</li>
 <li><strong>动态转发（SOCKS5）</strong>：在本机开启 SOCKS5 代理端口，通过 SSH 隧道访问远端网络。</li>
 <li>已保存规则与临时规则合并显示，可启动 / 停止，显示实时流量、连接数与错误信息；可勾选“连接后自动启动”。SSH 断开时自动清理自动启动的隧道。</li>
-<li><strong>终端内转发状态栏</strong>：每个 SSH 终端窗格底部固定显示「SSH 转发」状态栏——汇总「运行 r/t · 自启动 n」，逐条列出规则类型（本地 / 远程 / 动态）、名称、映射关系与实时状态（运行中 / 未启动 / 启动失败），行内可直接点「启动 / 停止 / 重试」；已保存规则带「自动启动」复选框，在当前终端勾选或取消即保存到会话配置，下次连接自动开启；临时规则标注「临时」，不参与自动启动。非 SSH 窗格不显示该状态栏。</li>
+<li><strong>终端内「SSH 转发」按钮</strong>：每个 SSH 终端窗格右下角悬浮紧凑的「SSH 转发」按钮（状态点 +「运行 r/t」或「未配置」），不占用终端高度；点击在按钮上方展开转发面板，汇总「运行 r/t · 自启动 n」，逐条列出规则类型（本地 / 远程 / 动态）、名称、映射关系与实时状态（运行中 / 未启动 / 启动失败），行内可直接点「启动 / 停止 / 重试」；已保存规则带「自动启动」复选框，在当前终端勾选或取消即保存到会话配置，下次连接自动开启；临时规则标注「临时」，不参与自动启动。面板底部提供「管理规则 / 配置规则」与「隧道面板」入口；非 SSH 窗格不显示该按钮。</li>
 <li>底部状态栏的隧道按钮显示「隧道 运行数/总数 · 自启 N」，点击打开端口转发面板。</li>
 </ul>
 <h3 id="72">7.2 网络工具箱</h3>
@@ -494,6 +493,7 @@
 <li><strong>SOCKS5 代理</strong>：本机启动无认证 SOCKS5 代理，按连接目标动态建立 SSM 转发通道。</li>
 <li><strong>端口转发</strong>：将内网主机的端口映射到本机，可保存进会话并一键启动。</li>
 <li><strong>实时状态与随时停止</strong>：SSM 弹窗页签下方的实时状态栏显示当前网络转发条数、运行中数量与正在连接数量，「会话」页签带进行中数量角标，正在连接的会话卡片显示旋转进度和「正在连接…」；主窗口底部状态栏显示「SSM 转发 N · 连接中 C」（没有打开终端标签页时也可见）。点击状态栏的 SSM 转发按钮可查看每条端口转发 / SOCKS5 / RDP 隧道的类型、状态与本地地址，单独停止任意一条或「全部停止」；SSM 弹窗实时状态栏与会话卡片的停止按钮同样可随时停止正在连接或运行中的会话，停止后计数与状态立即刷新。在新标签页连接 AWS SSM 终端 Shell 时，状态胶囊显示「正在连接 AWS SSM…」。</li>
+<li><strong>空闲断开自动重连</strong>：端口转发隧道断开后使用同一本地端口按 1 / 2 / 4 / 8 / 16 秒退避自动重连（连续 5 次失败才报错，稳定 30 秒后重置重试预算），重连前刷新 AWS 临时凭证；SSM 终端会话开启断线自动重连后同样自动重连并显示倒计时；SOCKS5 桥接在下次连接时自动重建；RDP 隧道不自动重连。</li>
 </ul>
 <blockquote>
 <p>使用 SSM 功能需要本机已安装 AWS CLI v2 与 AWS Session Manager Plugin，并在账号中开启 SSM Agent 在线实例。Qshell 在安装和连接时会给出缺失依赖的中文提示。</p>
@@ -548,7 +548,7 @@
 <h3 id="102">10.2 安全机制</h3>
 <ul>
 <li><strong>凭据保护</strong>：会话密码、私钥口令、代理密码、AWS 凭据、宏 / 脚本使用 Windows DPAPI 加密后落盘，不会以明文写入配置文件。</li>
-<li><strong>导出不含凭据</strong>：导出会话 JSON 仅包含连接信息，不包含任何密码或口令。</li>
+<li><strong>导出不含凭据</strong>：导出的表格 CSV 仅包含连接与资源清单信息，不包含任何密码、私钥口令或宏按键。</li>
 <li><strong>主机密钥校验</strong>：首次连接采用 TOFU 确认；主机密钥变化会拦截并提示，可在设置 → 数据与安全中管理已知主机。</li>
 <li><strong>更新校验</strong>：在线更新下载完成后校验 SHA-256，优先使用 Release 资产 digest，缺失时回退到 <code>SHA256SUMS.txt</code>。</li>
 </ul>
@@ -758,7 +758,7 @@ QShell.exe --open-session s-xxxxxxxx
 <li>反馈问题时建议附上：Qshell 版本号（设置 → 关于）、Windows 版本、协议与目标设备类型、完整错误提示或相关日志片段（请勿发送密码、私钥或未脱敏的敏感信息）。</li>
 </ul>
 <h2 id="changelog">15. 版本与更新</h2>
-<p>本手册对应 <strong>Qshell v1.5.66</strong>。当前版本为每个 SSH 终端窗格底部新增「SSH 转发」状态栏与自动启动开关（可就地启动 / 停止 / 重试，并逐条勾选是否自动启动），新增「导入 / 导出中心」：按 10 列规范模板导入导出会话 CSV、按系统类型分别导出，并按系统类型 / 标签 / 分组筛选导出各类资源；会话新增标签与系统类型；本地终端升级为内置纯 Go 命令解释器的本地 Shell，并自动探测本机 WSL 发行版。此前版本已包含窗口显示稳定性改进、端口转发本地冲突检测与终端 Ctrl+鼠标滚轮缩放、AWS SSM 实时连接状态与网络转发管理、在线更新国内 Gitee 镜像自动切换、分屏标签栏对齐 Xshell、分屏窗格可拖动调整大小与最大化 / 还原、拖拽分屏基于当前所有标签、分屏窗格独立标签栏、标签拖拽分屏（向右拖左右分屏、向下拖上下分屏）、标签配色跟随界面主题、快捷键提示同步、Qshell 品牌字标、快捷方式名称同步、界面强调色、Toast 与弹窗优化、手动选择文件解析导入会话等更新。完整更新日志请查看 <a href="https://github.com/flyinggood/QShell/releases">GitHub Releases</a> 或应用内「帮助 → 更新内容」。</p>
+<p>本手册对应 <strong>Qshell v1.5.67</strong>。当前版本把收藏改为「分组栏快捷链接」：标签右键「添加到分组栏 / 取消收藏」，分组栏「分组栏链接」区域以链接 chip 展示，支持悬停 × 与右键取消收藏；SSH 转发改为每个 SSH 终端窗格右下角的紧凑「SSH 转发」按钮，点击展开面板查看规则、就地启停并勾选自动启动。同时新增 AWS SSM 空闲断开自动重连（端口转发隧道、SSM 终端与 SOCKS5 桥接），修复多屏混合缩放环境下恢复窗口的分辨率异常，并把导入 / 导出统一为表格 CSV（移除 JSON 会话导入导出）。此前版本已包含导入 / 导出中心、标签与系统类型、本地 Shell、窗口显示稳定性改进、端口转发本地冲突检测、终端 Ctrl+鼠标滚轮缩放、AWS SSM 实时连接状态、在线更新国内 Gitee 镜像自动切换、分屏增强等更新。完整更新日志请查看 <a href="https://github.com/flyinggood/QShell/releases">GitHub Releases</a> 或应用内「帮助 → 更新内容」。</p>
       </article>
     </main>
   </div>
@@ -774,7 +774,7 @@ QShell.exe --open-session s-xxxxxxxx
         <a href="https://gitee.com/liwq12/qshell" target="_blank" rel="noopener">Gitee 镜像</a>
         <a href="index.html#pro">交流群</a>
       </div>
-      <div class="footer-copy"><span>© 2026 Qshell · 终端工作台</span><span>本手册对应 Qshell v1.5.66</span></div>
+      <div class="footer-copy"><span>© 2026 Qshell · 终端工作台</span><span>本手册对应 Qshell v1.5.67</span></div>
     </div>
   </footer>
   <button class="back-top" id="backTop" type="button" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-5 5m5-5 5 5"/></svg></button>

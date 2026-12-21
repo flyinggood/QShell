@@ -8,9 +8,9 @@
   <meta name="theme-color" content="#050912" />
   <link rel="icon" href="assets/site/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="assets/site/appicon.png" />
-  <link rel="stylesheet" href="assets/site/site.css?v=1.5.66.1" />
-  <link rel="stylesheet" href="assets/site/site-cool.css?v=1.5.66.1" />
-  <link rel="stylesheet" href="assets/site/site-team.css?v=1.5.66.1" />
+  <link rel="stylesheet" href="assets/site/site.css?v=1.5.67.1" />
+  <link rel="stylesheet" href="assets/site/site-cool.css?v=1.5.67.1" />
+  <link rel="stylesheet" href="assets/site/site-team.css?v=1.5.67.1" />
 </head>
 <body class="landing">
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -20,7 +20,7 @@
       <a class="brand-link" href="index.html" aria-label="Qshell 首页">
         <img src="assets/site/appicon.png" alt="" />
         <b>Qshell</b>
-        <small>v1.5.66</small>
+        <small>v1.5.67</small>
       </a>
       <nav class="site-nav" data-site-nav aria-label="主导航">
         <a href="#features">功能</a>
@@ -56,7 +56,7 @@
           <div class="hero-copy" data-reveal>
             <a class="release-pill" href="https://github.com/flyinggood/QShell/releases/latest" target="_blank" rel="noopener">
               <span class="tag">NEW</span>
-              <span>v1.5.66 正式发布 · 终端转发状态栏、导入导出中心与本地 Shell</span>
+              <span>v1.5.67 正式发布 · 分组栏快捷链接、SSH 转发按钮与自动重连</span>
               <span class="arrow" aria-hidden="true">→</span>
             </a>
             <h1>
@@ -78,7 +78,7 @@
               </a>
             </div>
             <div class="hero-meta">
-              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>v1.5.66 最新正式版</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>v1.5.67 最新正式版</span>
               <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Windows 10 / 11 · 无需管理员权限</span>
               <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>免费版即可使用 · 14 天 Pro 体验</span>
             </div>
@@ -93,7 +93,7 @@
                 <div class="win-bar" aria-hidden="true">
                   <span class="win-dots"><i></i><i></i><i></i></span>
                   <span class="win-title">Qshell — 终端工作台</span>
-                  <span class="win-badge">v1.5.66</span>
+                  <span class="win-badge">v1.5.67</span>
                 </div>
                 <div class="shot"><img src="assets/site/screens/workspace-dark.webp" width="1600" height="927" alt="Qshell 主界面：深色主题、会话列表与终端工作区" /></div>
                 <div class="scanline" aria-hidden="true"></div>
@@ -225,7 +225,7 @@
           <div class="card third glow-card" data-reveal data-delay="1" data-spotlight>
             <div class="ico violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="8"/></svg></div>
             <h3>端口转发与网络工具箱</h3>
-            <p>本地 / 远程 / 动态 SOCKS5 隧道可保存并自动启动；每个 SSH 终端窗格底部自带「SSH 转发」状态栏，逐条显示类型、映射与实时状态，可就地启动 / 停止并勾选「自动启动」；内置端口检测、HTTP 探测、DNS 解析、TLS 证书解析与 SPKI Pin 校验。</p>
+            <p>本地 / 远程 / 动态 SOCKS5 隧道可保存并自动启动；每个 SSH 终端窗格右下角悬浮紧凑的「SSH 转发」按钮，不占用终端高度，点击展开面板即可逐条查看类型、映射与实时状态，就地启动 / 停止并勾选「自动启动」；内置端口检测、HTTP 探测、DNS 解析、TLS 证书解析与 SPKI Pin 校验。</p>
           </div>
           <div class="card third glow-card" data-reveal data-delay="2" data-spotlight>
             <div class="ico amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg></div>
@@ -240,7 +240,7 @@
     <section class="section live-section" id="live">
       <div class="wrap live-grid">
         <div class="live-copy" data-reveal>
-          <span class="kicker">v1.5.66 · Live Control</span>
+          <span class="kicker">v1.5.67 · Live Control</span>
           <h2>连接看得见，<br /><span class="grad-text">转发停得下。</span></h2>
           <p>AWS SSM 不再是一个看不见的黑盒。正在连接几条、运行中几条、当前有几条网络转发，主窗口状态栏和 SSM 弹窗里始终清清楚楚；任何一条隧道，都能随时单独停止或一键全部停止。</p>
           <ul class="live-points">
@@ -330,7 +330,7 @@
               <h3>终端工作台</h3>
               <p>曜石黑主题下，侧边会话管理、顶部分组栏与终端工作区层次清晰；标题栏显示 Qshell 字标与版本。</p>
               <ul class="tour-points">
-                <li>会话列表、分组与收藏，打开即连</li>
+                <li>会话列表、分组与分组栏链接，打开即连</li>
                 <li>多标签、拖拽分屏与广播输入</li>
                 <li>8 套统一主题，界面与终端风格一致</li>
               </ul>
@@ -439,24 +439,24 @@
           <div>
             <div class="dl-brand">
               <img src="assets/site/appicon.png" alt="Qshell 图标" />
-              <div><b>Qshell for Windows</b><span>版本 v1.5.66 · Windows 10 / 11 · WebView2</span></div>
+              <div><b>Qshell for Windows</b><span>版本 v1.5.67 · Windows 10 / 11 · WebView2</span></div>
             </div>
             <h2>现在，<span class="grad-text">升级你的终端。</span></h2>
             <p>推荐使用安装程序：按当前用户安装、无需管理员权限，自动创建 Qshell 桌面与开始菜单快捷方式，支持应用内在线更新。也可以直接下载便携版，解压即用。</p>
             <div class="dl-actions">
-              <a class="btn primary" href="https://github.com/flyinggood/QShell/releases/latest/download/QShell-Setup-v1.5.66.exe">
+              <a class="btn primary" href="https://github.com/flyinggood/QShell/releases/latest/download/QShell-Setup-v1.5.67.exe">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
                 下载安装程序
               </a>
               <a class="btn ghost" href="https://github.com/flyinggood/QShell/releases/latest/download/QShell.exe">下载便携版</a>
               <a class="btn ghost" href="https://github.com/flyinggood/QShell/releases" target="_blank" rel="noopener">全部版本</a>
             </div>
-            <div class="dl-note">安装包文件名：QShell-Setup-v1.5.66.exe · 快捷方式显示为 Qshell · 卸载时保留您的会话与设置（%APPDATA%\QShell）。</div>
+            <div class="dl-note">安装包文件名：QShell-Setup-v1.5.67.exe · 快捷方式显示为 Qshell · 卸载时保留您的会话与设置（%APPDATA%\QShell）。</div>
             <div class="dl-note">GitHub 访问不畅时，可使用 <a href="https://gitee.com/liwq12/qshell/releases" target="_blank" rel="noopener">Gitee 国内镜像</a> 下载；应用内在线更新也会在 GitHub 不可用时自动切换到 Gitee。</div>
           </div>
           <div>
             <div class="asset-list">
-              <a class="asset" href="https://github.com/flyinggood/QShell/releases/latest/download/QShell-Setup-v1.5.66.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>QShell-Setup-v1.5.66.exe<span>Windows 安装程序</span></a>
+              <a class="asset" href="https://github.com/flyinggood/QShell/releases/latest/download/QShell-Setup-v1.5.67.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>QShell-Setup-v1.5.67.exe<span>Windows 安装程序</span></a>
               <a class="asset" href="https://github.com/flyinggood/QShell/releases/latest/download/QShell.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5h14v14H5z"/><path d="m9 9 2 3-2 3M13 15h3"/></svg>QShell.exe<span>便携版</span></a>
               <a class="asset" href="https://github.com/flyinggood/QShell/releases/latest/download/serialcal.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h16v8H4zM8 12h.01M12 12h.01M16 12h.01"/></svg>serialcal.exe<span>串口校准工具</span></a>
               <a class="asset" href="https://github.com/flyinggood/QShell/releases/latest/download/SHA256SUMS.txt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg>SHA256SUMS.txt<span>SHA-256 校验值</span></a>
@@ -572,18 +572,18 @@
             <div class="team-card-head">
               <div class="team-avatar">
                 <img src="assets/site/team/Ljiangx.jpg" alt="Ljiangx 头像" loading="lazy" width="72" height="72" />
-                <span class="team-presence" title="高级开发工程师"></span>
+                <span class="team-presence" title="首席架构师"></span>
               </div>
               <div class="team-identity">
-                <span class="team-role">高级开发工程师</span>
+                <span class="team-role">首席架构师</span>
                 <h3>Ljiangx</h3>
                 <a href="https://github.com/Ljiangx" target="_blank" rel="noopener">github.com/Ljiangx
                   <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
                 </a>
               </div>
             </div>
-            <p>Qshell 团队成员、代码贡献者，高级开发工程师。参与 Qshell 的功能开发与代码贡献，和团队一起把终端与运维场景里的细节打磨得更顺手。</p>
-            <div class="team-tags"><span>团队成员</span><span>代码贡献者</span><span>高级开发工程师</span></div>
+            <p>Qshell 团队成员、首席架构师、代码贡献者。参与 Qshell 的功能开发与代码贡献，和团队一起把终端与运维场景里的细节打磨得更顺手。</p>
+            <div class="team-tags"><span>团队成员</span><span>代码贡献者</span><span>首席架构师</span></div>
           </article>
         </div>
 
@@ -623,13 +623,13 @@
               <div class="contrib-row">
                 <div class="contrib-person">
                   <img src="assets/site/team/Ljiangx.jpg" alt="" loading="lazy" width="32" height="32" />
-                  <div><b>Ljiangx</b><span>团队成员 · 高级开发工程师</span></div>
+                  <div><b>Ljiangx</b><span>团队成员 · 首席架构师</span></div>
                   <strong>代码贡献者</strong>
                 </div>
-                <div class="contrib-meta"><span>团队成员</span><span>代码贡献者</span><span>高级开发工程师</span></div>
+                <div class="contrib-meta"><span>团队成员</span><span>代码贡献者</span><span>首席架构师</span></div>
               </div>
             </div>
-            <p class="contrib-note">数据来自 Qshell 源码仓库 Git 提交历史，按提交次数统计。团队角色不等同于代码提交量；Ljiangx 为团队成员、高级开发工程师（代码贡献者），未计入提交次数占比。</p>
+            <p class="contrib-note">数据来自 Qshell 源码仓库 Git 提交历史，按提交次数统计。团队角色不等同于代码提交量；Ljiangx 为团队成员、首席架构师（代码贡献者），未计入提交次数占比。</p>
           </div>
         </div>
       </div>
@@ -658,7 +658,7 @@
   <button class="back-top" id="backTop" type="button" aria-label="回到顶部" title="回到顶部">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-5 5m5-5 5 5"/></svg>
   </button>
-  <script src="assets/site/site.js?v=1.5.66.1"></script>
-  <script src="assets/site/site-cool.js?v=1.5.66.1"></script>
+  <script src="assets/site/site.js?v=1.5.67.1"></script>
+  <script src="assets/site/site-cool.js?v=1.5.67.1"></script>
 </body>
 </html>
