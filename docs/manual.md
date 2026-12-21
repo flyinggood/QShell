@@ -1,6 +1,6 @@
 # Qshell 使用手册
 
-> **适用版本：v1.5.67** · 更新日期：2026-12-21 · 适用平台：Windows 10 / 11 · macOS（Apple Silicon + Intel 通用包）
+> **适用版本：v1.5.68** · 更新日期：2026-12-21 · 适用平台：Windows 10 / 11（macOS 版按需发布）
 
 Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH、Telnet、RLogin、串口、本地 Shell（含 WSL）、AWS SSM、SFTP / QFTP 文件传输、端口转发、ZMODEM 传输、多标签分屏与广播输入放进一个轻量的原生窗口里。本手册按「装好就能用」的顺序编写，既适合第一次接触 Qshell 的用户，也适合作为日常查阅的速查文档。
 
@@ -10,14 +10,14 @@ Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH
 
 | 项目 | 要求 |
 |---|---|
-| 操作系统 | Windows 10 / 11（64 位）；macOS（Apple Silicon + Intel 通用包） |
+| 操作系统 | Windows 10 / 11（64 位）；macOS 版按需发布（加 QQ 群 747478069 联系作者） |
 | 运行环境 | 系统自带 WebView2 Runtime（Windows 11 默认内置；Windows 10 如缺失请安装 Microsoft Edge WebView2 Runtime） |
 | 安装权限 | 默认按当前用户安装到 `%LOCALAPPDATA%\Programs\QShell`，**无需管理员权限** |
 | 数据目录 | `%APPDATA%\QShell`（保存会话、设置、密钥索引与日志） |
 
 ### 1.2 安装
 
-1. 打开[下载页面](index.html#download)、GitHub Releases 或 Gitee 国内镜像（`https://gitee.com/liwq12/qshell/releases`），下载 `QShell-Setup-v1.5.67.exe`。
+1. 打开[下载页面](index.html#download)、GitHub Releases 或 Gitee 国内镜像（`https://gitee.com/liwq12/qshell/releases`），下载 `QShell-Setup-v1.5.68.exe`。
 2. 双击运行安装程序，按向导确认安装位置与选项：
    - 是否创建桌面快捷方式与开始菜单快捷方式（快捷方式显示为 **Qshell**，文件名为 `Qshell.lnk`）；
    - 可附加安装 Android / 串口校准工具 `serialcal.exe`、AWS SSM 依赖检测等。
@@ -26,7 +26,7 @@ Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH
 
 也可以直接下载便携版 `QShell.exe` 双击运行，免安装。首次运行会自动创建数据目录。
 
-macOS 用户请下载 `QShell-v1.5.67-macos-universal.zip`，解压得到 `QShell.app` 并拖入「应用程序」文件夹；应用未签名 / 未公证，首次打开需在「系统设置 → 隐私与安全性」中允许，或执行 `xattr -cr QShell.app`。
+macOS 版按需发布，加 QQ 群 747478069 联系作者；公开下载页与 Release 日常仅提供 Windows 版本。
 
 ### 1.3 第一次打开
 
@@ -114,8 +114,8 @@ macOS 用户请下载 `QShell-v1.5.67-macos-universal.zip`，解压得到 `QShel
 
 SSH 是 Qshell 的核心协议，支持：
 
-- **认证方式**：密码、公钥（OpenSSH Ed25519 / RSA / ECDSA，可带口令）、SSH 用户证书（`*-cert.pub`）、键盘交互（含 OTP 问答）、无认证。
-- **算法兼容**：不限制算法，现代算法优先、老旧算法兜底，兼容只支持 `diffie-hellman-group1-sha1`、`aes*-cbc`、`3des-cbc`、`hmac-md5`、`ssh-rsa`、`ssh-dss` 等老设备；无共同算法时错误信息会列出服务器支持的算法。
+- **认证方式**：密码、公钥（OpenSSH Ed25519 / RSA / ECDSA，可带口令）、SSH 用户证书（`*-cert.pub`）、键盘交互（含 OTP 问答）、无认证；支持公钥 + 密码 / 键盘交互组合认证（`AuthenticationMethods publickey,password` / `publickey,keyboard-interactive`），仅在服务端要求二次验证时询问密码。
+- **算法兼容**：不限制算法，现代算法优先、老旧算法兜底；支持信创服务器国密套件（`sm2-sm3` 密钥交换、`sm2` 主机密钥与用户公钥 / SM2 签名、`sm4-ctr` / `sm4-cbc`、`hmac-sm3`，兼容 OpenSSH / PKCS#8 / SEC1 SM2 私钥）和 1024 位 DH-GEX；同时兼容只支持 `diffie-hellman-group1-sha1`、`aes*-cbc`、`3des-cbc`、`hmac-md5`、`ssh-rsa`、`ssh-dss` 等老设备；无共同算法时错误信息会列出服务器支持的算法。
 - **跳板机（ProxyJump）**：在会话属性 → 连接选择任意已保存 SSH 会话作为跳板，支持多级链路与循环检测。
 - **会话代理**：不使用 / HTTP CONNECT / SOCKS5 / SOCKS4·4a；支持代理用户名与密码（DPAPI 加密保存）。
 - **SSH Agent 转发**：会话属性 → 连接勾选「转发 SSH Agent」；Windows 需要 OpenSSH Authentication Agent 服务处于运行状态。
@@ -263,8 +263,7 @@ SSH 是 Qshell 的核心协议，支持：
 - **远程转发**：在远端监听端口并转发到本机可访问的主机（类似 `ssh -R`）。
 - **动态转发（SOCKS5）**：在本机开启 SOCKS5 代理端口，通过 SSH 隧道访问远端网络。
 - 已保存规则与临时规则合并显示，可启动 / 停止，显示实时流量、连接数与错误信息；可勾选“连接后自动启动”。SSH 断开时自动清理自动启动的隧道。
-- **终端内「SSH 转发」按钮**：每个 SSH 终端窗格右下角悬浮紧凑的「SSH 转发」按钮（状态点 +「运行 r/t」或「未配置」），不占用终端高度；点击在按钮上方展开转发面板，汇总「运行 r/t · 自启动 n」，逐条列出规则类型（本地 / 远程 / 动态）、名称、映射关系与实时状态（运行中 / 未启动 / 启动失败），行内可直接点「启动 / 停止 / 重试」；已保存规则带「自动启动」复选框，在当前终端勾选或取消即保存到会话配置，下次连接自动开启；临时规则标注「临时」，不参与自动启动。面板底部提供「管理规则 / 配置规则」与「隧道面板」入口；非 SSH 窗格不显示该按钮。
-- 底部状态栏的隧道按钮显示「隧道 运行数/总数 · 自启 N」，点击打开端口转发面板。
+- **底部状态栏「SSH 转发」按钮**：位于当前 SSH 终端状态栏的服务器版本号（如 `OpenSSH_9.6`）之后，沿用状态栏紧凑按钮样式（「SSH 转发 运行 r/t」或「未配置」），不再占用终端区域；点击在按钮上方展开转发面板，汇总「运行 r/t · 自启动 n」，逐条列出规则类型（本地 / 远程 / 动态）、名称、映射关系与实时状态（运行中 / 未启动 / 启动失败），行内可直接点「启动 / 停止 / 重试」；已保存规则带「自动启动」复选框，在当前终端勾选或取消即保存到会话配置，下次连接自动开启；临时规则标注「临时」，不参与自动启动。面板底部提供「管理规则 / 配置规则」与「隧道面板」入口；非 SSH 窗格不显示，右侧不再重复显示「隧道 x/y」按钮。
 
 ### 7.2 网络工具箱
 
@@ -391,7 +390,7 @@ QShell.exe --open-session s-xxxxxxxx
 这是首次连接该主机的正常保护。核对弹窗中的 SHA256 指纹与服务器管理员提供的指纹一致后，点击「仍然信任并继续」。如果之前连接过但指纹发生变化，请先确认服务器是否重装或存在中间人风险；确认无误后可在 设置 → 数据与安全 中删除旧指纹再重新信任。
 
 ### Q2：连接时提示没有共同算法或老服务器连不上？
-Qshell 已放开算法兼容（含 CBC、3DES、hmac-md5、ssh-rsa、ssh-dss 等），若仍失败请展开错误信息，其中会列出服务器提供的算法；确认服务器地址与端口是否正确。
+Qshell 已放开算法兼容（含国密 SM2 / SM3 / SM4、1024 位 DH-GEX、CBC、3DES、hmac-md5、ssh-rsa、ssh-dss 等），若仍失败请展开错误信息，其中会列出服务器提供的算法；确认服务器地址与端口是否正确。
 
 ### Q3：保存的会话、设置放在哪里？升级会丢吗？
 保存在 `%APPDATA%\QShell`（或你更改后的数据目录）。覆盖安装、升级与卸载都不会删除该目录；升级前仍建议在 设置 → 数据与安全 中查看数据目录位置并定期备份。
@@ -420,8 +419,8 @@ Qshell 已放开算法兼容（含 CBC、3DES、hmac-md5、ssh-rsa、ssh-dss 等
 ### Q11：忘记锁定密码怎么办？
 锁定终端仅遮挡当前窗口并保持连接，不保存可恢复的明文密码；如忘记解锁密码，可关闭 Qshell 进程后重新启动（会话不会丢失，已保存凭据仍由系统 DPAPI 保护）。
 
-### Q12：macOS 版从哪里下载？
-当前版本 v1.5.67 已在 [GitHub Releases](https://github.com/flyinggood/QShell/releases/tag/v1.5.67) 提供 `QShell-v1.5.67-macos-universal.zip`（Apple Silicon + Intel 通用包，校验文件 `QShell-v1.5.67-macos-universal.zip.sha256`），可在[下载页面](index.html#download)获取。macOS 版未签名 / 未公证，首次打开请在「系统设置 → 隐私与安全性」中允许，或执行 `xattr -cr QShell.app`；后续版本默认按需发布，需要时请加 QQ 群 747478069 联系作者。
+### Q12：macOS 版从哪里获取？
+macOS 版按需发布，请加 QQ 群 747478069 联系作者；公开下载页与 Release 日常仅提供 Windows 版本。
 
 ## 14. 免费版、Pro 授权与获取支持
 
@@ -447,4 +446,4 @@ Qshell 已放开算法兼容（含 CBC、3DES、hmac-md5、ssh-rsa、ssh-dss 等
 
 ## 15. 版本与更新
 
-本手册对应 **Qshell v1.5.67**。当前版本把收藏改为「分组栏快捷链接」：标签右键「添加到分组栏 / 取消收藏」，分组栏「分组栏链接」区域以链接 chip 展示，支持悬停 × 与右键取消收藏；SSH 转发改为每个 SSH 终端窗格右下角的紧凑「SSH 转发」按钮，点击展开面板查看规则、就地启停并勾选自动启动。同时新增 AWS SSM 空闲断开自动重连（端口转发隧道、SSM 终端与 SOCKS5 桥接），修复多屏混合缩放环境下恢复窗口的分辨率异常，并把导入 / 导出统一为表格 CSV（移除 JSON 会话导入导出），同时发布 macOS 通用包 `QShell-v1.5.67-macos-universal.zip`（Apple Silicon + Intel）。此前版本已包含导入 / 导出中心、标签与系统类型、本地 Shell、窗口显示稳定性改进、端口转发本地冲突检测、终端 Ctrl+鼠标滚轮缩放、AWS SSM 实时连接状态、在线更新国内 Gitee 镜像自动切换、分屏增强等更新。完整更新日志请查看 [GitHub Releases](https://github.com/flyinggood/QShell/releases) 或应用内「帮助 → 更新内容」。
+本手册对应 **Qshell v1.5.68**。当前版本增强信创 SSH 兼容：支持 `sm2-sm3` 密钥交换、`sm2` 主机密钥 / 用户公钥、`sm4-ctr` / `sm4-cbc`、`hmac-sm3`、公钥 + 密码 / 键盘交互组合认证与 1024 位 DH-GEX；修复最小化恢复时的闪屏与卡顿，改用单次原生无重绘微调完成 DPI 校正；SSH 转发入口移至底部状态栏服务器版本号之后，分组栏快捷链接去掉单独文字标签与分隔线。此前版本已包含导入 / 导出中心、标签与系统类型、本地 Shell、AWS SSM 空闲断开自动重连、窗口显示稳定性改进、端口转发本地冲突检测、终端 Ctrl+鼠标滚轮缩放、在线更新国内 Gitee 镜像自动切换、分屏增强等更新。完整更新日志请查看 [GitHub Releases](https://github.com/flyinggood/QShell/releases) 或应用内「帮助 → 更新内容」。
