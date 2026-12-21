@@ -268,7 +268,10 @@
     window.addEventListener('load', scheduleResize, { once: true });
     window.addEventListener('resize', scheduleResize, { passive: true });
     if ('ResizeObserver' in window) {
-      new ResizeObserver(function () { scheduleResize(); }).observe(hero);
+      new ResizeObserver(function (entries) {
+        var box = entries[0].contentRect;
+        if (Math.abs(box.width - W) > 0.5 || Math.abs(box.height - H) > 0.5) scheduleResize();
+      }).observe(hero);
     }
     hero.addEventListener('pointermove', function (e) {
       var rect = canvas.getBoundingClientRect();
