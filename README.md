@@ -10,7 +10,7 @@
 
 ---
 
-Qshell 是一款面向工程师与运维人员的 Windows 桌面终端工作台（macOS 版按需提供，见下方说明）：SSH、Telnet、RLogin、串口、本地 Shell（含 WSL）、SFTP 文件传输、端口转发、AWS SSM 会话、ZMODEM / XMODEM / YMODEM 文件传输、多标签分屏、多窗口与撰写栏、广播输入，一处完成。原生桌面客户端，安装即用，轻量、启动快、占用低。
+Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端工作台（macOS 版按需发布，当前 v1.5.67 已提供通用包，见下方说明）：SSH、Telnet、RLogin、串口、本地 Shell（含 WSL）、SFTP 文件传输、端口转发、AWS SSM 会话、ZMODEM / XMODEM / YMODEM 文件传输、多标签分屏、多窗口与撰写栏、广播输入，一处完成。原生桌面客户端，安装即用，轻量、启动快、占用低。
 
 > 本仓库只提供产品介绍与安装包下载，不包含源代码。
 
@@ -24,11 +24,12 @@ Qshell 是一款面向工程师与运维人员的 Windows 桌面终端工作台�
 |---|---|
 | `QShell-Setup-v1.5.67.exe` | Windows 图形安装程序（按用户安装，无需管理员权限，支持应用内在线更新） |
 | `QShell.exe` | Windows 便携版，下载即用 |
+| `QShell-v1.5.67-macos-universal.zip` | macOS 通用包（Apple Silicon + Intel），解压得到 `QShell.app`；校验文件为同名 `.sha256` |
 | `serialcal.exe` | 串口帧格式 / 波特率校准工具（Windows，配合 RS232 / 串口设备使用） |
 | `SHA256SUMS.txt` | 以上 Windows 文件的 SHA-256 校验值 |
 
 - Windows 10 / 11，需要系统自带的 WebView2 运行时。
-- **macOS 版按需发布**：不随每个版本公开提供；需要 macOS 版请加 QQ 群 **747478069** 联系作者。
+- **macOS（当前 v1.5.67 已发布）**：下载 `QShell-v1.5.67-macos-universal.zip`，解压得到 `QShell.app`；未签名 / 未公证，首次打开请在「系统设置 → 隐私与安全性」中允许，或执行 `xattr -cr QShell.app`；建议拖入「应用程序」文件夹，之后可在应用内检查更新。后续版本默认按需发布，需要时请加 QQ 群 **747478069** 联系作者。
 - **国内镜像（Gitee）**：<https://gitee.com/liwq12/qshell> 同步发布 Windows 安装包。
 - 安装 v1.5.0 及以上版本后，可在「帮助 → 检查更新…」里一键升级到新版本；从 v1.5.63 起，GitHub 不可达或下载失败时会自动切换到 Gitee 国内镜像完成检查与下载，并校验同一份 SHA-256。
 
@@ -111,6 +112,7 @@ Qshell 是一款面向工程师与运维人员的 Windows 桌面终端工作台�
 - **多屏混合缩放分辨率修复**：从任务栏 / 托盘恢复最小化的最大化窗口时，若 WebView2 仍沿用副屏 DPI，会自动校正并重新适配界面与终端字号，不再出现整个界面被异常放大或缩小。
 - **导入 / 导出只保留表格（CSV）**：移除会话 JSON 导入 / 导出入口与旧菜单项，保留导入 / 导出中心（10 列规范模板 CSV、按系统类型 / 标签 / 分组筛选导出各类资源 CSV）；所有导出仍不包含密码、私钥口令与宏按键。
 - **SSM 端口转发登录冲突说明**：浏览器 Cookie 只按主机名隔离、不区分端口，同一主机名访问多个转发服务会互相覆盖登录态；不同服务请使用不同主机名（如 `127.0.0.1` 与 `localhost`）或独立浏览器配置文件。
+- **macOS 通用包同步发布**：提供 `QShell-v1.5.67-macos-universal.zip`（Apple Silicon + Intel），解压得到 `QShell.app`；未签名 / 未公证，首次打开需按系统提示允许。
 
 ### v1.5.66
 终端转发状态栏、导入 / 导出中心与本地 Shell：

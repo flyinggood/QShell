@@ -1,6 +1,6 @@
 # Qshell 使用手册
 
-> **适用版本：v1.5.67** · 更新日期：2026-12-21 · 适用平台：Windows 10 / 11（macOS 版按需提供）
+> **适用版本：v1.5.67** · 更新日期：2026-12-21 · 适用平台：Windows 10 / 11 · macOS（Apple Silicon + Intel 通用包）
 
 Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH、Telnet、RLogin、串口、本地 Shell（含 WSL）、AWS SSM、SFTP / QFTP 文件传输、端口转发、ZMODEM 传输、多标签分屏与广播输入放进一个轻量的原生窗口里。本手册按「装好就能用」的顺序编写，既适合第一次接触 Qshell 的用户，也适合作为日常查阅的速查文档。
 
@@ -10,7 +10,7 @@ Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH
 
 | 项目 | 要求 |
 |---|---|
-| 操作系统 | Windows 10 / 11（64 位）；macOS 版按需发布 |
+| 操作系统 | Windows 10 / 11（64 位）；macOS（Apple Silicon + Intel 通用包） |
 | 运行环境 | 系统自带 WebView2 Runtime（Windows 11 默认内置；Windows 10 如缺失请安装 Microsoft Edge WebView2 Runtime） |
 | 安装权限 | 默认按当前用户安装到 `%LOCALAPPDATA%\Programs\QShell`，**无需管理员权限** |
 | 数据目录 | `%APPDATA%\QShell`（保存会话、设置、密钥索引与日志） |
@@ -25,6 +25,8 @@ Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH
 4. 从旧版本升级时直接运行新版安装程序覆盖即可；向导会自动保留已有会话、设置与密钥，并替换旧的 `QShell.lnk` 快捷方式。
 
 也可以直接下载便携版 `QShell.exe` 双击运行，免安装。首次运行会自动创建数据目录。
+
+macOS 用户请下载 `QShell-v1.5.67-macos-universal.zip`，解压得到 `QShell.app` 并拖入「应用程序」文件夹；应用未签名 / 未公证，首次打开需在「系统设置 → 隐私与安全性」中允许，或执行 `xattr -cr QShell.app`。
 
 ### 1.3 第一次打开
 
@@ -419,7 +421,7 @@ Qshell 已放开算法兼容（含 CBC、3DES、hmac-md5、ssh-rsa、ssh-dss 等
 锁定终端仅遮挡当前窗口并保持连接，不保存可恢复的明文密码；如忘记解锁密码，可关闭 Qshell 进程后重新启动（会话不会丢失，已保存凭据仍由系统 DPAPI 保护）。
 
 ### Q12：macOS 版从哪里下载？
-macOS 版不随每个版本公开发布，仅按需提供；需要 macOS 版请加入 QQ 群 747478069 联系作者。
+当前版本 v1.5.67 已在 [GitHub Releases](https://github.com/flyinggood/QShell/releases/tag/v1.5.67) 提供 `QShell-v1.5.67-macos-universal.zip`（Apple Silicon + Intel 通用包，校验文件 `QShell-v1.5.67-macos-universal.zip.sha256`），可在[下载页面](index.html#download)获取。macOS 版未签名 / 未公证，首次打开请在「系统设置 → 隐私与安全性」中允许，或执行 `xattr -cr QShell.app`；后续版本默认按需发布，需要时请加 QQ 群 747478069 联系作者。
 
 ## 14. 免费版、Pro 授权与获取支持
 
@@ -445,4 +447,4 @@ macOS 版不随每个版本公开发布，仅按需提供；需要 macOS 版请�
 
 ## 15. 版本与更新
 
-本手册对应 **Qshell v1.5.67**。当前版本把收藏改为「分组栏快捷链接」：标签右键「添加到分组栏 / 取消收藏」，分组栏「分组栏链接」区域以链接 chip 展示，支持悬停 × 与右键取消收藏；SSH 转发改为每个 SSH 终端窗格右下角的紧凑「SSH 转发」按钮，点击展开面板查看规则、就地启停并勾选自动启动。同时新增 AWS SSM 空闲断开自动重连（端口转发隧道、SSM 终端与 SOCKS5 桥接），修复多屏混合缩放环境下恢复窗口的分辨率异常，并把导入 / 导出统一为表格 CSV（移除 JSON 会话导入导出）。此前版本已包含导入 / 导出中心、标签与系统类型、本地 Shell、窗口显示稳定性改进、端口转发本地冲突检测、终端 Ctrl+鼠标滚轮缩放、AWS SSM 实时连接状态、在线更新国内 Gitee 镜像自动切换、分屏增强等更新。完整更新日志请查看 [GitHub Releases](https://github.com/flyinggood/QShell/releases) 或应用内「帮助 → 更新内容」。
+本手册对应 **Qshell v1.5.67**。当前版本把收藏改为「分组栏快捷链接」：标签右键「添加到分组栏 / 取消收藏」，分组栏「分组栏链接」区域以链接 chip 展示，支持悬停 × 与右键取消收藏；SSH 转发改为每个 SSH 终端窗格右下角的紧凑「SSH 转发」按钮，点击展开面板查看规则、就地启停并勾选自动启动。同时新增 AWS SSM 空闲断开自动重连（端口转发隧道、SSM 终端与 SOCKS5 桥接），修复多屏混合缩放环境下恢复窗口的分辨率异常，并把导入 / 导出统一为表格 CSV（移除 JSON 会话导入导出），同时发布 macOS 通用包 `QShell-v1.5.67-macos-universal.zip`（Apple Silicon + Intel）。此前版本已包含导入 / 导出中心、标签与系统类型、本地 Shell、窗口显示稳定性改进、端口转发本地冲突检测、终端 Ctrl+鼠标滚轮缩放、AWS SSM 实时连接状态、在线更新国内 Gitee 镜像自动切换、分屏增强等更新。完整更新日志请查看 [GitHub Releases](https://github.com/flyinggood/QShell/releases) 或应用内「帮助 → 更新内容」。
