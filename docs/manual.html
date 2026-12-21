@@ -17,7 +17,7 @@
       <a class="brand-link" href="index.html" aria-label="Qshell 首页">
         <img src="assets/site/appicon.png" alt="" />
         <b>Qshell</b>
-        <small>v1.5.64</small>
+        <small>v1.5.65</small>
       </a>
       <nav class="site-nav" data-site-nav aria-label="主导航">
         <a href="index.html#features">功能</a>
@@ -48,7 +48,7 @@
       <h1>Qshell 使用手册</h1>
       <p class="sub">从安装、第一个 SSH 会话，到 QFTP 断点续传、AWS SSM、端口转发与效率技巧，一份手册覆盖日常使用的全部关键操作。</p>
       <div class="manual-meta">
-        <span class="pill accent">适用版本 v1.5.64</span>
+        <span class="pill accent">适用版本 v1.5.65</span>
         <span class="pill">Windows 10 / 11</span>
         <span class="pill">约 20 分钟阅读</span>
         <button class="pill btn-like" type="button" data-print>打印 / 另存为 PDF</button>
@@ -175,7 +175,7 @@
       <article class="manual-article">
 <h1 id="qshell">Qshell 使用手册</h1>
 <blockquote>
-<p><strong>适用版本：v1.5.64</strong> · 更新日期：2026-12-21 · 适用平台：Windows 10 / 11（macOS 版按需提供）</p>
+<p><strong>适用版本：v1.5.65</strong> · 更新日期：2026-12-21 · 适用平台：Windows 10 / 11（macOS 版按需提供）</p>
 </blockquote>
 <p>Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH、Telnet、RLogin、串口、本地终端、AWS SSM、SFTP / QFTP 文件传输、端口转发、ZMODEM 传输、多标签分屏与广播输入放进一个轻量的原生窗口里。本手册按「装好就能用」的顺序编写，既适合第一次接触 Qshell 的用户，也适合作为日常查阅的速查文档。</p>
 <h2 id="quick-start">1. 快速开始</h2>
@@ -208,7 +208,7 @@
 </table>
 <h3 id="12">1.2 安装</h3>
 <ol>
-<li>打开<a href="index.html#download">下载页面</a>、GitHub Releases 或 Gitee 国内镜像（<code>https://gitee.com/liwq12/qshell/releases</code>），下载 <code>QShell-Setup-v1.5.64.exe</code>。</li>
+<li>打开<a href="index.html#download">下载页面</a>、GitHub Releases 或 Gitee 国内镜像（<code>https://gitee.com/liwq12/qshell/releases</code>），下载 <code>QShell-Setup-v1.5.65.exe</code>。</li>
 <li>双击运行安装程序，按向导确认安装位置与选项：
    - 是否创建桌面快捷方式与开始菜单快捷方式（快捷方式显示为 <strong>Qshell</strong>，文件名为 <code>Qshell.lnk</code>）；
    - 可附加安装 Android / 串口校准工具 <code>serialcal.exe</code>、AWS SSM 依赖检测等。</li>
@@ -387,7 +387,7 @@
 <h3 id="53">5.3 查找、字体缩放与全屏</h3>
 <ul>
 <li>按 <code>Ctrl+F</code> 打开终端查找栏，可切换区分大小写、全词匹配、正则表达式；非法正则会在查找栏内提示。</li>
-<li><code>Ctrl+=</code> / <code>Ctrl+-</code> 缩放终端字体，<code>Ctrl+0</code> 恢复默认。</li>
+<li><code>Ctrl+=</code> / <code>Ctrl+-</code> 缩放终端字体，<code>Ctrl+0</code> 恢复默认；也可以按住 <code>Ctrl</code>（macOS 为 <code>Cmd</code>）滚动鼠标滚轮缩放，普通滚轮仍滚动终端回滚缓冲区。</li>
 <li><code>F11</code> 进入终端全屏（专注模式），隐藏界面外壳并铺满屏幕；右上角按钮或 <code>F11</code> 退出。</li>
 <li>右键菜单「导出终端内容」可将当前滚动缓冲与屏幕内容导出为纯文本文件。</li>
 </ul>
@@ -753,7 +753,7 @@ QShell.exe --open-session s-xxxxxxxx
 <li>反馈问题时建议附上：Qshell 版本号（设置 → 关于）、Windows 版本、协议与目标设备类型、完整错误提示或相关日志片段（请勿发送密码、私钥或未脱敏的敏感信息）。</li>
 </ul>
 <h2 id="changelog">15. 版本与更新</h2>
-<p>本手册对应 <strong>Qshell v1.5.64</strong>。当前版本新增 AWS SSM 实时连接状态与网络转发管理：SSM 弹窗实时状态栏与主窗口底部状态栏显示正在连接数量、运行中数量与当前网络转发条数（无终端标签页时也可见），可查看每条端口转发 / SOCKS5 / RDP 隧道并随时单独停止或全部停止；会话卡片、终端页签显示正在连接状态，停止后计数与状态实时刷新。此前版本已包含在线更新国内 Gitee 镜像自动切换、分屏标签栏对齐 Xshell、分屏窗格可拖动调整大小与最大化 / 还原、拖拽分屏基于当前所有标签、分屏窗格独立标签栏、标签拖拽分屏（向右拖左右分屏、向下拖上下分屏）、标签配色跟随界面主题、快捷键提示同步、Qshell 品牌字标、快捷方式名称同步、界面强调色、Toast 与弹窗优化、手动选择文件解析导入会话等更新。完整更新日志请查看 <a href="https://github.com/flyinggood/QShell/releases">GitHub Releases</a> 或应用内「帮助 → 更新内容」。</p>
+<p>本手册对应 <strong>Qshell v1.5.65</strong>。当前版本改进了窗口显示稳定性（从系统托盘恢复 / 最小化还原保留最大化状态与窗口尺寸，WebView2 缩放锁定为 100% 并禁用捏合缩放），为本地 / 动态端口转发与 AWS SSM 端口转发、SOCKS5、RDP 隧道增加本地端口冲突检测（指定端口被占用时立即失败并提示，不再静默改用其他端口），并支持终端 Ctrl+鼠标滚轮缩放字体。此前版本已包含 AWS SSM 实时连接状态与网络转发管理、在线更新国内 Gitee 镜像自动切换、分屏标签栏对齐 Xshell、分屏窗格可拖动调整大小与最大化 / 还原、拖拽分屏基于当前所有标签、分屏窗格独立标签栏、标签拖拽分屏（向右拖左右分屏、向下拖上下分屏）、标签配色跟随界面主题、快捷键提示同步、Qshell 品牌字标、快捷方式名称同步、界面强调色、Toast 与弹窗优化、手动选择文件解析导入会话等更新。完整更新日志请查看 <a href="https://github.com/flyinggood/QShell/releases">GitHub Releases</a> 或应用内「帮助 → 更新内容」。</p>
       </article>
     </main>
   </div>
@@ -769,7 +769,7 @@ QShell.exe --open-session s-xxxxxxxx
         <a href="https://gitee.com/liwq12/qshell" target="_blank" rel="noopener">Gitee 镜像</a>
         <a href="index.html#pro">交流群</a>
       </div>
-      <div class="footer-copy"><span>© 2026 Qshell · 终端工作台</span><span>本手册对应 Qshell v1.5.64</span></div>
+      <div class="footer-copy"><span>© 2026 Qshell · 终端工作台</span><span>本手册对应 Qshell v1.5.65</span></div>
     </div>
   </footer>
   <button class="back-top" id="backTop" type="button" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-5 5m5-5 5 5"/></svg></button>
