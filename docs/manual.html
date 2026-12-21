@@ -17,7 +17,7 @@
       <a class="brand-link" href="index.html" aria-label="Qshell 首页">
         <img src="assets/site/appicon.png" alt="" />
         <b>Qshell</b>
-        <small>v1.5.62</small>
+        <small>v1.5.63</small>
       </a>
       <nav class="site-nav" data-site-nav aria-label="主导航">
         <a href="index.html#features">功能</a>
@@ -48,7 +48,7 @@
       <h1>Qshell 使用手册</h1>
       <p class="sub">从安装、第一个 SSH 会话，到 QFTP 断点续传、AWS SSM、端口转发与效率技巧，一份手册覆盖日常使用的全部关键操作。</p>
       <div class="manual-meta">
-        <span class="pill accent">适用版本 v1.5.62</span>
+        <span class="pill accent">适用版本 v1.5.63</span>
         <span class="pill">Windows 10 / 11</span>
         <span class="pill">约 20 分钟阅读</span>
         <button class="pill btn-like" type="button" data-print>打印 / 另存为 PDF</button>
@@ -175,7 +175,7 @@
       <article class="manual-article">
 <h1 id="qshell">Qshell 使用手册</h1>
 <blockquote>
-<p><strong>适用版本：v1.5.62</strong> · 更新日期：2026-12-20 · 适用平台：Windows 10 / 11（macOS 版按需提供）</p>
+<p><strong>适用版本：v1.5.63</strong> · 更新日期：2026-12-21 · 适用平台：Windows 10 / 11（macOS 版按需提供）</p>
 </blockquote>
 <p>Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH、Telnet、RLogin、串口、本地终端、AWS SSM、SFTP / QFTP 文件传输、端口转发、ZMODEM 传输、多标签分屏与广播输入放进一个轻量的原生窗口里。本手册按「装好就能用」的顺序编写，既适合第一次接触 Qshell 的用户，也适合作为日常查阅的速查文档。</p>
 <h2 id="quick-start">1. 快速开始</h2>
@@ -208,7 +208,7 @@
 </table>
 <h3 id="12">1.2 安装</h3>
 <ol>
-<li>打开<a href="index.html#download">下载页面</a>或 GitHub Releases，下载 <code>QShell-Setup-v1.5.62.exe</code>。</li>
+<li>打开<a href="index.html#download">下载页面</a>、GitHub Releases 或 Gitee 国内镜像（<code>https://gitee.com/liwq12/qshell/releases</code>），下载 <code>QShell-Setup-v1.5.63.exe</code>。</li>
 <li>双击运行安装程序，按向导确认安装位置与选项：
    - 是否创建桌面快捷方式与开始菜单快捷方式（快捷方式显示为 <strong>Qshell</strong>，文件名为 <code>Qshell.lnk</code>）；
    - 可附加安装 Android / 串口校准工具 <code>serialcal.exe</code>、AWS SSM 依赖检测等。</li>
@@ -547,7 +547,12 @@
 <li><strong>更新校验</strong>：在线更新下载完成后校验 SHA-256，优先使用 Release 资产 digest，缺失时回退到 <code>SHA256SUMS.txt</code>。</li>
 </ul>
 <h3 id="103">10.3 在线更新</h3>
-<p>启动约 2.5 秒后会自动检查 GitHub Releases 最新正式版本（可在 设置 → 关于 关闭「启动时自动检查更新」）。有新版本时关于页会显示版本号、发布日期与更新说明；点击「下载并安装」可查看进度并在校验通过后静默覆盖安装并重启。也可以随时从 GitHub Releases 手动下载最新安装包。</p>
+<p>启动约 2.5 秒后会自动检查最新正式版本（可在 设置 → 关于 关闭「启动时自动检查更新」）。更新链路优先连接 GitHub；当 GitHub 不可达、超时、接口异常，或找不到对应版本安装包时，会自动切换到国内 Gitee 镜像（<code>https://gitee.com/liwq12/qshell</code>）完成检查，无需手动设置。有新版本时关于页会显示版本号、发布日期与更新说明；点击「下载并安装」可查看进度，下载完成后校验通过才会静默覆盖安装并重启。</p>
+<ul>
+<li><strong>下载自动回退</strong>：GitHub 下载失败（网络中断、超时、连接被重置等）时，会自动改用 Gitee 上同一版本的安装包继续下载；两条链路使用同一份 SHA-256 校验值，校验不通过不会安装。</li>
+<li><strong>更新源可见</strong>：设置页「关于」更新卡片与更新弹窗会显示本次检查 / 下载使用的是 GitHub 还是「国内镜像（Gitee）」；两个源都不可用时给出明确错误提示。</li>
+<li>也可以随时从 GitHub Releases 或 Gitee 国内镜像手动下载最新安装包。</li>
+</ul>
 <h2 id="shortcuts">11. 快捷键速查</h2>
 <table>
 <thead>
@@ -743,10 +748,11 @@ QShell.exe --open-session s-xxxxxxxx
 <ul>
 <li><strong>QQ 交流群：747478069</strong>（扫码或搜索群号加入；使用问题、版本更新、功能建议与 Pro 授权欢迎进群交流）。</li>
 <li><strong>GitHub Releases</strong>：获取最新安装包、SHA-256 校验值与更新日志。</li>
+<li><strong>Gitee 国内镜像</strong>：<code>https://gitee.com/liwq12/qshell/releases</code>（与 GitHub 同步发布 Windows 安装包与校验值）。</li>
 <li>反馈问题时建议附上：Qshell 版本号（设置 → 关于）、Windows 版本、协议与目标设备类型、完整错误提示或相关日志片段（请勿发送密码、私钥或未脱敏的敏感信息）。</li>
 </ul>
 <h2 id="changelog">15. 版本与更新</h2>
-<p>本手册对应 <strong>Qshell v1.5.62</strong>。当前版本已包含分屏时隐藏全局标签栏、由各窗格标签栏直接占据最上方一排（与 Xshell 一致）、分屏时通过最后一个窗格标签栏的切换按钮切换到其他标签页、关闭标签页确认按钮改为「断开并关闭」（单个连接提示「将断开连接」）、分屏窗格可拖动调整大小与双击等分、窗格最大化 / 还原、拖拽分屏引导实时计数与超限警示、拖拽分屏基于当前所有标签（所有标签页按顺序一起排入分屏、各自保留会话）、分屏窗格独立标签栏（每个分屏窗格自带标签 + <code>+</code> 新建按钮，焦点窗格强调色高亮）、标签拖拽分屏（向右拖左右分屏、向下拖上下分屏，带方向预览）、标签配色跟随界面主题、快捷键提示同步、Qshell 品牌字标、快捷方式名称同步、界面强调色、Toast 与弹窗优化、手动选择文件解析导入会话等更新。完整更新日志请查看 <a href="https://github.com/flyinggood/QShell/releases">GitHub Releases</a> 或应用内「帮助 → 更新内容」。</p>
+<p>本手册对应 <strong>Qshell v1.5.63</strong>。当前版本新增在线更新国内 Gitee 镜像自动切换：检查更新与下载安装包时优先 GitHub，GitHub 不可达、超时、接口异常或下载失败时自动切换到 Gitee 镜像（同一版本、同一份 SHA-256 校验），并在设置页与更新弹窗中显示当前更新源 / 下载源。此前版本已包含分屏标签栏对齐 Xshell、分屏窗格可拖动调整大小与最大化 / 还原、拖拽分屏基于当前所有标签、分屏窗格独立标签栏、标签拖拽分屏（向右拖左右分屏、向下拖上下分屏）、标签配色跟随界面主题、快捷键提示同步、Qshell 品牌字标、快捷方式名称同步、界面强调色、Toast 与弹窗优化、手动选择文件解析导入会话等更新。完整更新日志请查看 <a href="https://github.com/flyinggood/QShell/releases">GitHub Releases</a> 或应用内「帮助 → 更新内容」。</p>
       </article>
     </main>
   </div>
@@ -759,9 +765,10 @@ QShell.exe --open-session s-xxxxxxxx
         <a href="index.html#download">下载</a>
         <a href="https://github.com/flyinggood/QShell/releases" target="_blank" rel="noopener">更新日志</a>
         <a href="https://github.com/flyinggood/QShell" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://gitee.com/liwq12/qshell" target="_blank" rel="noopener">Gitee 镜像</a>
         <a href="index.html#pro">交流群</a>
       </div>
-      <div class="footer-copy"><span>© 2026 Qshell · 终端工作台</span><span>本手册对应 Qshell v1.5.62</span></div>
+      <div class="footer-copy"><span>© 2026 Qshell · 终端工作台</span><span>本手册对应 Qshell v1.5.63</span></div>
     </div>
   </footer>
   <button class="back-top" id="backTop" type="button" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-5 5m5-5 5 5"/></svg></button>
