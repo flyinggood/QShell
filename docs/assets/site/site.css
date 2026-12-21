@@ -80,7 +80,7 @@ button { font: inherit; cursor: pointer; }
 .btn svg { width: 17px; height: 17px; flex: none; }
 
 /* ── Landing: hero ──────────────────────────────────── */
-.landing { overflow: hidden; }
+.landing { overflow-x: clip; }
 .landing::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
   background:
     radial-gradient(900px 560px at 13% -6%, var(--glow-a), transparent 62%),
