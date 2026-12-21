@@ -257,7 +257,8 @@
 .tour-chrome { display: flex; align-items: center; gap: 10px; height: 30px; padding: 0 5px 8px; }
 .tour-chrome .win-dots { transform: scale(.86); transform-origin: left center; }
 .tour-chrome > span:last-child { font: 500 10px var(--font-mono); color: var(--text-3); letter-spacing: .03em; }
-.tour-image-wrap { border-radius: 12px; overflow: hidden; background: #070c14; border: 1px solid rgba(130, 185, 255, .18); aspect-ratio: auto; }
+.tour-image-wrap { border-radius: 12px; overflow: hidden; background: #070c14; border: 1px solid rgba(130, 185, 255, .18); aspect-ratio: 1600 / 927; }
+.tour-row#tour-qftp .tour-image-wrap { aspect-ratio: 1600 / 987; }
 .tour-image-wrap img { width: 100%; height: auto; aspect-ratio: auto; display: block; transition: transform .6s var(--ease); }
 .tour-shot:hover .tour-image-wrap img { transform: scale(1.015); }
 .tour-text { min-width: 0; }

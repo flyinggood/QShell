@@ -8,8 +8,9 @@
   <meta name="theme-color" content="#050912" />
   <link rel="icon" href="assets/site/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="assets/site/appicon.png" />
-  <link rel="stylesheet" href="assets/site/site.css?v=1.5.64.4" />
-  <link rel="stylesheet" href="assets/site/site-cool.css?v=1.5.64.4" />
+  <link rel="stylesheet" href="assets/site/site.css?v=1.5.64.6" />
+  <link rel="stylesheet" href="assets/site/site-cool.css?v=1.5.64.6" />
+  <link rel="stylesheet" href="assets/site/site-team.css?v=1.5.64.6" />
 </head>
 <body class="landing">
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -28,6 +29,7 @@
         <a href="manual.html">使用手册</a>
         <a href="#download">下载</a>
         <a href="#pro">Pro 与交流群</a>
+        <a href="#team">关于我们</a>
       </nav>
       <div class="header-actions">
         <a class="icon-btn" href="https://github.com/flyinggood/QShell" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库">
@@ -498,12 +500,134 @@
         </div>
       </div>
     </section>
+
+    <!-- ── About & team ─────────────────────────────── -->
+    <section class="section team-section" id="team">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <span class="kicker">About us · The team</span>
+          <h2>关于我们：<span class="grad-text">一个人起步，一群人打磨。</span></h2>
+          <p>Qshell 不是流水线上的产品，而是一群每天和服务器、终端、故障打交道的工程师，利用时间一点点打磨出来的作品。我们想把专业级终端做得更轻、更快，也更顺手。</p>
+        </div>
+
+        <div class="team-story" data-reveal>
+          <div class="team-story-copy">
+            <span class="team-eyebrow">我们的故事</span>
+            <h3>把终端这件“小事”，做成每天值得打开的工具。</h3>
+            <p>从第一行 Go 代码，到 SSH、串口、SFTP / QFTP、AWS SSM、端口转发与在线更新，Qshell 的每一次迭代都来自真实的使用场景：连接要稳，操作要快，界面要经得起长时间注视。</p>
+            <p>核心团队负责方向、架构、测试与交付；社区里的每一位网友，则用 Issue、建议、测试和代码，让 Qshell 变得更完整。</p>
+          </div>
+          <div class="team-story-stats" aria-label="Qshell 项目数据">
+            <div><b>85</b><span>源码提交</span></div>
+            <div><b>105,378</b><span>累计新增代码行</span></div>
+            <div><b>2</b><span>代码贡献者</span></div>
+            <div><b>∞</b><span>欢迎更多同行加入</span></div>
+          </div>
+        </div>
+
+        <div class="team-block-head" data-reveal>
+          <span class="team-eyebrow">Core team</span>
+          <h3>开发团队</h3>
+          <p>产品、架构、测试、项目管理，每一个环节都有人认真对待。</p>
+        </div>
+
+        <div class="team-grid" data-reveal>
+          <article class="team-card glow-card" data-spotlight>
+            <div class="team-card-head">
+              <div class="team-avatar">
+                <img src="assets/site/team/flyinggood.jpg" alt="flyinggood 头像" loading="lazy" width="72" height="72" />
+                <span class="team-presence" title="项目负责人"></span>
+              </div>
+              <div class="team-identity">
+                <span class="team-role">项目负责人</span>
+                <h3>flyinggood <small>WAKE UP</small></h3>
+                <a href="https://github.com/flyinggood" target="_blank" rel="noopener">github.com/flyinggood
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
+            </div>
+            <p>Qshell 发起人与项目负责人，负责产品方向、核心架构与主要开发。喜欢把复杂的运维场景收进一个干净、快速的终端里，也愿意为一个按钮的手感和一行提示反复打磨。</p>
+            <div class="team-tags"><span>产品方向</span><span>核心架构</span><span>终端内核</span><span>版本发布</span></div>
+          </article>
+
+          <article class="team-card glow-card" data-spotlight>
+            <div class="team-card-head">
+              <div class="team-avatar">
+                <img src="assets/site/team/xpriju.jpg" alt="xpriju 头像" loading="lazy" width="72" height="72" />
+                <span class="team-presence" title="核心团队成员"></span>
+              </div>
+              <div class="team-identity">
+                <span class="team-role">核心团队成员</span>
+                <h3>xpriju <small>小公举</small></h3>
+                <a href="https://github.com/xpriju" target="_blank" rel="noopener">github.com/xpriju
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
+            </div>
+            <p>GitHub 上的「技术小公举」，Qshell 核心协作成员。以架构师、测试工程师和项目经理的视角参与项目，从方案评审、质量把关到交付节奏，和团队一起把每个版本做稳。</p>
+            <div class="team-tags"><span>项目高级架构师</span><span>高级测试工程师</span><span>项目经理</span></div>
+          </article>
+        </div>
+
+        <div class="team-community" data-reveal>
+          <div class="community-main">
+            <span class="team-eyebrow">Community · 开源同行者</span>
+            <h3>还有一群热心的网友，<br /><span class="grad-text">让 Qshell 走得更远。</span></h3>
+            <p>感谢每一位为 Qshell 提交代码、反馈问题、参与测试、提出建议、分享给同事的朋友。无论是一行修复、一个 Issue，还是一句“这个功能真好用”，都是这个项目继续向前的动力。</p>
+            <div class="community-list">
+              <a class="community-person" href="https://github.com/superman32432432" target="_blank" rel="noopener">
+                <img src="assets/site/team/superman32432432.jpg" alt="superman32432432 头像" loading="lazy" width="42" height="42" />
+                <span><b>superman32432432</b><small>社区代码贡献者 · 21 次提交</small></span>
+              </a>
+              <div class="community-person is-open">
+                <span class="community-plus" aria-hidden="true">+</span>
+                <span><b>每一位参与的你</b><small>Issue / 测试 / 建议 / 分享</small></span>
+              </div>
+            </div>
+            <a class="team-join" href="https://github.com/flyinggood/QShell" target="_blank" rel="noopener">来 GitHub 参与 Qshell
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg>
+            </a>
+          </div>
+
+          <div class="contrib-panel">
+            <div class="contrib-head">
+              <span class="team-eyebrow">Code contributions</span>
+              <span class="contrib-stamp">统计截至 2026-12-21</span>
+            </div>
+            <h3>代码贡献榜</h3>
+            <div class="contrib-total"><b>85</b><div><span>次提交</span><small>105,378 行新增 · 3,841 行删除</small></div></div>
+            <div class="contrib-list">
+              <div class="contrib-row">
+                <div class="contrib-person">
+                  <img src="assets/site/team/flyinggood.jpg" alt="" loading="lazy" width="32" height="32" />
+                  <div><b>flyinggood</b><span>项目负责人</span></div>
+                  <strong>64 次 · 75.3%</strong>
+                </div>
+                <div class="contrib-bar" role="img" aria-label="flyinggood 提交占比 75.3%"><i style="--w:75.3%"></i></div>
+                <div class="contrib-meta"><span>+80,514 行新增</span><span>-2,162 行删除</span><span>1,198 次文件变更</span></div>
+              </div>
+              <div class="contrib-row">
+                <div class="contrib-person">
+                  <img src="assets/site/team/superman32432432.jpg" alt="" loading="lazy" width="32" height="32" />
+                  <div><b>superman32432432</b><span>社区代码贡献者</span></div>
+                  <strong>21 次 · 24.7%</strong>
+                </div>
+                <div class="contrib-bar is-alt" role="img" aria-label="superman32432432 提交占比 24.7%"><i style="--w:24.7%"></i></div>
+                <div class="contrib-meta"><span>+24,864 行新增</span><span>-1,679 行删除</span><span>458 次文件变更</span></div>
+              </div>
+            </div>
+            <p class="contrib-note">数据来自 Qshell 源码仓库 Git 提交历史，按提交次数统计。团队角色不等同于代码提交量，感谢每一位以不同方式参与的人。</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div class="footer-brand"><img src="assets/site/appicon.png" alt="" /><b>Qshell</b><span>终端工作台</span></div>
       <div class="footer-links">
+        <a href="#team">关于我们</a>
         <a href="manual.html">使用手册</a>
         <a href="manual.html#shortcuts">快捷键</a>
         <a href="https://github.com/flyinggood/QShell/releases" target="_blank" rel="noopener">更新日志</a>
@@ -521,7 +645,7 @@
   <button class="back-top" id="backTop" type="button" aria-label="回到顶部" title="回到顶部">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-5 5m5-5 5 5"/></svg>
   </button>
-  <script src="assets/site/site.js?v=1.5.64.4"></script>
-  <script src="assets/site/site-cool.js?v=1.5.64.4"></script>
+  <script src="assets/site/site.js?v=1.5.64.6"></script>
+  <script src="assets/site/site-cool.js?v=1.5.64.6"></script>
 </body>
 </html>
