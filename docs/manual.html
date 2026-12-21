@@ -17,7 +17,7 @@
       <a class="brand-link" href="index.html" aria-label="Qshell 首页">
         <img src="assets/site/appicon.png" alt="" />
         <b>Qshell</b>
-        <small>v1.5.65</small>
+        <small>v1.5.66</small>
       </a>
       <nav class="site-nav" data-site-nav aria-label="主导航">
         <a href="index.html#features">功能</a>
@@ -48,7 +48,7 @@
       <h1>Qshell 使用手册</h1>
       <p class="sub">从安装、第一个 SSH 会话，到 QFTP 断点续传、AWS SSM、端口转发与效率技巧，一份手册覆盖日常使用的全部关键操作。</p>
       <div class="manual-meta">
-        <span class="pill accent">适用版本 v1.5.65</span>
+        <span class="pill accent">适用版本 v1.5.66</span>
         <span class="pill">Windows 10 / 11</span>
         <span class="pill">约 20 分钟阅读</span>
         <button class="pill btn-like" type="button" data-print>打印 / 另存为 PDF</button>
@@ -90,7 +90,7 @@
 <li><a href="#41-ssh">4.1 SSH</a></li>
 <li><a href="#42-telnet-rlogin">4.2 Telnet 与 RLogin</a></li>
 <li><a href="#43-serial">4.3 串口（Serial）</a></li>
-<li><a href="#44">4.4 本地终端</a></li>
+<li><a href="#44">4.4 本地 Shell 与 WSL</a></li>
 <li><a href="#45">4.5 登录脚本</a></li>
 <li><a href="#46">4.6 断线自动重连</a></li>
 </ul>
@@ -175,9 +175,9 @@
       <article class="manual-article">
 <h1 id="qshell">Qshell 使用手册</h1>
 <blockquote>
-<p><strong>适用版本：v1.5.65</strong> · 更新日期：2026-12-21 · 适用平台：Windows 10 / 11（macOS 版按需提供）</p>
+<p><strong>适用版本：v1.5.66</strong> · 更新日期：2026-12-21 · 适用平台：Windows 10 / 11（macOS 版按需提供）</p>
 </blockquote>
-<p>Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH、Telnet、RLogin、串口、本地终端、AWS SSM、SFTP / QFTP 文件传输、端口转发、ZMODEM 传输、多标签分屏与广播输入放进一个轻量的原生窗口里。本手册按「装好就能用」的顺序编写，既适合第一次接触 Qshell 的用户，也适合作为日常查阅的速查文档。</p>
+<p>Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH、Telnet、RLogin、串口、本地 Shell（含 WSL）、AWS SSM、SFTP / QFTP 文件传输、端口转发、ZMODEM 传输、多标签分屏与广播输入放进一个轻量的原生窗口里。本手册按「装好就能用」的顺序编写，既适合第一次接触 Qshell 的用户，也适合作为日常查阅的速查文档。</p>
 <h2 id="quick-start">1. 快速开始</h2>
 <h3 id="11">1.1 系统要求</h3>
 <table>
@@ -208,7 +208,7 @@
 </table>
 <h3 id="12">1.2 安装</h3>
 <ol>
-<li>打开<a href="index.html#download">下载页面</a>、GitHub Releases 或 Gitee 国内镜像（<code>https://gitee.com/liwq12/qshell/releases</code>），下载 <code>QShell-Setup-v1.5.65.exe</code>。</li>
+<li>打开<a href="index.html#download">下载页面</a>、GitHub Releases 或 Gitee 国内镜像（<code>https://gitee.com/liwq12/qshell/releases</code>），下载 <code>QShell-Setup-v1.5.66.exe</code>。</li>
 <li>双击运行安装程序，按向导确认安装位置与选项：
    - 是否创建桌面快捷方式与开始菜单快捷方式（快捷方式显示为 <strong>Qshell</strong>，文件名为 <code>Qshell.lnk</code>）；
    - 可附加安装 Android / 串口校准工具 <code>serialcal.exe</code>、AWS SSM 依赖检测等。</li>
@@ -217,11 +217,11 @@
 </ol>
 <p>也可以直接下载便携版 <code>QShell.exe</code> 双击运行，免安装。首次运行会自动创建数据目录。</p>
 <h3 id="13">1.3 第一次打开</h3>
-<p>第一次启动会显示欢迎页，提供「新建会话」「打开本地终端」「快速连接」三个入口；之后启动会直接进入上次的工作状态。你可以：</p>
+<p>第一次启动会显示欢迎页，提供「新建会话」「打开本地 Shell」「快速连接」三个入口；之后启动会直接进入上次的工作状态。你可以：</p>
 <ul>
 <li>点击 <strong>新建会话</strong> 打开会话编辑器，保存一条可复用的 SSH / Telnet / RLogin / 串口 / AWS SSM 连接；</li>
 <li>在工具栏的 <strong>快速连接</strong> 输入框直接输入 <code>ssh root@192.168.1.10</code>、<code>telnet 10.0.0.1</code> 或 <code>ssh://user@host:2222</code> 回车；</li>
-<li>点击欢迎页的 <strong>打开本地终端</strong>，直接使用 PowerShell / CMD / WSL / Git Bash。</li>
+<li>点击欢迎页的 <strong>打开本地 Shell</strong>，直接进入内置的本地 Shell（自动探测到的 WSL 发行版也会出现在会话列表与会话编辑器中）。</li>
 </ul>
 <h3 id="14">1.4 五分钟上手</h3>
 <ol>
@@ -282,8 +282,8 @@
 <h3 id="31">3.1 新建会话</h3>
 <p>点击工具栏「新建会话」或按 <code>Ctrl+Shift+N</code>，在会话编辑器中按步骤填写：</p>
 <ul>
-<li><strong>常规</strong>：会话名称、所属分组、描述、断线后自动重连；</li>
-<li><strong>连接</strong>：协议（SSH / Telnet / RLogin / 串口 / 本地终端 / AWS SSM）、主机、端口、会话代理；</li>
+<li><strong>常规</strong>：会话名称、所属分组、标签、系统类型、描述、断线后自动重连；</li>
+<li><strong>连接</strong>：协议（SSH / Telnet / RLogin / 串口 / 本地 Shell / WSL / AWS SSM）、主机、端口、会话代理；</li>
 <li><strong>身份验证</strong>：密码、公钥（可从用户密钥库选择）、键盘交互、无认证；</li>
 <li><strong>登录脚本</strong>：Xshell 风格的 Expect / Send 规则，用于设备菜单、确认提示或登录后初始化；</li>
 <li><strong>终端 / 外观 / 日志</strong>：编码、终端类型、启动命令、回滚行数、字体大小、配色预览、日志路径与自动拆分；</li>
@@ -297,17 +297,20 @@
 <li><code>telnet 10.0.0.1</code>、<code>rlogin user@host</code></li>
 <li>直接输入主机名或 IP 时按默认 SSH 处理</li>
 </ul>
-<p>在<strong>本地终端</strong>里直接输入 <code>ssh root@主机 -p 端口</code> 并回车时，Qshell 会拦截该命令并打开新的 SSH 标签；若未写用户名，会先弹出用户名输入框，再进入密码 / 主机密钥验证。若匹配到已保存会话，则直接复用已保存凭据。</p>
+<p>在<strong>本地 Shell</strong>里直接输入 <code>ssh root@主机 -p 端口</code> 并回车时，Qshell 会拦截该命令并打开新的 SSH 标签；若未写用户名，会先弹出用户名输入框，再进入密码 / 主机密钥验证。若匹配到已保存会话，则直接复用已保存凭据。</p>
 <h3 id="33">3.3 分组、搜索与收藏</h3>
 <ul>
 <li>左侧边栏的「+」或分组右键可新建分组；分组名支持双击、铅笔按钮或右键菜单重命名。</li>
-<li>侧栏顶部搜索框按名称、主机或用户名实时过滤会话；<code>Ctrl+Shift+P</code> 可聚焦搜索。</li>
+<li>侧栏顶部搜索框按名称、主机、用户名、标签或系统类型实时过滤会话；<code>Ctrl+Shift+P</code> 可聚焦搜索。</li>
 <li>右键会话可新建、编辑、复制、移动到其他分组、删除或导出。</li>
 <li>标签右键「收藏」可把会话固定到顶部分组栏的星标区，单击星标直接打开；也可把标签或收藏拖到分组芯片上移动分组。</li>
 <li>顶部分组栏支持重命名、删除分组与在该组新建会话。</li>
 </ul>
 <h3 id="34">3.4 导入、导出与从其他客户端迁移</h3>
 <ul>
+<li><strong>导入 / 导出中心</strong>：点击侧栏底部「导入 / 导出」按钮，或菜单「文件 → 导入 / 导出中心…」。中心内可按 <strong>系统类型 / 标签 / 分组</strong> 筛选并实时预览符合条件的会话数量与系统类型分布。</li>
+<li><strong>会话表格（规范模板 CSV）</strong>：固定 10 列 <code>主机名称,协议,主机地址,端口,用户名,认证方式,分组,标签,备注,系统类型</code>，标签列用分号 <code>;</code> 分隔。可「下载空白模板…」「导出会话表格（CSV）…」「按系统类型分别导出…」（在所选文件夹生成 <code>会话-linux.csv</code>、<code>会话-未设置.csv</code> 等）以及「导入表格 CSV…」。导出文件为 UTF-8 带 BOM、CRLF 换行，可直接用 Excel / WPS 编辑；导入时自动识别列名与表头顺序，兼容 UTF-8 / UTF-16 / GB18030，主机地址自动去空格，重复会话跳过，无效行按「第 N 行：原因」提示。</li>
+<li><strong>其他资源导出</strong>：按当前筛选条件导出快速命令、密钥库公钥（仅公钥）、已知主机指纹、脚本、宏清单（不含录制按键）、AWS SSM 连接配置（CSV）；「完整会话备份（JSON）」可导出并再次导入。所有导出均<strong>不包含密码、私钥口令、私钥与宏按键</strong>。</li>
 <li><strong>导入 / 导出 JSON</strong>：侧栏底部或菜单「会话 → 导入会话 / 导出会话」。导出的 JSON <strong>不包含密码、私钥口令等凭据</strong>；导入时重复会话会跳过。</li>
 <li><strong>从 Xshell / PuTTY / OpenSSH 导入</strong>：菜单「会话 → 从 Xshell / PuTTY / OpenSSH 导入…」，不检测软件安装位置，直接选择文件解析：</li>
 <li>OpenSSH：选择任意 <code>config</code> 文件（支持 Host / HostName / User / Port / IdentityFile / ServerAliveInterval / ForwardAgent，跳过通配符 Host 块）；</li>
@@ -345,8 +348,8 @@
 <li>串口是原始字节流：不会做本地行缓冲或回显，适合 Console 口、开发板、工控设备。</li>
 <li>随安装包提供的 <code>serialcal.exe</code> 可用于串口帧格式 / 波特率校准，详见发布包内的串口校准文档。</li>
 </ul>
-<h3 id="44">4.4 本地终端</h3>
-<p>本地终端使用 Windows ConPTY，可选择 PowerShell、PowerShell 7、CMD、WSL、Git Bash 或自定义命令行，并设置工作目录与启动命令。本地终端支持被拦截的 <code>ssh</code> 快捷命令、多标签与分屏，但不支持二进制协议（ZMODEM / XMODEM / YMODEM）与 SFTP。</p>
+<h3 id="44">4.4 本地 Shell 与 WSL</h3>
+<p>本地 Shell 使用内置的进程内纯 Go 命令解释器，不依赖 PowerShell / CMD / Git Bash：内置 <code>ls</code> / <code>cd</code> / <code>cat</code> / <code>grep</code> / <code>head</code> / <code>tail</code> / <code>wc</code> / <code>sort</code> / <code>uniq</code> / <code>curl</code> / <code>sha256sum</code> / <code>date</code> 等常用命令，支持管道、重定向、通配符、环境变量与别名。启动时 QShell 会自动探测本机已安装的 WSL 发行版，并生成对应的「WSL · 发行版」会话（使用 Windows ConPTY）。本地 Shell / WSL 支持被拦截的 <code>ssh</code> 快捷命令、多标签与分屏，但不支持二进制协议（ZMODEM / XMODEM / YMODEM）与 SFTP。</p>
 <h3 id="45">4.5 登录脚本</h3>
 <p>会话属性中的「登录脚本」提供 Xshell 风格的 Expect / Send 规则列表：</p>
 <ul>
@@ -360,7 +363,7 @@
 <h2 id="terminal">5. 终端使用与效率技巧</h2>
 <h3 id="51">5.1 标签页、分屏与广播</h3>
 <ul>
-<li>新建标签：<code>Ctrl+Shift+T</code>（本地终端）或双击标签栏空白处 / 从侧栏双击已保存会话。</li>
+<li>新建标签：<code>Ctrl+Shift+T</code>（本地 Shell）或双击标签栏空白处 / 从侧栏双击已保存会话。</li>
 <li>双击标签可把当前会话克隆到新标签，自动复用内存中的连接凭据；右键标签可重命名（<code>F2</code>）、选择标签颜色、收藏、关闭其他标签等。</li>
 <li>标签栏支持拖拽排序与滚轮横向滚动；中键点击标签快速关闭。</li>
 <li><strong>拖拽标签分屏（Xshell 风格）</strong>：</li>
@@ -461,6 +464,8 @@
 <li><strong>远程转发</strong>：在远端监听端口并转发到本机可访问的主机（类似 <code>ssh -R</code>）。</li>
 <li><strong>动态转发（SOCKS5）</strong>：在本机开启 SOCKS5 代理端口，通过 SSH 隧道访问远端网络。</li>
 <li>已保存规则与临时规则合并显示，可启动 / 停止，显示实时流量、连接数与错误信息；可勾选“连接后自动启动”。SSH 断开时自动清理自动启动的隧道。</li>
+<li><strong>终端内转发状态栏</strong>：每个 SSH 终端窗格底部固定显示「SSH 转发」状态栏——汇总「运行 r/t · 自启动 n」，逐条列出规则类型（本地 / 远程 / 动态）、名称、映射关系与实时状态（运行中 / 未启动 / 启动失败），行内可直接点「启动 / 停止 / 重试」；已保存规则带「自动启动」复选框，在当前终端勾选或取消即保存到会话配置，下次连接自动开启；临时规则标注「临时」，不参与自动启动。非 SSH 窗格不显示该状态栏。</li>
+<li>底部状态栏的隧道按钮显示「隧道 运行数/总数 · 自启 N」，点击打开端口转发面板。</li>
 </ul>
 <h3 id="72">7.2 网络工具箱</h3>
 <p>「工具 → 网络工具箱」提供四类诊断工具：</p>
@@ -568,7 +573,7 @@
 <td><code>Ctrl+Shift+N</code></td>
 </tr>
 <tr>
-<td>新建本地终端</td>
+<td>新建本地 Shell</td>
 <td><code>Ctrl+Shift+T</code></td>
 </tr>
 <tr>
@@ -719,7 +724,7 @@ QShell.exe --open-session s-xxxxxxxx
 </thead>
 <tbody>
 <tr>
-<td>SSH / Telnet / RLogin / 串口 / 本地终端 / AWS SSM</td>
+<td>SSH / Telnet / RLogin / 串口 / 本地 Shell / WSL / AWS SSM</td>
 <td>可用</td>
 <td>可用</td>
 </tr>
@@ -753,7 +758,7 @@ QShell.exe --open-session s-xxxxxxxx
 <li>反馈问题时建议附上：Qshell 版本号（设置 → 关于）、Windows 版本、协议与目标设备类型、完整错误提示或相关日志片段（请勿发送密码、私钥或未脱敏的敏感信息）。</li>
 </ul>
 <h2 id="changelog">15. 版本与更新</h2>
-<p>本手册对应 <strong>Qshell v1.5.65</strong>。当前版本改进了窗口显示稳定性（从系统托盘恢复 / 最小化还原保留最大化状态与窗口尺寸，WebView2 缩放锁定为 100% 并禁用捏合缩放），为本地 / 动态端口转发与 AWS SSM 端口转发、SOCKS5、RDP 隧道增加本地端口冲突检测（指定端口被占用时立即失败并提示，不再静默改用其他端口），并支持终端 Ctrl+鼠标滚轮缩放字体。此前版本已包含 AWS SSM 实时连接状态与网络转发管理、在线更新国内 Gitee 镜像自动切换、分屏标签栏对齐 Xshell、分屏窗格可拖动调整大小与最大化 / 还原、拖拽分屏基于当前所有标签、分屏窗格独立标签栏、标签拖拽分屏（向右拖左右分屏、向下拖上下分屏）、标签配色跟随界面主题、快捷键提示同步、Qshell 品牌字标、快捷方式名称同步、界面强调色、Toast 与弹窗优化、手动选择文件解析导入会话等更新。完整更新日志请查看 <a href="https://github.com/flyinggood/QShell/releases">GitHub Releases</a> 或应用内「帮助 → 更新内容」。</p>
+<p>本手册对应 <strong>Qshell v1.5.66</strong>。当前版本为每个 SSH 终端窗格底部新增「SSH 转发」状态栏与自动启动开关（可就地启动 / 停止 / 重试，并逐条勾选是否自动启动），新增「导入 / 导出中心」：按 10 列规范模板导入导出会话 CSV、按系统类型分别导出，并按系统类型 / 标签 / 分组筛选导出各类资源；会话新增标签与系统类型；本地终端升级为内置纯 Go 命令解释器的本地 Shell，并自动探测本机 WSL 发行版。此前版本已包含窗口显示稳定性改进、端口转发本地冲突检测与终端 Ctrl+鼠标滚轮缩放、AWS SSM 实时连接状态与网络转发管理、在线更新国内 Gitee 镜像自动切换、分屏标签栏对齐 Xshell、分屏窗格可拖动调整大小与最大化 / 还原、拖拽分屏基于当前所有标签、分屏窗格独立标签栏、标签拖拽分屏（向右拖左右分屏、向下拖上下分屏）、标签配色跟随界面主题、快捷键提示同步、Qshell 品牌字标、快捷方式名称同步、界面强调色、Toast 与弹窗优化、手动选择文件解析导入会话等更新。完整更新日志请查看 <a href="https://github.com/flyinggood/QShell/releases">GitHub Releases</a> 或应用内「帮助 → 更新内容」。</p>
       </article>
     </main>
   </div>
@@ -769,7 +774,7 @@ QShell.exe --open-session s-xxxxxxxx
         <a href="https://gitee.com/liwq12/qshell" target="_blank" rel="noopener">Gitee 镜像</a>
         <a href="index.html#pro">交流群</a>
       </div>
-      <div class="footer-copy"><span>© 2026 Qshell · 终端工作台</span><span>本手册对应 Qshell v1.5.65</span></div>
+      <div class="footer-copy"><span>© 2026 Qshell · 终端工作台</span><span>本手册对应 Qshell v1.5.66</span></div>
     </div>
   </footer>
   <button class="back-top" id="backTop" type="button" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-5 5m5-5 5 5"/></svg></button>
