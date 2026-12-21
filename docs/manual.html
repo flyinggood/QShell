@@ -17,7 +17,7 @@
       <a class="brand-link" href="index.html" aria-label="Qshell 首页">
         <img src="assets/site/appicon.png" alt="" />
         <b>Qshell</b>
-        <small>v1.5.63</small>
+        <small>v1.5.64</small>
       </a>
       <nav class="site-nav" data-site-nav aria-label="主导航">
         <a href="index.html#features">功能</a>
@@ -48,7 +48,7 @@
       <h1>Qshell 使用手册</h1>
       <p class="sub">从安装、第一个 SSH 会话，到 QFTP 断点续传、AWS SSM、端口转发与效率技巧，一份手册覆盖日常使用的全部关键操作。</p>
       <div class="manual-meta">
-        <span class="pill accent">适用版本 v1.5.63</span>
+        <span class="pill accent">适用版本 v1.5.64</span>
         <span class="pill">Windows 10 / 11</span>
         <span class="pill">约 20 分钟阅读</span>
         <button class="pill btn-like" type="button" data-print>打印 / 另存为 PDF</button>
@@ -175,7 +175,7 @@
       <article class="manual-article">
 <h1 id="qshell">Qshell 使用手册</h1>
 <blockquote>
-<p><strong>适用版本：v1.5.63</strong> · 更新日期：2026-12-21 · 适用平台：Windows 10 / 11（macOS 版按需提供）</p>
+<p><strong>适用版本：v1.5.64</strong> · 更新日期：2026-12-21 · 适用平台：Windows 10 / 11（macOS 版按需提供）</p>
 </blockquote>
 <p>Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH、Telnet、RLogin、串口、本地终端、AWS SSM、SFTP / QFTP 文件传输、端口转发、ZMODEM 传输、多标签分屏与广播输入放进一个轻量的原生窗口里。本手册按「装好就能用」的顺序编写，既适合第一次接触 Qshell 的用户，也适合作为日常查阅的速查文档。</p>
 <h2 id="quick-start">1. 快速开始</h2>
@@ -208,7 +208,7 @@
 </table>
 <h3 id="12">1.2 安装</h3>
 <ol>
-<li>打开<a href="index.html#download">下载页面</a>、GitHub Releases 或 Gitee 国内镜像（<code>https://gitee.com/liwq12/qshell/releases</code>），下载 <code>QShell-Setup-v1.5.63.exe</code>。</li>
+<li>打开<a href="index.html#download">下载页面</a>、GitHub Releases 或 Gitee 国内镜像（<code>https://gitee.com/liwq12/qshell/releases</code>），下载 <code>QShell-Setup-v1.5.64.exe</code>。</li>
 <li>双击运行安装程序，按向导确认安装位置与选项：
    - 是否创建桌面快捷方式与开始菜单快捷方式（快捷方式显示为 <strong>Qshell</strong>，文件名为 <code>Qshell.lnk</code>）；
    - 可附加安装 Android / 串口校准工具 <code>serialcal.exe</code>、AWS SSM 依赖检测等。</li>
@@ -488,6 +488,7 @@
 <li><strong>远程桌面 RDP</strong>：通过 SSM 转发 3389 后调用 <code>mstsc</code>，支持从 EC2 私钥解密 Windows 密码或每次输入，临时凭据关闭后清理。</li>
 <li><strong>SOCKS5 代理</strong>：本机启动无认证 SOCKS5 代理，按连接目标动态建立 SSM 转发通道。</li>
 <li><strong>端口转发</strong>：将内网主机的端口映射到本机，可保存进会话并一键启动。</li>
+<li><strong>实时状态与随时停止</strong>：SSM 弹窗页签下方的实时状态栏显示当前网络转发条数、运行中数量与正在连接数量，「会话」页签带进行中数量角标，正在连接的会话卡片显示旋转进度和「正在连接…」；主窗口底部状态栏显示「SSM 转发 N · 连接中 C」（没有打开终端标签页时也可见）。点击状态栏的 SSM 转发按钮可查看每条端口转发 / SOCKS5 / RDP 隧道的类型、状态与本地地址，单独停止任意一条或「全部停止」；SSM 弹窗实时状态栏与会话卡片的停止按钮同样可随时停止正在连接或运行中的会话，停止后计数与状态立即刷新。在新标签页连接 AWS SSM 终端 Shell 时，状态胶囊显示「正在连接 AWS SSM…」。</li>
 </ul>
 <blockquote>
 <p>使用 SSM 功能需要本机已安装 AWS CLI v2 与 AWS Session Manager Plugin，并在账号中开启 SSM Agent 在线实例。Qshell 在安装和连接时会给出缺失依赖的中文提示。</p>
@@ -752,7 +753,7 @@ QShell.exe --open-session s-xxxxxxxx
 <li>反馈问题时建议附上：Qshell 版本号（设置 → 关于）、Windows 版本、协议与目标设备类型、完整错误提示或相关日志片段（请勿发送密码、私钥或未脱敏的敏感信息）。</li>
 </ul>
 <h2 id="changelog">15. 版本与更新</h2>
-<p>本手册对应 <strong>Qshell v1.5.63</strong>。当前版本新增在线更新国内 Gitee 镜像自动切换：检查更新与下载安装包时优先 GitHub，GitHub 不可达、超时、接口异常或下载失败时自动切换到 Gitee 镜像（同一版本、同一份 SHA-256 校验），并在设置页与更新弹窗中显示当前更新源 / 下载源。此前版本已包含分屏标签栏对齐 Xshell、分屏窗格可拖动调整大小与最大化 / 还原、拖拽分屏基于当前所有标签、分屏窗格独立标签栏、标签拖拽分屏（向右拖左右分屏、向下拖上下分屏）、标签配色跟随界面主题、快捷键提示同步、Qshell 品牌字标、快捷方式名称同步、界面强调色、Toast 与弹窗优化、手动选择文件解析导入会话等更新。完整更新日志请查看 <a href="https://github.com/flyinggood/QShell/releases">GitHub Releases</a> 或应用内「帮助 → 更新内容」。</p>
+<p>本手册对应 <strong>Qshell v1.5.64</strong>。当前版本新增 AWS SSM 实时连接状态与网络转发管理：SSM 弹窗实时状态栏与主窗口底部状态栏显示正在连接数量、运行中数量与当前网络转发条数（无终端标签页时也可见），可查看每条端口转发 / SOCKS5 / RDP 隧道并随时单独停止或全部停止；会话卡片、终端页签显示正在连接状态，停止后计数与状态实时刷新。此前版本已包含在线更新国内 Gitee 镜像自动切换、分屏标签栏对齐 Xshell、分屏窗格可拖动调整大小与最大化 / 还原、拖拽分屏基于当前所有标签、分屏窗格独立标签栏、标签拖拽分屏（向右拖左右分屏、向下拖上下分屏）、标签配色跟随界面主题、快捷键提示同步、Qshell 品牌字标、快捷方式名称同步、界面强调色、Toast 与弹窗优化、手动选择文件解析导入会话等更新。完整更新日志请查看 <a href="https://github.com/flyinggood/QShell/releases">GitHub Releases</a> 或应用内「帮助 → 更新内容」。</p>
       </article>
     </main>
   </div>
@@ -768,7 +769,7 @@ QShell.exe --open-session s-xxxxxxxx
         <a href="https://gitee.com/liwq12/qshell" target="_blank" rel="noopener">Gitee 镜像</a>
         <a href="index.html#pro">交流群</a>
       </div>
-      <div class="footer-copy"><span>© 2026 Qshell · 终端工作台</span><span>本手册对应 Qshell v1.5.63</span></div>
+      <div class="footer-copy"><span>© 2026 Qshell · 终端工作台</span><span>本手册对应 Qshell v1.5.64</span></div>
     </div>
   </footer>
   <button class="back-top" id="backTop" type="button" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-5 5m5-5 5 5"/></svg></button>
