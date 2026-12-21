@@ -5,12 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Qshell · 终端工作台 — SSH / Telnet / 串口 / AWS SSM / SFTP</title>
   <meta name="description" content="Qshell 是一款 Go 原生内核的专业终端工作台：SSH、Telnet、RLogin、串口、本地终端、AWS SSM、SFTP/QFTP 文件传输、端口转发、ZMODEM 与多标签分屏，轻量、快速、可靠。" />
-  <meta name="theme-color" content="#070b12" />
+  <meta name="theme-color" content="#050912" />
   <link rel="icon" href="assets/site/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="assets/site/appicon.png" />
-  <link rel="stylesheet" href="assets/site/site.css" />
+  <link rel="stylesheet" href="assets/site/site.css?v=1.5.64.2" />
+  <link rel="stylesheet" href="assets/site/site-cool.css?v=1.5.64.2" />
 </head>
 <body class="landing">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand-link" href="index.html" aria-label="Qshell 首页">
@@ -20,6 +23,7 @@
       </a>
       <nav class="site-nav" data-site-nav aria-label="主导航">
         <a href="#features">功能</a>
+        <a href="#live">实时控制</a>
         <a href="#tour">界面</a>
         <a href="manual.html">使用手册</a>
         <a href="#download">下载</a>
@@ -43,21 +47,32 @@
 
   <main>
     <!-- ── Hero ─────────────────────────────────────── -->
-    <section class="hero">
+    <section class="hero hero-v2">
+      <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
       <div class="wrap">
         <div class="hero-grid">
-          <div data-reveal>
-            <span class="eyebrow"><span class="dot"></span>Professional Terminal Workspace</span>
-            <h1>连接世界，<span class="grad">从一个终端开始。</span></h1>
-            <p class="lead">Qshell 是面向工程师与运维人员的桌面终端工作台：SSH、Telnet、RLogin、串口、本地终端、AWS SSM、SFTP / QFTP、端口转发与 ZMODEM，一处完成。Go 原生内核，单个可执行文件，轻量而可靠。</p>
+          <div class="hero-copy" data-reveal>
+            <a class="release-pill" href="https://github.com/flyinggood/QShell/releases/latest" target="_blank" rel="noopener">
+              <span class="tag">NEW</span>
+              <span>v1.5.64 正式发布 · AWS SSM 实时状态与一键停止</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <h1>
+              <span class="line">一个终端，</span>
+              <span class="grad">接管所有连接。</span>
+            </h1>
+            <p class="lead">Qshell 是面向工程师与运维人员的 <strong>桌面终端工作台</strong>：SSH、Telnet、RLogin、串口、本地终端、AWS SSM、SFTP / QFTP、端口转发与 ZMODEM，一处完成。<strong>Go 原生内核</strong>，单个可执行文件，轻量而可靠。</p>
             <div class="hero-actions">
-              <a class="btn primary" href="#download">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
-                下载 Windows 版
+              <a class="btn primary hero-cta" href="#download">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>
+                立即下载 Windows 版
               </a>
-              <a class="btn ghost" href="manual.html">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16.5H6.5A2.5 2.5 0 0 0 4 22V5.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></svg>
-                阅读使用手册
+              <a class="btn ghost hero-secondary" href="#live">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5v-7z"/></svg>
+                体验实时控制
+              </a>
+              <a class="hero-text-link" href="manual.html">阅读使用手册
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg>
               </a>
             </div>
             <div class="hero-meta">
@@ -66,20 +81,87 @@
               <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>免费版即可使用 · 14 天 Pro 体验</span>
             </div>
           </div>
-          <div class="hero-visual" data-reveal data-delay="1">
-            <div class="window-shot">
-              <div class="shot"><img src="assets/site/screens/workspace-dark.webp" width="1600" height="927" alt="Qshell 主界面：深色主题、会话列表与终端工作区" /></div>
+
+          <div class="hero-stage" data-reveal data-delay="1">
+            <div class="stage-glow" aria-hidden="true"></div>
+            <div class="stage-ring" aria-hidden="true"></div>
+            <div class="stage-ring r2" aria-hidden="true"></div>
+            <div class="hero-rig" data-tilt>
+              <div class="window-shot hero-window">
+                <div class="win-bar" aria-hidden="true">
+                  <span class="win-dots"><i></i><i></i><i></i></span>
+                  <span class="win-title">Qshell — 终端工作台</span>
+                  <span class="win-badge">v1.5.64</span>
+                </div>
+                <div class="shot"><img src="assets/site/screens/workspace-dark.webp" width="1600" height="927" alt="Qshell 主界面：深色主题、会话列表与终端工作区" /></div>
+                <div class="scanline" aria-hidden="true"></div>
+              </div>
+
+              <div class="float-chip one" aria-hidden="true">
+                <i></i>
+                <span><b>SSH · 已连接</b><small>全算法兼容 · 主机密钥校验</small></span>
+                <span class="chip-spark"><i></i><i></i><i></i></span>
+              </div>
+              <div class="float-chip two" aria-hidden="true">
+                <i></i>
+                <span><b>QFTP · 断点续传</b><small>暂停 · 继续 · 队列跨重启</small></span>
+              </div>
+
+              <div class="hud-panel" aria-hidden="true">
+                <div class="hud-head"><span class="live-dot"></span><b>SSM 实时状态</b><span class="hud-count">3 条转发</span></div>
+                <div class="hud-row"><span class="hud-state"><i></i>运行中</span><b class="hud-target">127.0.0.1:3306 → 10.0.0.21:3306</b><span class="hud-stop">停止</span></div>
+                <div class="hud-row connecting"><span class="hud-state"><i></i>连接中</span><b class="hud-target">127.0.0.1:6379 → 10.0.0.35:6379</b><span class="hud-stop">停止</span></div>
+                <div class="hud-row"><span class="hud-state"><i></i>运行中</span><b class="hud-target">127.0.0.1:1080 → SOCKS5 动态</b><span class="hud-stop">停止</span></div>
+                <div class="hud-foot"><span>SSM 转发 <b>3</b> · 连接中 <b>1</b></span><span>全部停止（3）</span></div>
+              </div>
             </div>
-            <div class="float-chip one"><i></i><span><b>SSH · 已连接</b><small>全算法兼容 · 主机密钥校验</small></span></div>
-            <div class="float-chip two"><i></i><span><b>SFTP 队列</b><small>断点续传 · 暂停与恢复</small></span></div>
           </div>
         </div>
+      </div>
 
+      <div class="protocol-strip" aria-hidden="true">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span class="marquee-item"><i></i><b>SSH2</b></span>
+            <span class="marquee-item"><i></i><b>ProxyJump</b></span>
+            <span class="marquee-item"><i></i><b>X11 Forwarding</b></span>
+            <span class="marquee-item"><i></i><b>Telnet</b></span>
+            <span class="marquee-item"><i></i><b>RLogin</b></span>
+            <span class="marquee-item"><i></i><b>Serial RS232</b></span>
+            <span class="marquee-item"><i></i><b>Local Shell</b></span>
+            <span class="marquee-item"><i></i><b>AWS SSM</b></span>
+            <span class="marquee-item"><i></i><b>SFTP / QFTP</b></span>
+            <span class="marquee-item"><i></i><b>ZMODEM</b></span>
+            <span class="marquee-item"><i></i><b>SOCKS5</b></span>
+            <span class="marquee-item"><i></i><b>RDP over SSM</b></span>
+            <span class="marquee-item"><i></i><b>MFA</b></span>
+            <span class="marquee-item"><i></i><b>DPAPI</b></span>
+          </div>
+          <div class="marquee-group">
+            <span class="marquee-item"><i></i><b>SSH2</b></span>
+            <span class="marquee-item"><i></i><b>ProxyJump</b></span>
+            <span class="marquee-item"><i></i><b>X11 Forwarding</b></span>
+            <span class="marquee-item"><i></i><b>Telnet</b></span>
+            <span class="marquee-item"><i></i><b>RLogin</b></span>
+            <span class="marquee-item"><i></i><b>Serial RS232</b></span>
+            <span class="marquee-item"><i></i><b>Local Shell</b></span>
+            <span class="marquee-item"><i></i><b>AWS SSM</b></span>
+            <span class="marquee-item"><i></i><b>SFTP / QFTP</b></span>
+            <span class="marquee-item"><i></i><b>ZMODEM</b></span>
+            <span class="marquee-item"><i></i><b>SOCKS5</b></span>
+            <span class="marquee-item"><i></i><b>RDP over SSM</b></span>
+            <span class="marquee-item"><i></i><b>MFA</b></span>
+            <span class="marquee-item"><i></i><b>DPAPI</b></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
         <div class="stats" data-reveal data-delay="2">
           <div class="stat"><b>6 种</b><span>SSH / Telnet / RLogin / 串口 / 本地 / SSM</span></div>
           <div class="stat"><b>8 套</b><span>统一主题 · 可自定义强调色</span></div>
-          <div class="stat"><b>~15 MB</b><span>单可执行文件 · Go 原生内核</span></div>
-          <div class="stat"><b>100%</b><span>本地凭据 DPAPI 加密 · 离线授权</span></div>
+          <div class="stat"><b>~17 MB</b><span>单可执行文件 · Go 原生内核</span></div>
+          <div class="stat"><b>本地加密</b><span>凭据 DPAPI 保护 · 离线授权</span></div>
         </div>
       </div>
     </section>
@@ -89,50 +171,61 @@
       <div class="wrap">
         <div class="sec-head" data-reveal>
           <span class="kicker">Everything in one workspace</span>
-          <h2>为长时间运维而生的终端工作台</h2>
-          <p>不是简单套壳终端，而是把连接管理、终端体验、文件传输与网络工具做成一套完整、顺手的工作流。</p>
+          <h2>不是套壳，<span class="grad-text">是一整套运维工作台。</span></h2>
+          <p>把连接管理、终端体验、文件传输、云端会话与网络排障做成一套完整、顺手的工作流——为长时间运维而生。</p>
         </div>
         <div class="bento">
-          <div class="card feature-main dark-tile" data-reveal>
+          <div class="card feature-main dark-tile glow-card" data-reveal data-spotlight>
             <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9 3 3-3 3M12.5 15H17"/></svg></div>
             <h3>专业 SSH 与多协议终端</h3>
             <p>SSH 支持密码、公钥、SSH 用户证书与键盘交互认证；算法全面放开，现代算法优先、老旧设备兜底。配合跳板机、HTTP / SOCKS5 / SOCKS4 代理、SSH Agent 与 X11 转发，再难连的环境也能一次打通。</p>
             <div class="tags"><span class="tag">SSH2</span><span class="tag">ProxyJump</span><span class="tag">SOCKS4/4a/5</span><span class="tag">Agent Forward</span><span class="tag">X11</span><span class="tag">Telnet</span><span class="tag">RLogin</span><span class="tag">Serial</span></div>
+            <div class="mini-term" aria-hidden="true">
+              <div class="mt-bar"><i></i><i></i><i></i><span>ssh ops@prod-edge-01 — Qshell</span></div>
+              <div class="mt-body">
+                <div class="mt-line"><span class="mt-prompt"><b>ops</b>@prod-edge-01:~$</span><span>ssh ops@prod-edge-01</span></div>
+                <div class="mt-line"><span class="mt-ok">✓</span><span class="mt-ok">Connected · SSH2 · ed25519 · aes256-gcm</span></div>
+                <div class="mt-line"><span class="mt-prompt"><b>ops</b>@prod-edge-01:~$</span><span>docker ps --format "table {{.Names}}\t{{.Status}}"</span></div>
+                <div class="mt-line"><span class="mt-dim">NAMES</span><span class="mt-dim">STATUS</span></div>
+                <div class="mt-line"><span class="mt-name">gateway</span><span class="mt-ok">Up 18 days</span><span class="mt-name">billing-api</span><span class="mt-ok">Up 18 days</span></div>
+                <div class="mt-line"><span class="mt-prompt"><b>ops</b>@prod-edge-01:~$</span><span class="mt-caret"></span></div>
+              </div>
+            </div>
           </div>
-          <div class="card feature-side" data-reveal data-delay="1">
+          <div class="card feature-side glow-card" data-reveal data-delay="1" data-spotlight>
             <div class="ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/><path d="M12 11v6m0 0-2.5-2.5M12 17l2.5-2.5"/></svg></div>
             <h3>QFTP · Xftp 风格文件传输</h3>
             <p>独立双栏 SFTP 窗口，本地磁盘与常用位置、历史导航、拖拽上传下载、排序筛选与传输队列一应俱全。</p>
             <ul><li>暂停 / 继续 / 断点续传，队列跨重启保存</li><li>多选批量、冲突策略、目录比较与差异同步</li><li>远程编辑、chmod、资源管理器拖入上传</li></ul>
           </div>
 
-          <div class="card third" data-reveal>
+          <div class="card third glow-card" data-reveal data-spotlight>
             <div class="ico violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H4z"/><path d="M8 21h8M12 17v4M8 9h8M8 12h5"/></svg></div>
-            <h3>多标签 · 分屏 · 广播</h3>
-            <p>按住标签页向右拖动即创建左右分屏、向下拖动即创建上下分屏，拖拽时实时预览方向并显示将合并的标签页与窗格数量；分屏会把当前所有标签页按标签顺序一起排入布局（各自保留会话）；分屏后每个窗格顶部自带独立标签栏（标签 +「＋」新建 + 最大化 / 还原），分屏时不再显示全局标签栏，各窗格标签栏直接占据最上方一排（与 Xshell 一致），其他标签页可通过最后一个窗格标签栏的切换按钮选择；分隔条可拖动调整窗格大小、双击恢复等分；最多 4 窗格分屏、广播输入、标签颜色 / 收藏 / 拖入分组。</p>
+            <h3>拖拽分屏 · 广播输入</h3>
+            <p>按住标签页向右拖动即左右分屏、向下拖动即上下分屏，当前所有标签页按顺序一起排入布局并各自保留会话。每个窗格自带独立标签栏、最大化 / 还原与可拖动分隔条，最多 4 窗格同屏，一条命令可广播到多台主机。</p>
           </div>
-          <div class="card third" data-reveal data-delay="1">
+          <div class="card third glow-card" data-reveal data-delay="1" data-spotlight>
             <div class="ico amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16a4 4 0 0 1 .5-8A6 6 0 0 1 18 9a3.5 3.5 0 0 1 0 7H6z"/><path d="M12 12v6m0 0-2-2m2 2 2-2"/></svg></div>
             <h3>AWS SSM 会话</h3>
             <p>账号 / 角色与 MFA、EC2 在线实例与标签发现，一键保存为可复用会话，支持 Shell、RDP、SOCKS5 与端口转发；实时显示正在连接状态与当前网络转发条数，可随时单独或全部停止。</p>
           </div>
-          <div class="card third" data-reveal data-delay="2">
+          <div class="card third glow-card" data-reveal data-delay="2" data-spotlight>
             <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18 4.5 4.5 0 0 1 0-9 4.5 4.5 0 0 0 0-9z"/></svg></div>
             <h3>主题与个性化</h3>
-            <p>8 套统一主题、终端独立暗色、自定义强调色、终端背景图片与透明度、标签页宽度可调。</p>
+            <p>8 套统一主题、终端独立暗色、自定义强调色、终端背景图片与透明度、标签页宽度可调，界面与终端配色始终统一。</p>
           </div>
 
-          <div class="card third" data-reveal>
+          <div class="card third glow-card" data-reveal data-spotlight>
             <div class="ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10H7z"/><path d="M4 10V4h6M20 14v6h-6M4 14v6h6M20 10V4h-6"/></svg></div>
             <h3>ZMODEM / XMODEM / YMODEM</h3>
-            <p>终端内直接 rz / sz，自动弹出系统选择框与下载目录；适合交换机、路由器与嵌入式设备传输。</p>
+            <p>终端内直接 rz / sz，自动弹出系统选择框与下载目录；大文件上传下载一张进度卡片，完成即收起，适合交换机、路由器与嵌入式设备。</p>
           </div>
-          <div class="card third" data-reveal data-delay="1">
+          <div class="card third glow-card" data-reveal data-delay="1" data-spotlight>
             <div class="ico violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="8"/></svg></div>
             <h3>端口转发与网络工具箱</h3>
-            <p>本地 / 远程 / 动态 SOCKS5 隧道可保存并自动启动；内置端口检测、HTTP 探测、DNS 解析与证书 SPKI Pin。</p>
+            <p>本地 / 远程 / 动态 SOCKS5 隧道可保存并自动启动；内置端口检测、HTTP 探测、DNS 解析、TLS 证书解析与 SPKI Pin 校验。</p>
           </div>
-          <div class="card third" data-reveal data-delay="2">
+          <div class="card third glow-card" data-reveal data-delay="2" data-spotlight>
             <div class="ico amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg></div>
             <h3>凭据安全与离线授权</h3>
             <p>密码、私钥口令与 AWS 凭据经 Windows DPAPI 加密；导出不含凭据，在线更新校验 SHA-256，GitHub 不通时自动切换国内 Gitee 镜像。</p>
@@ -141,38 +234,174 @@
       </div>
     </section>
 
-    <!-- ── Product tour ─────────────────────────────── -->
+    <!-- ── Live SSM control ─────────────────────────── -->
+    <section class="section live-section" id="live">
+      <div class="wrap live-grid">
+        <div class="live-copy" data-reveal>
+          <span class="kicker">v1.5.64 · Live Control</span>
+          <h2>连接看得见，<br /><span class="grad-text">转发停得下。</span></h2>
+          <p>AWS SSM 不再是一个看不见的黑盒。正在连接几条、运行中几条、当前有几条网络转发，主窗口状态栏和 SSM 弹窗里始终清清楚楚；任何一条隧道，都能随时单独停止或一键全部停止。</p>
+          <ul class="live-points">
+            <li>
+              <span class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+              <div><b>正在连接，一眼可见</b><p>实时状态栏、页签角标、旋转进度与会话卡片「正在连接…」同步呈现，AWS SSM 终端标签直接显示连接状态。</p></div>
+            </li>
+            <li>
+              <span class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11m0 0-3.5-3.5M18 7l-3.5 3.5M17 17H6m0 0 3.5-3.5M6 17l3.5 3.5"/></svg></span>
+              <div><b>当前几条网络转发，随时有数</b><p>底部状态栏常驻显示「SSM 转发 N · 连接中 C」，没有打开终端标签页也可见；点开即可查看每条端口转发、SOCKS5 与 RDP 隧道。</p></div>
+            </li>
+            <li>
+              <span class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><rect x="9" y="9" width="6" height="6" rx="1.2"/></svg></span>
+              <div><b>随时停止，真的停得下</b><p>连接中或运行中的会话都能立即停止，单独停或「全部停止」都可以；停止后计数、状态与角标即时刷新，不拖泥带水。</p></div>
+            </li>
+          </ul>
+          <a class="btn ghost" href="manual.html#aws-ssm">查看 AWS SSM 使用手册
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg>
+          </a>
+        </div>
+
+        <div class="live-demo-wrap" data-reveal data-delay="1">
+          <div class="live-demo" data-ssm-demo aria-label="AWS SSM 实时状态交互演示">
+            <div class="demo-titlebar">
+              <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <b>AWS SSM 连接</b>
+              <span class="demo-tag">实时状态 · 交互演示</span>
+            </div>
+            <div class="demo-livebar">
+              <span class="demo-chip">网络转发 <b data-demo-fwd>3</b> 条</span>
+              <span class="demo-chip running">运行中 <b data-demo-run>2</b></span>
+              <span class="demo-chip connecting" data-demo-conn-wrap>正在连接 <b data-demo-conn>1</b></span>
+              <button class="demo-stop-all" type="button" data-demo-stop-all>全部停止（3）</button>
+            </div>
+            <div class="demo-rows">
+              <div class="demo-row" data-demo-row data-state="running">
+                <span class="demo-state" aria-hidden="true"></span>
+                <div class="demo-info"><b>端口转发 · prod-db</b><small>127.0.0.1:3306 → 10.0.0.21:3306</small></div>
+                <button class="demo-stop" type="button" data-demo-stop>停止</button>
+              </div>
+              <div class="demo-row" data-demo-row data-state="connecting">
+                <span class="demo-state" aria-hidden="true"></span>
+                <div class="demo-info"><b>端口转发 · staging-cache</b><small>127.0.0.1:6379 → 10.0.0.35:6379</small></div>
+                <button class="demo-stop" type="button" data-demo-stop>停止</button>
+              </div>
+              <div class="demo-row" data-demo-row data-state="running">
+                <span class="demo-state" aria-hidden="true"></span>
+                <div class="demo-info"><b>SOCKS5 代理 · 办公网络</b><small>127.0.0.1:1080 → 动态转发</small></div>
+                <button class="demo-stop" type="button" data-demo-stop>停止</button>
+              </div>
+            </div>
+            <div class="demo-foot">
+              <span class="demo-status" data-demo-status>SSM 转发 3 · 连接中 1</span>
+              <button class="demo-reset" type="button" data-demo-reset>恢复演示</button>
+            </div>
+          </div>
+          <p class="demo-note">界面交互演示，数据为示例 · 点击「停止」体验实时计数变化</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Product tour (scroll flow) ───────────────── -->
     <section class="section" id="tour">
       <div class="wrap">
         <div class="sec-head" data-reveal>
           <span class="kicker">Interface tour</span>
-          <h2>看得见的效率</h2>
-          <p>从深色到浅色，从终端到文件传输，Qshell 的每一处都为高频操作打磨。</p>
+          <h2>往下滑，<span class="grad-text">一屏一屏看懂 Qshell。</span></h2>
+          <p>不用来回点标签：五张真实界面随页面滚动依次展开。顶部小标签只做快速跳转，滚到哪里就看到哪里。</p>
         </div>
-        <div class="tour-shell" data-reveal>
-          <div class="tour-tabs" role="tablist" aria-label="产品界面">
-            <button class="tour-tab active" type="button" role="tab" aria-selected="true" data-src="assets/site/screens/workspace-dark.webp" data-title="主程序 · 深色主题" data-desc="曜石黑主题下，侧边会话管理、顶部分组栏与终端工作区层次清晰；标题栏显示 Qshell 字标与版本。">
-              <span class="num">01</span><span><b>终端工作台</b><small>深色主题 · 会话与分组</small></span>
-            </button>
-            <button class="tour-tab" type="button" role="tab" aria-selected="false" data-src="assets/site/screens/qftp.webp" data-title="QFTP · 独立文件传输窗口" data-desc="Xftp 风格双栏文件管理器，本地与远程目录并排，工具栏、传输队列与状态栏完整铺开。">
-              <span class="num">02</span><span><b>QFTP 文件传输</b><small>双栏 · 队列 · 断点续传</small></span>
-            </button>
-            <button class="tour-tab" type="button" role="tab" aria-selected="false" data-src="assets/site/screens/appearance.webp" data-title="设置 · 外观与主题" data-desc="8 套统一主题、终端独立配色与自定义强调色，所有修改实时预览，取消自动回滚。">
-              <span class="num">03</span><span><b>主题与外观</b><small>8 套主题 · 强调色</small></span>
-            </button>
-            <button class="tour-tab" type="button" role="tab" aria-selected="false" data-src="assets/site/screens/editor.webp" data-title="新建会话 · 分步向导" data-desc="按步骤配置协议、认证、登录脚本、终端与端口转发，底部步骤提示清晰，保存即可直连。">
-              <span class="num">04</span><span><b>会话编辑器</b><small>分步配置 · 实时预览</small></span>
-            </button>
-            <button class="tour-tab" type="button" role="tab" aria-selected="false" data-src="assets/site/screens/workspace-light.webp" data-title="主程序 · 浅色主题" data-desc="云母白主题适合明亮办公环境，界面与终端配色保持统一，也可为终端单独指定暗色方案。">
-              <span class="num">05</span><span><b>浅色主题</b><small>云母白 · 日光办公</small></span>
-            </button>
-          </div>
-          <div class="tour-stage">
-            <div class="tour-image-wrap"><img id="tourImage" src="assets/site/screens/workspace-dark.webp" width="1600" height="927" alt="Qshell 界面预览" loading="lazy" /></div>
-            <div class="tour-caption">
-              <div><b id="tourTitle">主程序 · 深色主题</b><p id="tourDesc"></p></div>
+
+        <nav class="tour-jump" aria-label="界面快速跳转">
+          <a class="active" href="#tour-workspace"><b>01</b>终端工作台</a>
+          <a href="#tour-qftp"><b>02</b>QFTP 文件传输</a>
+          <a href="#tour-appearance"><b>03</b>主题与外观</a>
+          <a href="#tour-editor"><b>04</b>会话编辑器</a>
+          <a href="#tour-light"><b>05</b>浅色主题</a>
+        </nav>
+
+        <div class="tour-flow">
+          <article class="tour-row" id="tour-workspace" data-reveal>
+            <div class="tour-shot">
+              <div class="tour-chrome" aria-hidden="true"><span class="win-dots"><i></i><i></i><i></i></span><span>workspace-dark — Qshell</span></div>
+              <div class="tour-image-wrap"><img src="assets/site/screens/workspace-dark.webp" width="1600" height="927" alt="Qshell 主界面：深色主题、会话列表与终端工作区" loading="lazy" /></div>
             </div>
-          </div>
+            <div class="tour-text">
+              <span class="tour-index">01 / Workspace</span>
+              <h3>终端工作台</h3>
+              <p>曜石黑主题下，侧边会话管理、顶部分组栏与终端工作区层次清晰；标题栏显示 Qshell 字标与版本。</p>
+              <ul class="tour-points">
+                <li>会话列表、分组与收藏，打开即连</li>
+                <li>多标签、拖拽分屏与广播输入</li>
+                <li>8 套统一主题，界面与终端风格一致</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="tour-row" id="tour-qftp" data-reveal>
+            <div class="tour-shot">
+              <div class="tour-chrome" aria-hidden="true"><span class="win-dots"><i></i><i></i><i></i></span><span>QFTP — 独立文件传输窗口</span></div>
+              <div class="tour-image-wrap"><img src="assets/site/screens/qftp.webp" width="1600" height="987" alt="QFTP 独立文件传输窗口：Xftp 风格双栏文件管理器" loading="lazy" /></div>
+            </div>
+            <div class="tour-text">
+              <span class="tour-index">02 / QFTP</span>
+              <h3>QFTP 文件传输</h3>
+              <p>Xftp 风格双栏文件管理器，本地与远程目录并排，工具栏、传输队列与状态栏完整铺开。</p>
+              <ul class="tour-points">
+                <li>暂停、继续与断点续传，队列跨重启保存</li>
+                <li>多选批量、冲突策略与目录差异同步</li>
+                <li>资源管理器拖入上传，远程编辑与 chmod</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="tour-row" id="tour-appearance" data-reveal>
+            <div class="tour-shot">
+              <div class="tour-chrome" aria-hidden="true"><span class="win-dots"><i></i><i></i><i></i></span><span>Settings — 外观与主题</span></div>
+              <div class="tour-image-wrap"><img src="assets/site/screens/appearance.webp" width="1600" height="927" alt="Qshell 设置：外观与主题，8 套统一主题与强调色" loading="lazy" /></div>
+            </div>
+            <div class="tour-text">
+              <span class="tour-index">03 / Appearance</span>
+              <h3>主题与外观</h3>
+              <p>8 套统一主题、终端独立配色与自定义强调色，所有修改实时预览，取消自动回滚。</p>
+              <ul class="tour-points">
+                <li>深色 5 套 / 浅色 3 套，一键切换</li>
+                <li>终端可单独使用暗色方案</li>
+                <li>强调色、背景图片与透明度自由搭配</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="tour-row" id="tour-editor" data-reveal>
+            <div class="tour-shot">
+              <div class="tour-chrome" aria-hidden="true"><span class="win-dots"><i></i><i></i><i></i></span><span>New Session — 新建会话</span></div>
+              <div class="tour-image-wrap"><img src="assets/site/screens/editor.webp" width="1600" height="927" alt="Qshell 新建会话：分步向导配置协议、认证与端口转发" loading="lazy" /></div>
+            </div>
+            <div class="tour-text">
+              <span class="tour-index">04 / Session wizard</span>
+              <h3>会话编辑器</h3>
+              <p>按步骤配置协议、认证、登录脚本、终端与端口转发，底部步骤提示清晰，保存即可直连。</p>
+              <ul class="tour-points">
+                <li>SSH / Telnet / RLogin / 串口 / 本地 / SSM</li>
+                <li>支持导入 Xshell、PuTTY 与 OpenSSH 会话</li>
+                <li>下一屏即可完成认证、终端与转发配置</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="tour-row" id="tour-light" data-reveal>
+            <div class="tour-shot">
+              <div class="tour-chrome" aria-hidden="true"><span class="win-dots"><i></i><i></i><i></i></span><span>workspace-light — Qshell</span></div>
+              <div class="tour-image-wrap"><img src="assets/site/screens/workspace-light.webp" width="1600" height="927" alt="Qshell 主界面：云母白浅色主题" loading="lazy" /></div>
+            </div>
+            <div class="tour-text">
+              <span class="tour-index">05 / Light theme</span>
+              <h3>浅色主题</h3>
+              <p>云母白主题适合明亮办公环境，界面与终端配色保持统一，也可为终端单独指定暗色方案。</p>
+              <ul class="tour-points">
+                <li>云母白、晨曦、雾紫三套浅色主题</li>
+                <li>标签栏跟随界面主题，不随终端变暗</li>
+                <li>窗口置顶、分屏布局与字号完整保留</li>
+              </ul>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -183,7 +412,7 @@
         <div class="manual-banner" data-reveal>
           <div>
             <span class="kicker">User manual</span>
-            <h2>完整使用手册，从入门到熟练</h2>
+            <h2>完整使用手册，<span class="grad-text">从入门到熟练。</span></h2>
             <p>覆盖安装升级、会话管理、协议与认证、终端效率技巧、SFTP / QFTP 传输、端口转发、AWS SSM、安全设置与快捷键速查。支持页内搜索、打印与 Markdown 原稿。</p>
             <a class="btn primary" href="manual.html">阅读使用手册
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg>
@@ -210,7 +439,7 @@
               <img src="assets/site/appicon.png" alt="Qshell 图标" />
               <div><b>Qshell for Windows</b><span>版本 v1.5.64 · Windows 10 / 11 · WebView2</span></div>
             </div>
-            <h2>下载 Qshell</h2>
+            <h2>现在，<span class="grad-text">升级你的终端。</span></h2>
             <p>推荐使用安装程序：按当前用户安装、无需管理员权限，自动创建 Qshell 桌面与开始菜单快捷方式，支持应用内在线更新。也可以直接下载便携版，解压即用。</p>
             <div class="dl-actions">
               <a class="btn primary" href="https://github.com/flyinggood/QShell/releases/latest/download/QShell-Setup-v1.5.64.exe">
@@ -228,7 +457,7 @@
               <a class="asset" href="https://github.com/flyinggood/QShell/releases/latest/download/QShell-Setup-v1.5.64.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>QShell-Setup-v1.5.64.exe<span>Windows 安装程序</span></a>
               <a class="asset" href="https://github.com/flyinggood/QShell/releases/latest/download/QShell.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5h14v14H5z"/><path d="m9 9 2 3-2 3M13 15h3"/></svg>QShell.exe<span>便携版</span></a>
               <a class="asset" href="https://github.com/flyinggood/QShell/releases/latest/download/serialcal.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h16v8H4zM8 12h.01M12 12h.01M16 12h.01"/></svg>serialcal.exe<span>串口校准工具</span></a>
-              <a class="asset" href="https://github.com/flyinggood/QShell/releases/latest/download/SHA256SUMS.txt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg>SHA256SUMS.txt<span>SHA-256 校验值</span></a>
+              <a class="asset" href="https://github.com/flyinggood/QShell/releases/latest/download/SHA256SUMS.txt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg>SHA256SUMS.txt<span>SHA-256 校验值</span></a>
             </div>
             <div class="dl-note">macOS 版按需发布，请加入 QQ 群 747478069 联系作者获取。</div>
           </div>
@@ -240,12 +469,12 @@
     <section class="section alt" id="pro">
       <div class="wrap">
         <div class="sec-head" data-reveal>
-          <span class="kicker">Plans & community</span>
-          <h2>免费开始，需要时升级 Pro</h2>
+          <span class="kicker">Plans &amp; community</span>
+          <h2>免费开始，<span class="grad-text">需要时升级 Pro。</span></h2>
           <p>首次启动自动赠送 14 天 Pro 体验，到期自动回到免费版，不影响终端日常使用。</p>
         </div>
         <div class="plans" data-reveal>
-          <div class="plan-card">
+          <div class="plan-card glow-card" data-spotlight>
             <h3>版本功能对比</h3>
             <table class="plan-table">
               <thead><tr><th>功能</th><th>免费版</th><th>Pro</th></tr></thead>
@@ -259,7 +488,7 @@
             </table>
             <div class="dl-note">离线授权：在应用内「帮助 → 授权管理…」输入授权码即可激活，可选机器码绑定。个人 / 企业授权与定制请联系作者。</div>
           </div>
-          <div class="plan-card qq-card">
+          <div class="plan-card qq-card glow-card" data-spotlight>
             <img src="assets/qq-group.jpg" alt="Qshell 交流群二维码" />
             <h3>加入 Qshell 交流群</h3>
             <p>使用问题、版本更新、功能建议、Pro 授权与企业定制，都欢迎进群交流。</p>
@@ -292,6 +521,7 @@
   <button class="back-top" id="backTop" type="button" aria-label="回到顶部" title="回到顶部">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-5 5m5-5 5 5"/></svg>
   </button>
-  <script src="assets/site/site.js"></script>
+  <script src="assets/site/site.js?v=1.5.64.2"></script>
+  <script src="assets/site/site-cool.js?v=1.5.64.2"></script>
 </body>
 </html>

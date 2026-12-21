@@ -86,11 +86,16 @@
     btn.addEventListener('click', async () => {
       const text = btn.getAttribute('data-copy') || '';
       try {
-        if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(text);
-        else {
-          const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+        let copied = false;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try { await navigator.clipboard.writeText(text); copied = true; } catch (_) { /* fall back below */ }
         }
+        if (!copied) {
+          const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          copied = document.execCommand('copy'); ta.remove();
+        }
+        if (!copied) throw new Error('copy failed');
         const old = btn.getAttribute('data-label') || btn.textContent;
         btn.setAttribute('data-label', old);
         btn.textContent = '已复制';
