@@ -1,6 +1,6 @@
 # Qshell 使用手册
 
-> **适用版本：v1.5.68** · 更新日期：2026-12-21 · 适用平台：Windows 10 / 11（macOS 版按需发布）
+> **适用版本：v1.5.69** · 更新日期：2026-12-22 · 适用平台：Windows 10 / 11 · macOS 12+（v1.5.69 同步发布通用版）
 
 Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH、Telnet、RLogin、串口、本地 Shell（含 WSL）、AWS SSM、SFTP / QFTP 文件传输、端口转发、ZMODEM 传输、多标签分屏与广播输入放进一个轻量的原生窗口里。本手册按「装好就能用」的顺序编写，既适合第一次接触 Qshell 的用户，也适合作为日常查阅的速查文档。
 
@@ -10,14 +10,14 @@ Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH
 
 | 项目 | 要求 |
 |---|---|
-| 操作系统 | Windows 10 / 11（64 位）；macOS 版按需发布（加 QQ 群 747478069 联系作者） |
+| 操作系统 | Windows 10 / 11（64 位）；macOS 12+（Apple Silicon / Intel 通用版，v1.5.69 同步发布） |
 | 运行环境 | 系统自带 WebView2 Runtime（Windows 11 默认内置；Windows 10 如缺失请安装 Microsoft Edge WebView2 Runtime） |
 | 安装权限 | 默认按当前用户安装到 `%LOCALAPPDATA%\Programs\QShell`，**无需管理员权限** |
 | 数据目录 | `%APPDATA%\QShell`（保存会话、设置、密钥索引与日志） |
 
 ### 1.2 安装
 
-1. 打开[下载页面](index.html#download)、GitHub Releases 或 Gitee 国内镜像（`https://gitee.com/liwq12/qshell/releases`），下载 `QShell-Setup-v1.5.68.exe`。
+1. 打开[下载页面](index.html#download)、GitHub Releases 或 Gitee 国内镜像（`https://gitee.com/liwq12/qshell/releases`），下载 `QShell-Setup-v1.5.69.exe`；macOS 下载 `QShell-v1.5.69-macos-universal.zip`。
 2. 双击运行安装程序，按向导确认安装位置与选项：
    - 是否创建桌面快捷方式与开始菜单快捷方式（快捷方式显示为 **Qshell**，文件名为 `Qshell.lnk`）；
    - 可附加安装 Android / 串口校准工具 `serialcal.exe`、AWS SSM 依赖检测等。
@@ -26,7 +26,7 @@ Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH
 
 也可以直接下载便携版 `QShell.exe` 双击运行，免安装。首次运行会自动创建数据目录。
 
-macOS 版按需发布，加 QQ 群 747478069 联系作者；公开下载页与 Release 日常仅提供 Windows 版本。
+macOS 通用版 `QShell-v1.5.69-macos-universal.zip`（Apple Silicon + Intel）已在 v1.5.69 同步发布，解压后运行 `QShell.app`；后续版本仍按需发布，加 QQ 群 747478069 联系作者。
 
 ### 1.3 第一次打开
 
@@ -420,7 +420,7 @@ Qshell 已放开算法兼容（含国密 SM2 / SM3 / SM4、1024 位 DH-GEX、CBC
 锁定终端仅遮挡当前窗口并保持连接，不保存可恢复的明文密码；如忘记解锁密码，可关闭 Qshell 进程后重新启动（会话不会丢失，已保存凭据仍由系统 DPAPI 保护）。
 
 ### Q12：macOS 版从哪里获取？
-macOS 版按需发布，请加 QQ 群 747478069 联系作者；公开下载页与 Release 日常仅提供 Windows 版本。
+v1.5.69 已同步发布 macOS 通用版 `QShell-v1.5.69-macos-universal.zip`（Apple Silicon + Intel），可直接从 GitHub Releases 下载；后续版本 macOS 版仍按需发布，加 QQ 群 747478069 联系作者。
 
 ## 14. 免费版、Pro 授权与获取支持
 
@@ -446,4 +446,4 @@ macOS 版按需发布，请加 QQ 群 747478069 联系作者；公开下载页�
 
 ## 15. 版本与更新
 
-本手册对应 **Qshell v1.5.68**。当前版本增强信创 SSH 兼容：支持 `sm2-sm3` 密钥交换、`sm2` 主机密钥 / 用户公钥、`sm4-ctr` / `sm4-cbc`、`hmac-sm3`、公钥 + 密码 / 键盘交互组合认证与 1024 位 DH-GEX；修复最小化恢复时的闪屏与卡顿，改用单次原生无重绘微调完成 DPI 校正；SSH 转发入口移至底部状态栏服务器版本号之后，分组栏快捷链接去掉单独文字标签与分隔线。此前版本已包含导入 / 导出中心、标签与系统类型、本地 Shell、AWS SSM 空闲断开自动重连、窗口显示稳定性改进、端口转发本地冲突检测、终端 Ctrl+鼠标滚轮缩放、在线更新国内 Gitee 镜像自动切换、分屏增强等更新。完整更新日志请查看 [GitHub Releases](https://github.com/flyinggood/QShell/releases) 或应用内「帮助 → 更新内容」。
+本手册对应 **Qshell v1.5.69**。当前版本将 QFTP 对齐 Xftp 工作流（目录树、同步浏览、F3 子文件夹快速查找、通配符筛选、六菜单与快捷键），修复 SSH 私钥文件选择、分组内服务器拖拽排序、分组栏会话打开、本地 Shell Tab 补全与 git 执行后清屏问题；DPI 修复改为仅在本机真实显示器 DPI 与 WebView 不一致时才调整，且主程序支持 macOS 原生 PTY 本地终端（zsh / bash）并同步发布 macOS 通用版。
