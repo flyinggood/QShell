@@ -441,7 +441,7 @@ v1.5.69 已同步发布 macOS 通用版 `QShell-v1.5.69-macos-universal.zip`（A
 
 - **QQ 交流群：747478069**（扫码或搜索群号加入；使用问题、版本更新、功能建议与 Pro 授权欢迎进群交流）。
 - **GitHub Releases**：获取最新安装包、SHA-256 校验值与更新日志。
-- **Gitee 国内镜像**：`https://gitee.com/liwq12/qshell/releases`（与 GitHub 同步发布 Windows 安装包与校验值）。
+- **Gitee 国内镜像**：`https://gitee.com/liwq12/qshell/releases`（与 GitHub 同步发布 Windows 与 macOS 通用版安装包及校验值）。
 - 反馈问题时建议附上：Qshell 版本号（设置 → 关于）、Windows 版本、协议与目标设备类型、完整错误提示或相关日志片段（请勿发送密码、私钥或未脱敏的敏感信息）。
 
 ## 15. 版本与更新

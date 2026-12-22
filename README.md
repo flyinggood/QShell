@@ -31,7 +31,7 @@ Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端�
 
 - Windows 10 / 11，需要系统自带的 WebView2 运行时。
 - macOS 12 及以上（Apple Silicon / Intel 通用版），本地终端使用系统默认登录 Shell（zsh / bash）。
-- **国内镜像（Gitee）**：<https://gitee.com/liwq12/qshell> 同步发布 Windows 安装包。
+- **国内镜像（Gitee）**：<https://gitee.com/liwq12/qshell> 同步发布 Windows 安装包与 macOS 通用版。
 - 后续版本 macOS 版仍按需发布，加 QQ 群 **747478069** 联系作者。
 - 安装 v1.5.0 及以上版本后，可在「帮助 → 检查更新…」里一键升级到新版本；从 v1.5.63 起，GitHub 不可达或下载失败时会自动切换到 Gitee 国内镜像完成检查与下载，并校验同一份 SHA-256。
 
