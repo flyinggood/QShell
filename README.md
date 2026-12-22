@@ -1,15 +1,13 @@
 # Qshell · 终端工作台
 
 <p align="right">
-  <a href="docs/assets/wechat-group.png" target="_blank" rel="noopener">
-    <img src="docs/assets/wechat-group.png" alt="Qshell 微信群二维码（群聊：Qshell交流群）" width="220" />
+  <a href="https://flyinggood.github.io/QShell/wechat.html" target="_blank" rel="noopener" title="查看 Qshell 官方微信群入群页">
+    <img src="docs/assets/wechat-group.png" alt="Qshell 官方微信群二维码（群聊：Qshell交流群）" width="220" />
   </a><br />
-  <a href="docs/assets/qq-group.jpg" target="_blank" rel="noopener">
-    <img src="docs/assets/qq-group.jpg" alt="Qshell QQ 交流群二维码（QQ 群 747478069）" width="220" />
-  </a>
+  <img src="docs/assets/qq-group.jpg" alt="Qshell QQ 交流群二维码（QQ 群 747478069）" width="220" />
 </p>
 
-**Qshell 官方交流群：QQ 群 `747478069` · 微信群「Qshell交流群」**（用手机 QQ / 微信扫描右侧二维码加入）
+**Qshell 官方交流群：QQ 群 `747478069` · 微信群「Qshell交流群」**（用手机 QQ / 微信扫描右侧二维码，或访问[官方微信群入群页](https://flyinggood.github.io/QShell/wechat.html)）
 
 使用问题、版本更新、**专业版授权**、企业定制都欢迎进群联系作者。微信群二维码有效期至 **12 月 29 日**，过期请加 QQ 群联系作者更新。
 
