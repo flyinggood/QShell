@@ -1,6 +1,6 @@
 # Qshell 使用手册
 
-> **适用版本：v1.5.69** · 更新日期：2026-12-22 · 适用平台：Windows 10 / 11 · macOS 12+（v1.5.69 同步发布通用版）
+> **适用版本：v1.5.70** · 更新日期：2026-12-22 · 适用平台：Windows 10 / 11（macOS 版按需发布）
 
 Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH、Telnet、RLogin、串口、本地 Shell（含 WSL）、AWS SSM、SFTP / QFTP 文件传输、端口转发、ZMODEM 传输、多标签分屏与广播输入放进一个轻量的原生窗口里。本手册按「装好就能用」的顺序编写，既适合第一次接触 Qshell 的用户，也适合作为日常查阅的速查文档。
 
@@ -10,14 +10,14 @@ Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH
 
 | 项目 | 要求 |
 |---|---|
-| 操作系统 | Windows 10 / 11（64 位）；macOS 12+（Apple Silicon / Intel 通用版，v1.5.69 同步发布） |
+| 操作系统 | Windows 10 / 11（64 位）；macOS 版按需发布，加 QQ 群 747478069 联系作者 |
 | 运行环境 | 系统自带 WebView2 Runtime（Windows 11 默认内置；Windows 10 如缺失请安装 Microsoft Edge WebView2 Runtime） |
 | 安装权限 | 默认按当前用户安装到 `%LOCALAPPDATA%\Programs\QShell`，**无需管理员权限** |
 | 数据目录 | `%APPDATA%\QShell`（保存会话、设置、密钥索引与日志） |
 
 ### 1.2 安装
 
-1. 打开[下载页面](index.html#download)、GitHub Releases 或 Gitee 国内镜像（`https://gitee.com/liwq12/qshell/releases`），下载 `QShell-Setup-v1.5.69.exe`；macOS 下载 `QShell-v1.5.69-macos-universal.zip`。
+1. 打开[下载页面](index.html#download)、GitHub Releases 或 Gitee 国内镜像（`https://gitee.com/liwq12/qshell/releases`），下载 `QShell-Setup-v1.5.70.exe`。
 2. 双击运行安装程序，按向导确认安装位置与选项：
    - 是否创建桌面快捷方式与开始菜单快捷方式（快捷方式显示为 **Qshell**，文件名为 `Qshell.lnk`）；
    - 可附加安装 Android / 串口校准工具 `serialcal.exe`、AWS SSM 依赖检测等。
@@ -26,7 +26,7 @@ Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH
 
 也可以直接下载便携版 `QShell.exe` 双击运行，免安装。首次运行会自动创建数据目录。
 
-macOS 通用版 `QShell-v1.5.69-macos-universal.zip`（Apple Silicon + Intel）已在 v1.5.69 同步发布，解压后运行 `QShell.app`；后续版本仍按需发布，加 QQ 群 747478069 联系作者。
+**macOS 版按需发布**：加 QQ 群 `747478069` 联系作者；本次 v1.5.70 仅发布 Windows 版本。
 
 ### 1.3 第一次打开
 
@@ -228,6 +228,7 @@ SSH 是 Qshell 的核心协议，支持：
 
 - **侧边 SFTP 面板**：连接 SSH 会话后按 `Ctrl+Shift+E` 或点击工具栏 SFTP 按钮，在窗口右侧打开；跟随当前活动的 SSH 标签页。
 - **QFTP 独立窗口**：在 SSH 会话上右键选择「用 QFTP 打开」，或从工具栏 / 工具菜单 / 文件菜单打开独立 QFTP 窗口（双栏文件管理器铺满整个窗口，不再与终端混排）。未指定会话时显示已保存 SSH 会话列表供选择，窗口顶部可随时切换会话。
+- **堡垒机后的 SFTP（跳转目标）**：在会话属性 → 连接 →「SFTP 跳转目标（可选）」选择保存有目标服务器凭据的 SSH 会话。终端仍登录堡垒机；打开 SFTP 时 QShell 通过当前 SSH 连接的 `direct-tcpip` 转发再连目标服务器，复用目标会话的主机、端口、用户名与已保存凭据（密码 / 私钥 / 键盘交互验证与主机密钥确认）。需堡垒机允许 TCP 转发，JumpServer / KoKo 等需开启转发；留空时仍连接当前会话主机。
 
 ### 6.2 双栏文件管理基础
 
@@ -347,9 +348,11 @@ Qshell 的数据默认保存在 `%APPDATA%\QShell`（可在 设置 → 数据与
 | 新建本地 Shell | `Ctrl+Shift+T` |
 | 快速连接 | `Ctrl+K` |
 | 搜索会话 | `Ctrl+Shift+P` |
+| 快速打开会话（按分组选择） | `Ctrl+Shift+O` |
 | 关闭当前标签 | `Ctrl+W` |
 | 重命名标签页 | `F2` |
 | 下一个 / 上一个标签 | `Ctrl+Tab` / `Ctrl+Shift+Tab` |
+| 向左 / 向右选择连接（连接栏） | `Ctrl+←` / `Ctrl+→` |
 | 复制 / 粘贴 | `Ctrl+Shift+C` / `Ctrl+Shift+V` |
 | 终端查找 | `Ctrl+Shift+F` |
 | 清空屏幕 | `Ctrl+Shift+K` |
@@ -365,7 +368,7 @@ Qshell 的数据默认保存在 `%APPDATA%\QShell`（可在 设置 → 数据与
 | 打开设置 | `Ctrl+,` |
 | 快捷键帮助 | `F1` |
 
-快捷键可在 设置 → 快捷键 中自定义或禁用；键映射在 设置 → 键映射 中配置（仅终端聚焦时生效）。
+快捷键可在 设置 → 快捷键 中自定义或禁用；`Ctrl+←/→` 默认用于连接栏方向切换（会优先于终端按词移动，可在设置中改绑或禁用）。键映射在 设置 → 键映射 中配置（仅终端聚焦时生效）。
 
 ## 12. 命令行参数
 
@@ -420,7 +423,7 @@ Qshell 已放开算法兼容（含国密 SM2 / SM3 / SM4、1024 位 DH-GEX、CBC
 锁定终端仅遮挡当前窗口并保持连接，不保存可恢复的明文密码；如忘记解锁密码，可关闭 Qshell 进程后重新启动（会话不会丢失，已保存凭据仍由系统 DPAPI 保护）。
 
 ### Q12：macOS 版从哪里获取？
-v1.5.69 已同步发布 macOS 通用版 `QShell-v1.5.69-macos-universal.zip`（Apple Silicon + Intel），可直接从 GitHub Releases 下载；后续版本 macOS 版仍按需发布，加 QQ 群 747478069 联系作者。
+macOS 版按需发布，加 QQ 群 747478069 联系作者；本次 v1.5.70 仅发布 Windows 版本，公开下载页与 Release 日常仅提供 Windows 版本。
 
 ## 14. 免费版、Pro 授权与获取支持
 
@@ -441,9 +444,9 @@ v1.5.69 已同步发布 macOS 通用版 `QShell-v1.5.69-macos-universal.zip`（A
 
 - **QQ 交流群：747478069**（扫码或搜索群号加入；使用问题、版本更新、功能建议与 Pro 授权欢迎进群交流）。
 - **GitHub Releases**：获取最新安装包、SHA-256 校验值与更新日志。
-- **Gitee 国内镜像**：`https://gitee.com/liwq12/qshell/releases`（与 GitHub 同步发布 Windows 与 macOS 通用版安装包及校验值）。
+- **Gitee 国内镜像**：`https://gitee.com/liwq12/qshell/releases`（与 GitHub 同步发布 Windows 安装包及校验值）。
 - 反馈问题时建议附上：Qshell 版本号（设置 → 关于）、Windows 版本、协议与目标设备类型、完整错误提示或相关日志片段（请勿发送密码、私钥或未脱敏的敏感信息）。
 
 ## 15. 版本与更新
 
-本手册对应 **Qshell v1.5.69**。当前版本将 QFTP 对齐 Xftp 工作流（目录树、同步浏览、F3 子文件夹快速查找、通配符筛选、六菜单与快捷键），修复 SSH 私钥文件选择、分组内服务器拖拽排序、分组栏会话打开、本地 Shell Tab 补全与 git 执行后清屏问题；DPI 修复改为仅在本机真实显示器 DPI 与 WebView 不一致时才调整，且主程序支持 macOS 原生 PTY 本地终端（zsh / bash）并同步发布 macOS 通用版。
+本手册对应 **Qshell v1.5.70**。当前版本新增堡垒机 SFTP 跳转目标（终端登录堡垒机后可通过当前 SSH 的 direct-tcpip 转发连接目标服务器的 SFTP）、终端关键字高亮改用 requestAnimationFrame 下一帧渲染，以及「快速打开会话」（Ctrl+Shift+O）与连接栏左右方向切换（Ctrl+← / Ctrl+→）快捷键；本次仅发布 Windows 版本。

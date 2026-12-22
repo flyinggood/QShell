@@ -17,7 +17,7 @@
       <a class="brand-link" href="index.html" aria-label="Qshell 首页">
         <img src="assets/site/appicon.png" alt="" />
         <b>Qshell</b>
-        <small>v1.5.69</small>
+        <small>v1.5.70</small>
       </a>
       <nav class="site-nav" data-site-nav aria-label="主导航">
         <a href="index.html#features">功能</a>
@@ -48,7 +48,7 @@
       <h1>Qshell 使用手册</h1>
       <p class="sub">从安装、第一个 SSH 会话，到 QFTP 断点续传、AWS SSM、端口转发与效率技巧，一份手册覆盖日常使用的全部关键操作。</p>
       <div class="manual-meta">
-        <span class="pill accent">适用版本 v1.5.69</span>
+        <span class="pill accent">适用版本 v1.5.70</span>
         <span class="pill">Windows 10 / 11</span>
         <span class="pill">约 20 分钟阅读</span>
         <button class="pill btn-like" type="button" data-print>打印 / 另存为 PDF</button>
@@ -175,7 +175,7 @@
       <article class="manual-article">
 <h1 id="qshell">Qshell 使用手册</h1>
 <blockquote>
-<p><strong>适用版本：v1.5.69</strong> · 更新日期：2026-12-22 · 适用平台：Windows 10 / 11 · macOS 12+（v1.5.69 同步发布通用版）</p>
+<p><strong>适用版本：v1.5.70</strong> · 更新日期：2026-12-22 · 适用平台：Windows 10 / 11（macOS 版按需发布）</p>
 </blockquote>
 <p>Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH、Telnet、RLogin、串口、本地 Shell（含 WSL）、AWS SSM、SFTP / QFTP 文件传输、端口转发、ZMODEM 传输、多标签分屏与广播输入放进一个轻量的原生窗口里。本手册按「装好就能用」的顺序编写，既适合第一次接触 Qshell 的用户，也适合作为日常查阅的速查文档。</p>
 <h2 id="quick-start">1. 快速开始</h2>
@@ -190,7 +190,7 @@
 <tbody>
 <tr>
 <td>操作系统</td>
-<td>Windows 10 / 11（64 位）；macOS 12+（Apple Silicon / Intel 通用版，v1.5.69 同步发布）</td>
+<td>Windows 10 / 11（64 位）；macOS 版按需发布，加 QQ 群 747478069 联系作者</td>
 </tr>
 <tr>
 <td>运行环境</td>
@@ -208,7 +208,7 @@
 </table>
 <h3 id="12">1.2 安装</h3>
 <ol>
-<li>打开<a href="index.html#download">下载页面</a>、GitHub Releases 或 Gitee 国内镜像（<code>https://gitee.com/liwq12/qshell/releases</code>），下载 <code>QShell-Setup-v1.5.69.exe</code>；macOS 下载 <code>QShell-v1.5.69-macos-universal.zip</code>。</li>
+<li>打开<a href="index.html#download">下载页面</a>、GitHub Releases 或 Gitee 国内镜像（<code>https://gitee.com/liwq12/qshell/releases</code>），下载 <code>QShell-Setup-v1.5.70.exe</code>。</li>
 <li>双击运行安装程序，按向导确认安装位置与选项：
    - 是否创建桌面快捷方式与开始菜单快捷方式（快捷方式显示为 <strong>Qshell</strong>，文件名为 <code>Qshell.lnk</code>）；
    - 可附加安装 Android / 串口校准工具 <code>serialcal.exe</code>、AWS SSM 依赖检测等。</li>
@@ -216,7 +216,7 @@
 <li>从旧版本升级时直接运行新版安装程序覆盖即可；向导会自动保留已有会话、设置与密钥，并替换旧的 <code>QShell.lnk</code> 快捷方式。</li>
 </ol>
 <p>也可以直接下载便携版 <code>QShell.exe</code> 双击运行，免安装。首次运行会自动创建数据目录。</p>
-<p>macOS 通用版 <code>QShell-v1.5.69-macos-universal.zip</code>（Apple Silicon + Intel）已在 v1.5.69 同步发布，解压后运行 `QShell.app`；后续版本仍按需发布，加 QQ 群 747478069 联系作者。</p>
+<p><strong>macOS 版按需发布</strong>：加 QQ 群 <code>747478069</code> 联系作者；本次 v1.5.70 仅发布 Windows 版本。</p>
 <h3 id="13">1.3 第一次打开</h3>
 <p>第一次启动会显示欢迎页，提供「新建会话」「打开本地 Shell」「快速连接」三个入口；之后启动会直接进入上次的工作状态。你可以：</p>
 <ul>
@@ -433,6 +433,7 @@
 <ul>
 <li><strong>侧边 SFTP 面板</strong>：连接 SSH 会话后按 <code>Ctrl+Shift+E</code> 或点击工具栏 SFTP 按钮，在窗口右侧打开；跟随当前活动的 SSH 标签页。</li>
 <li><strong>QFTP 独立窗口</strong>：在 SSH 会话上右键选择「用 QFTP 打开」，或从工具栏 / 工具菜单 / 文件菜单打开独立 QFTP 窗口（双栏文件管理器铺满整个窗口，不再与终端混排）。未指定会话时显示已保存 SSH 会话列表供选择，窗口顶部可随时切换会话。</li>
+<li><strong>堡垒机后的 SFTP（跳转目标）</strong>：在会话属性 → 连接 →「SFTP 跳转目标（可选）」选择保存有目标服务器凭据的 SSH 会话。终端仍登录堡垒机；打开 SFTP 时 QShell 通过当前 SSH 连接的 <code>direct-tcpip</code> 转发再连目标服务器，复用目标会话的主机、端口、用户名与已保存凭据（密码 / 私钥 / 键盘交互验证与主机密钥确认）。需堡垒机允许 TCP 转发，JumpServer / KoKo 等需开启转发；留空时仍连接当前会话主机。</li>
 </ul>
 <h3 id="62">6.2 双栏文件管理基础</h3>
 <ul>
@@ -585,6 +586,10 @@
 <td><code>Ctrl+Shift+P</code></td>
 </tr>
 <tr>
+<td>快速打开会话（按分组选择）</td>
+<td><code>Ctrl+Shift+O</code></td>
+</tr>
+<tr>
 <td>关闭当前标签</td>
 <td><code>Ctrl+W</code></td>
 </tr>
@@ -595,6 +600,10 @@
 <tr>
 <td>下一个 / 上一个标签</td>
 <td><code>Ctrl+Tab</code> / <code>Ctrl+Shift+Tab</code></td>
+</tr>
+<tr>
+<td>向左 / 向右选择连接（连接栏）</td>
+<td><code>Ctrl+←</code> / <code>Ctrl+→</code></td>
 </tr>
 <tr>
 <td>复制 / 粘贴</td>
@@ -654,7 +663,7 @@
 </tr>
 </tbody>
 </table>
-<p>快捷键可在 设置 → 快捷键 中自定义或禁用；键映射在 设置 → 键映射 中配置（仅终端聚焦时生效）。</p>
+<p>快捷键可在 设置 → 快捷键 中自定义或禁用；<code>Ctrl+←/→</code> 默认用于连接栏方向切换（会优先于终端按词移动，可在设置中改绑或禁用）。键映射在 设置 → 键映射 中配置（仅终端聚焦时生效）。</p>
 <h2 id="cli">12. 命令行参数</h2>
 <table>
 <thead>
@@ -711,7 +720,7 @@ QShell.exe --open-session s-xxxxxxxx
 <h3 id="q11">Q11：忘记锁定密码怎么办？</h3>
 <p>锁定终端仅遮挡当前窗口并保持连接，不保存可恢复的明文密码；如忘记解锁密码，可关闭 Qshell 进程后重新启动（会话不会丢失，已保存凭据仍由系统 DPAPI 保护）。</p>
 <h3 id="q12macos">Q12：macOS 版从哪里获取？</h3>
-<p>v1.5.69 已同步发布 macOS 通用版 <code>QShell-v1.5.69-macos-universal.zip</code>（Apple Silicon + Intel），可直接从 GitHub Releases 下载；后续版本 macOS 版仍按需发布，加 QQ 群 747478069 联系作者。</p>
+<p>macOS 版按需发布，加 QQ 群 747478069 联系作者；本次 v1.5.70 仅发布 Windows 版本，公开下载页与 Release 日常仅提供 Windows 版本。</p>
 <h2 id="pro">14. 免费版、Pro 授权与获取支持</h2>
 <h3 id="141">14.1 版本对比</h3>
 <table>
@@ -754,11 +763,11 @@ QShell.exe --open-session s-xxxxxxxx
 <ul>
 <li><strong>QQ 交流群：747478069</strong>（扫码或搜索群号加入；使用问题、版本更新、功能建议与 Pro 授权欢迎进群交流）。</li>
 <li><strong>GitHub Releases</strong>：获取最新安装包、SHA-256 校验值与更新日志。</li>
-<li><strong>Gitee 国内镜像</strong>：<code>https://gitee.com/liwq12/qshell/releases</code>（与 GitHub 同步发布 Windows 与 macOS 通用版安装包及校验值）。</li>
+<li><strong>Gitee 国内镜像</strong>：<code>https://gitee.com/liwq12/qshell/releases</code>（与 GitHub 同步发布 Windows 安装包及校验值）。</li>
 <li>反馈问题时建议附上：Qshell 版本号（设置 → 关于）、Windows 版本、协议与目标设备类型、完整错误提示或相关日志片段（请勿发送密码、私钥或未脱敏的敏感信息）。</li>
 </ul>
 <h2 id="changelog">15. 版本与更新</h2>
-<p>本手册对应 <strong>Qshell v1.5.69</strong>。当前版本将 QFTP 对齐 Xftp 工作流（目录树、同步浏览、F3 子文件夹快速查找、通配符筛选、六菜单与快捷键），修复 SSH 私钥文件选择、分组内服务器拖拽排序、分组栏会话打开、本地 Shell Tab 补全与 git 执行后清屏问题；DPI 修复改为仅在本机真实显示器 DPI 与 WebView 不一致时才调整，且主程序支持 macOS 原生 PTY 本地终端（zsh / bash）并同步发布 macOS 通用版。</p>
+<p>本手册对应 <strong>Qshell v1.5.70</strong>。当前版本新增堡垒机 SFTP 跳转目标（终端登录堡垒机后可通过当前 SSH 的 direct-tcpip 转发连接目标服务器的 SFTP）、终端关键字高亮改用 requestAnimationFrame 下一帧渲染，以及「快速打开会话」（Ctrl+Shift+O）与连接栏左右方向切换（Ctrl+← / Ctrl+→）快捷键；本次仅发布 Windows 版本。</p>
       </article>
     </main>
   </div>
@@ -774,7 +783,7 @@ QShell.exe --open-session s-xxxxxxxx
         <a href="https://gitee.com/liwq12/qshell" target="_blank" rel="noopener">Gitee 镜像</a>
         <a href="index.html#pro">交流群</a>
       </div>
-      <div class="footer-copy"><span>© 2026 Qshell · 终端工作台</span><span>本手册对应 Qshell v1.5.69</span></div>
+      <div class="footer-copy"><span>© 2026 Qshell · 终端工作台</span><span>本手册对应 Qshell v1.5.70</span></div>
     </div>
   </footer>
   <button class="back-top" id="backTop" type="button" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-5 5m5-5 5 5"/></svg></button>
