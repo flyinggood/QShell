@@ -17,7 +17,7 @@
       <a class="brand-link" href="index.html" aria-label="Qshell 首页">
         <img src="assets/site/appicon.png" alt="" />
         <b>Qshell</b>
-        <small>v1.5.85</small>
+        <small>v1.5.86</small>
       </a>
       <nav class="site-nav" data-site-nav aria-label="主导航">
         <a href="index.html#features">功能</a>
@@ -48,7 +48,7 @@
       <h1>Qshell 使用手册</h1>
       <p class="sub">从安装、第一个 SSH 会话，到 QFTP 断点续传、AWS SSM、端口转发与效率技巧，一份手册覆盖日常使用的全部关键操作。</p>
       <div class="manual-meta">
-        <span class="pill accent">适用版本 v1.5.85</span>
+        <span class="pill accent">适用版本 v1.5.86</span>
         <span class="pill">Windows 10 / 11</span>
         <span class="pill">约 20 分钟阅读</span>
         <button class="pill btn-like" type="button" data-print>打印 / 另存为 PDF</button>
@@ -175,7 +175,7 @@
       <article class="manual-article">
 <h1 id="qshell">Qshell 使用手册</h1>
 <blockquote>
-<p><strong>适用版本：v1.5.85</strong> · 更新日期：2026-12-23 · 适用平台：Windows 10 / 11 · macOS 12+（通用版）</p>
+<p><strong>适用版本：v1.5.86</strong> · 更新日期：2026-12-23 · 适用平台：Windows 10 / 11 · macOS 12+（通用版）</p>
 </blockquote>
 <p>Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH、Telnet、RLogin、串口、本地 Shell（含 WSL）、AWS SSM、SFTP / QFTP 文件传输、端口转发、ZMODEM 传输、多标签分屏与广播输入放进一个轻量的原生窗口里。本手册按「装好就能用」的顺序编写，既适合第一次接触 Qshell 的用户，也适合作为日常查阅的速查文档。</p>
 <h2 id="quick-start">1. 快速开始</h2>
@@ -190,7 +190,7 @@
 <tbody>
 <tr>
 <td>操作系统</td>
-<td>Windows 10 / 11（64 位）；macOS 12+（Apple Silicon / Intel 通用版，v1.5.85 同步发布）</td>
+<td>Windows 10 / 11（64 位）；macOS 12+（Apple Silicon / Intel 通用版，v1.5.86 同步发布）</td>
 </tr>
 <tr>
 <td>运行环境</td>
@@ -208,7 +208,7 @@
 </table>
 <h3 id="12">1.2 安装</h3>
 <ol>
-<li>打开<a href="index.html#download">下载页面</a>、GitHub Releases 或 Gitee 国内镜像（<code>https://gitee.com/liwq12/qshell/releases</code>），下载 <code>QShell-Setup-v1.5.85.exe</code>；macOS 下载 <code>QShell-v1.5.85-macos-universal.zip</code>。</li>
+<li>打开<a href="index.html#download">下载页面</a>、GitHub Releases 或 Gitee 国内镜像（<code>https://gitee.com/liwq12/qshell/releases</code>），下载 <code>QShell-Setup-v1.5.86.exe</code>；macOS 下载 <code>QShell-v1.5.86-macos-universal.zip</code>。</li>
 <li>双击运行安装程序，按向导确认安装位置与选项：
    - 是否创建桌面快捷方式与开始菜单快捷方式（快捷方式显示为 <strong>Qshell</strong>，文件名为 <code>Qshell.lnk</code>）；
    - 可附加安装 Android / 串口校准工具 <code>serialcal.exe</code>、AWS SSM 依赖检测等。</li>
@@ -216,7 +216,7 @@
 <li>从旧版本升级时直接运行新版安装程序覆盖即可；向导会自动保留已有会话、设置与密钥，并替换旧的 <code>QShell.lnk</code> 快捷方式。</li>
 </ol>
 <p>也可以直接下载便携版 <code>QShell.exe</code> 双击运行，免安装。首次运行会自动创建数据目录。</p>
-<p>macOS 通用版 <code>QShell-v1.5.85-macos-universal.zip</code>（Apple Silicon + Intel）已在 v1.5.85 同步发布，解压后运行 <code>QShell.app</code>；后续版本仍按需发布，加 QQ 群 <code>747478069</code> 联系作者。</p>
+<p>macOS 通用版 <code>QShell-v1.5.86-macos-universal.zip</code>（Apple Silicon + Intel）已在 v1.5.86 同步发布，解压后运行 <code>QShell.app</code>；后续版本仍按需发布，加 QQ 群 <code>747478069</code> 联系作者。</p>
 <h3 id="13">1.3 第一次打开</h3>
 <p>第一次启动会显示欢迎页，提供「新建会话」「打开本地 Shell」「快速连接」三个入口；之后启动会直接进入上次的工作状态。你可以：</p>
 <ul>
@@ -724,7 +724,7 @@ QShell.exe --open-session s-xxxxxxxx
 <h3 id="q11">Q11：忘记锁定密码怎么办？</h3>
 <p>锁定终端仅遮挡当前窗口并保持连接，不保存可恢复的明文密码；如忘记解锁密码，可关闭 Qshell 进程后重新启动（会话不会丢失，已保存凭据仍由系统 DPAPI 保护）。</p>
 <h3 id="q12macos">Q12：macOS 版从哪里获取？</h3>
-<p>v1.5.85 已同步发布 macOS 通用版 <code>QShell-v1.5.85-macos-universal.zip</code>（Apple Silicon + Intel），可直接从 GitHub Releases 或 Gitee Releases 下载；后续版本 macOS 版仍按需发布，加 QQ 群 747478069 联系作者。</p>
+<p>v1.5.86 已同步发布 macOS 通用版 <code>QShell-v1.5.86-macos-universal.zip</code>（Apple Silicon + Intel），可直接从 GitHub Releases 或 Gitee Releases 下载；后续版本 macOS 版仍按需发布，加 QQ 群 747478069 联系作者。</p>
 <h2 id="pro">14. 免费版、Pro 授权与获取支持</h2>
 <h3 id="141">14.1 版本对比</h3>
 <table>
@@ -772,7 +772,7 @@ QShell.exe --open-session s-xxxxxxxx
 <li>反馈问题时建议附上：Qshell 版本号（设置 → 关于）、Windows 版本、协议与目标设备类型、完整错误提示或相关日志片段（请勿发送密码、私钥或未脱敏的敏感信息）。</li>
 </ul>
 <h2 id="changelog">15. 版本与更新</h2>
-<p>本手册对应 <strong>Qshell v1.5.85</strong>。当前版本支持资源导出密码加密与加密 Excel 表格 / 模板下载、macOS 命令键复制粘贴、Windows / Linux 选中文本后 Ctrl+C 复制（无选中仍中断）与 Ctrl+V 粘贴，并精简终端右键菜单、移除侧边栏收起箭头；同时包含 v1.5.77 – v1.5.84 累积更新与 macOS 通用版发布。</p>
+<p>本手册对应 <strong>Qshell v1.5.86</strong>。当前版本支持 SSH 新建 / 编辑连接设置 QFTP 默认远程目录、心跳间隔与字符编码；修复 SSM EC2 长命令换行、编辑与粘贴长文本卡死；全屏时顶部保留标签栏，macOS 全屏隐藏 Dock / 任务栏；同时包含 v1.5.77 – v1.5.85 累积更新与 macOS 通用版发布。</p>
       </article>
     </main>
   </div>
@@ -788,7 +788,7 @@ QShell.exe --open-session s-xxxxxxxx
         <a href="https://gitee.com/liwq12/qshell" target="_blank" rel="noopener">Gitee 镜像</a>
         <a href="index.html#pro">交流群</a>
       </div>
-      <div class="footer-copy"><span>© 2026 Qshell · 终端工作台</span><span>本手册对应 Qshell v1.5.85</span></div>
+      <div class="footer-copy"><span>© 2026 Qshell · 终端工作台</span><span>本手册对应 Qshell v1.5.86</span></div>
     </div>
   </footer>
   <button class="back-top" id="backTop" type="button" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-5 5m5-5 5 5"/></svg></button>
