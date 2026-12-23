@@ -23,14 +23,14 @@ Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端�
 
 ## 下载
 
-前往 **[Releases](../../releases/latest)** 下载最新版本（当前 v1.5.83，Windows + macOS）：
+前往 **[Releases](../../releases/latest)** 下载最新版本（当前 v1.5.84，Windows + macOS）：
 
 | 文件 | 说明 |
 |---|---|
-| `QShell-Setup-v1.5.83.exe` | Windows 图形安装程序（按用户安装，无需管理员权限，支持应用内在线更新） |
+| `QShell-Setup-v1.5.84.exe` | Windows 图形安装程序（按用户安装，无需管理员权限，支持应用内在线更新） |
 | `QShell.exe` | Windows 便携版，下载即用 |
-| `QShell-v1.5.83-macos-universal.zip` | macOS 通用版（Apple Silicon + Intel，解压后运行 `QShell.app`） |
-| `QShell-v1.5.83-macos-universal.zip.sha256` | macOS 通用版 SHA-256 校验值 |
+| `QShell-v1.5.84-macos-universal.zip` | macOS 通用版（Apple Silicon + Intel，解压后运行 `QShell.app`） |
+| `QShell-v1.5.84-macos-universal.zip.sha256` | macOS 通用版 SHA-256 校验值 |
 | `serialcal.exe` | 串口帧格式 / 波特率校准工具（Windows，配合 RS232 / 串口设备使用） |
 | `SHA256SUMS.txt` | 以上 Windows 文件的 SHA-256 校验值 |
 
@@ -112,6 +112,13 @@ Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端�
 感谢每一位提交代码、参与测试和提出建议的同行者，也欢迎更多朋友来 GitHub 参与 Qshell。
 
 ## 更新日志
+
+### v1.5.84
+服务器列表多选与批量撤回、本地 Shell 外部命令换行修复：
+- **服务器列表多选**：侧栏顶部新增多选模式按钮，支持勾选圆点、`Ctrl/⌘ + 单击` 切换、`Shift + 单击` 连选；多选操作栏支持批量连接、克隆、移动分组（含新建分组并移动）、删除，右键已选会话同步提供批量菜单。
+- **批量克隆 / 删除可撤回**：克隆后可移除生成的副本；批量删除后可恢复原会话 ID、分组、排序及已保存的密码、私钥口令与代理密码。
+- **本地 Shell 换行修复**：`git` 等外部命令通过管道输出 LF-only 时统一转换为 CRLF，修复命令输出与提示符列错位、命令行“飘”的问题；管道与文件重定向保持原始 LF。
+- 同步发布 macOS 通用版（`QShell-v1.5.84-macos-universal.zip`，Apple Silicon + Intel）。
 
 ### v1.5.83
 导入 / 导出中心简化与 macOS 私钥选择修复：
