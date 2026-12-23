@@ -1,6 +1,6 @@
 # Qshell 使用手册
 
-> **适用版本：v1.5.84** · 更新日期：2026-12-23 · 适用平台：Windows 10 / 11 · macOS 12+（通用版）
+> **适用版本：v1.5.85** · 更新日期：2026-12-23 · 适用平台：Windows 10 / 11 · macOS 12+（通用版）
 
 Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH、Telnet、RLogin、串口、本地 Shell（含 WSL）、AWS SSM、SFTP / QFTP 文件传输、端口转发、ZMODEM 传输、多标签分屏与广播输入放进一个轻量的原生窗口里。本手册按「装好就能用」的顺序编写，既适合第一次接触 Qshell 的用户，也适合作为日常查阅的速查文档。
 
@@ -10,14 +10,14 @@ Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH
 
 | 项目 | 要求 |
 |---|---|
-| 操作系统 | Windows 10 / 11（64 位）；macOS 12+（Apple Silicon / Intel 通用版，v1.5.84 同步发布） |
+| 操作系统 | Windows 10 / 11（64 位）；macOS 12+（Apple Silicon / Intel 通用版，v1.5.85 同步发布） |
 | 运行环境 | 系统自带 WebView2 Runtime（Windows 11 默认内置；Windows 10 如缺失请安装 Microsoft Edge WebView2 Runtime） |
 | 安装权限 | 默认按当前用户安装到 `%LOCALAPPDATA%\Programs\QShell`，**无需管理员权限** |
 | 数据目录 | `%APPDATA%\QShell`（保存会话、设置、密钥索引与日志） |
 
 ### 1.2 安装
 
-1. 打开[下载页面](index.html#download)、GitHub Releases 或 Gitee 国内镜像（`https://gitee.com/liwq12/qshell/releases`），下载 `QShell-Setup-v1.5.84.exe`；macOS 下载 `QShell-v1.5.84-macos-universal.zip`。
+1. 打开[下载页面](index.html#download)、GitHub Releases 或 Gitee 国内镜像（`https://gitee.com/liwq12/qshell/releases`），下载 `QShell-Setup-v1.5.85.exe`；macOS 下载 `QShell-v1.5.85-macos-universal.zip`。
 2. 双击运行安装程序，按向导确认安装位置与选项：
    - 是否创建桌面快捷方式与开始菜单快捷方式（快捷方式显示为 **Qshell**，文件名为 `Qshell.lnk`）；
    - 可附加安装 Android / 串口校准工具 `serialcal.exe`、AWS SSM 依赖检测等。
@@ -26,7 +26,7 @@ Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH
 
 也可以直接下载便携版 `QShell.exe` 双击运行，免安装。首次运行会自动创建数据目录。
 
-macOS 通用版 `QShell-v1.5.84-macos-universal.zip`（Apple Silicon + Intel）已在 v1.5.84 同步发布，解压后运行 `QShell.app`；后续版本仍按需发布，加 QQ 群 `747478069` 联系作者。
+macOS 通用版 `QShell-v1.5.85-macos-universal.zip`（Apple Silicon + Intel）已在 v1.5.85 同步发布，解压后运行 `QShell.app`；后续版本仍按需发布，加 QQ 群 `747478069` 联系作者。
 
 ### 1.3 第一次打开
 
@@ -424,7 +424,7 @@ Qshell 已放开算法兼容（含国密 SM2 / SM3 / SM4、1024 位 DH-GEX、CBC
 锁定终端仅遮挡当前窗口并保持连接，不保存可恢复的明文密码；如忘记解锁密码，可关闭 Qshell 进程后重新启动（会话不会丢失，已保存凭据仍由系统 DPAPI 保护）。
 
 ### Q12：macOS 版从哪里获取？
-v1.5.84 已同步发布 macOS 通用版 `QShell-v1.5.84-macos-universal.zip`（Apple Silicon + Intel），可直接从 GitHub Releases 或 Gitee Releases 下载；后续版本 macOS 版仍按需发布，加 QQ 群 747478069 联系作者。
+v1.5.85 已同步发布 macOS 通用版 `QShell-v1.5.85-macos-universal.zip`（Apple Silicon + Intel），可直接从 GitHub Releases 或 Gitee Releases 下载；后续版本 macOS 版仍按需发布，加 QQ 群 747478069 联系作者。
 
 ## 14. 免费版、Pro 授权与获取支持
 
@@ -451,4 +451,4 @@ v1.5.84 已同步发布 macOS 通用版 `QShell-v1.5.84-macos-universal.zip`（A
 
 ## 15. 版本与更新
 
-本手册对应 **Qshell v1.5.84**。当前版本为服务器列表新增多选模式与批量连接、克隆、移动分组、删除操作，并支持批量克隆 / 删除撤回；修复本地 Shell 执行 git 等外部命令时输出换行导致命令行错位的问题；同时包含 v1.5.77 – v1.5.83 累积更新与 macOS 通用版发布。
+本手册对应 **Qshell v1.5.85**。当前版本支持资源导出密码加密与加密 Excel 表格 / 模板下载、macOS 命令键复制粘贴、Windows / Linux 选中文本后 Ctrl+C 复制（无选中仍中断）与 Ctrl+V 粘贴，并精简终端右键菜单、移除侧边栏收起箭头；同时包含 v1.5.77 – v1.5.84 累积更新与 macOS 通用版发布。

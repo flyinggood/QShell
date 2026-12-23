@@ -23,14 +23,14 @@ Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端�
 
 ## 下载
 
-前往 **[Releases](../../releases/latest)** 下载最新版本（当前 v1.5.84，Windows + macOS）：
+前往 **[Releases](../../releases/latest)** 下载最新版本（当前 v1.5.85，Windows + macOS）：
 
 | 文件 | 说明 |
 |---|---|
-| `QShell-Setup-v1.5.84.exe` | Windows 图形安装程序（按用户安装，无需管理员权限，支持应用内在线更新） |
+| `QShell-Setup-v1.5.85.exe` | Windows 图形安装程序（按用户安装，无需管理员权限，支持应用内在线更新） |
 | `QShell.exe` | Windows 便携版，下载即用 |
-| `QShell-v1.5.84-macos-universal.zip` | macOS 通用版（Apple Silicon + Intel，解压后运行 `QShell.app`） |
-| `QShell-v1.5.84-macos-universal.zip.sha256` | macOS 通用版 SHA-256 校验值 |
+| `QShell-v1.5.85-macos-universal.zip` | macOS 通用版（Apple Silicon + Intel，解压后运行 `QShell.app`） |
+| `QShell-v1.5.85-macos-universal.zip.sha256` | macOS 通用版 SHA-256 校验值 |
 | `serialcal.exe` | 串口帧格式 / 波特率校准工具（Windows，配合 RS232 / 串口设备使用） |
 | `SHA256SUMS.txt` | 以上 Windows 文件的 SHA-256 校验值 |
 
@@ -72,7 +72,7 @@ Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端�
 - **空闲断开自动重连**：端口转发隧道断开后使用同一本地端口按 1 / 2 / 4 / 8 / 16 秒退避自动重连（连续 5 次失败才报错，稳定 30 秒后重置重试预算），重连前刷新 AWS 临时凭证；SSM 终端会话开启断线自动重连后同样自动重连并显示倒计时；SOCKS5 桥接在下次连接时自动重建；RDP 不自动重连。
 
 ### 其它
-- 标签、系统类型与导入 / 导出中心：会话可打标签、按系统类型归类（Linux / Windows / macOS / Unix / 网络设备 / 其他），侧栏搜索同步匹配标签与系统类型；导入 / 导出中心可选择要导出的资源（会话、快速命令、已知主机、脚本、宏、密钥库公钥、AWS SSM 连接），默认导出 `.qsh` 资源包，可选 `.xsh`（每会话一个 `.xsh`，密码以 Xshell 兼容方式加密），并可勾选导出会话密码、私钥口令与代理密码；导入时选择格式后自动识别资源并预览，支持 `.qsh`、`.xsh`、`.xts`、`.csv / .tsv`、`.reg`、OpenSSH `config`，`.xsh / .xts` 自动检测密码并可选择是否导入密码。
+- 标签、系统类型与导入 / 导出中心：会话可打标签、按系统类型归类（Linux / Windows / macOS / Unix / 网络设备 / 其他），侧栏搜索同步匹配标签与系统类型；导入 / 导出中心可选择要导出的资源（会话、快速命令、已知主机、脚本、宏、密钥库公钥、AWS SSM 连接），支持 `.qsh` 资源包、`.xlsx` 表格与 `.xsh`（每会话一个 `.xsh`）；`.qsh` 与 `.xlsx` 可设置导出密码，导入加密文件时必须输入同一密码，支持下载可加密的会话表格模板；导入自动识别 `.qsh`、`.xlsx / .csv / .tsv`、`.xsh / .xts`、`.reg`、OpenSSH `config`，`.xsh / .xts` 自动检测密码并可选择是否导入密码。
 - 从 Xshell / PuTTY / OpenSSH 导入已保存的会话：直接选择 Xshell `.xts` 导出包、`.xsh` 文件或会话文件夹、PuTTY 导出的 `.reg` 文件、OpenSSH `config` 文件解析预览后导入，不依赖检测软件安装位置。
 - 14 套统一主题（含东京夜、摩卡紫灰、极地雪原、玫瑰月光、宣纸白、琥珀晨光；界面与终端默认同主题配色，终端页面也可单独指定独立配色），主题选择支持全部 / 深色 / 浅色筛选；支持自定义界面强调色与竖线光标宽度，扁平现代按钮体系。
 - 应用内在线更新：优先 GitHub，启动自动检查、一键下载校验并升级；GitHub 不可达或下载失败时自动切换国内 Gitee 镜像，升级不丢会话与配置。
@@ -112,6 +112,15 @@ Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端�
 感谢每一位提交代码、参与测试和提出建议的同行者，也欢迎更多朋友来 GitHub 参与 Qshell。
 
 ## 更新日志
+
+### v1.5.85
+导入导出加密、加密表格模板、智能 Ctrl+C 复制与精简右键菜单：
+- **资源导出可设置密码**：`.qsh` 资源包可加密（PBKDF2-SHA256 + AES-256-GCM），`.xlsx` 表格可设置 Excel 打开密码；导入加密文件时必须输入同一密码，密码错误会直接拒绝。
+- **加密表格与模板下载**：导出中心新增 `.xlsx` 格式，可把所选资源按工作表导出并设置打开密码；导入自动识别 `.xlsx / .csv / .tsv`；支持下载可加密的会话表格模板。
+- **终端复制粘贴更顺手**：macOS 支持 `⌘C / ⌘V`；Windows / Linux 终端有选中文本时 `Ctrl+C` 复制、没有选中时仍发送中断，`Ctrl+V` 粘贴（可在设置中关闭）。
+- **精简终端右键菜单**：保留复制 / 粘贴 / 全选、查找 / 清屏 / 导出文本、快捷命令、左右 / 上下分屏、复制当前会话、重新连接、开始记录会话日志等常用项。
+- **侧边栏更清爽**：移除会话管理器标题栏的收起箭头，统一使用顶部工具栏按钮显示 / 收起侧边栏。
+- 同步发布 macOS 通用版（`QShell-v1.5.85-macos-universal.zip`，Apple Silicon + Intel）。
 
 ### v1.5.84
 服务器列表多选与批量撤回、本地 Shell 外部命令换行修复：
