@@ -17,7 +17,7 @@
       <a class="brand-link" href="index.html" aria-label="Qshell 首页">
         <img src="assets/site/appicon.png" alt="" />
         <b>Qshell</b>
-        <small>v1.5.76</small>
+        <small>v1.5.81</small>
       </a>
       <nav class="site-nav" data-site-nav aria-label="主导航">
         <a href="index.html#features">功能</a>
@@ -48,7 +48,7 @@
       <h1>Qshell 使用手册</h1>
       <p class="sub">从安装、第一个 SSH 会话，到 QFTP 断点续传、AWS SSM、端口转发与效率技巧，一份手册覆盖日常使用的全部关键操作。</p>
       <div class="manual-meta">
-        <span class="pill accent">适用版本 v1.5.76</span>
+        <span class="pill accent">适用版本 v1.5.81</span>
         <span class="pill">Windows 10 / 11</span>
         <span class="pill">约 20 分钟阅读</span>
         <button class="pill btn-like" type="button" data-print>打印 / 另存为 PDF</button>
@@ -175,7 +175,7 @@
       <article class="manual-article">
 <h1 id="qshell">Qshell 使用手册</h1>
 <blockquote>
-<p><strong>适用版本：v1.5.76</strong> · 更新日期：2026-12-22 · 适用平台：Windows 10 / 11（macOS 版按需发布）</p>
+<p><strong>适用版本：v1.5.81</strong> · 更新日期：2026-12-22 · 适用平台：Windows 10 / 11（macOS 版按需发布）</p>
 </blockquote>
 <p>Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH、Telnet、RLogin、串口、本地 Shell（含 WSL）、AWS SSM、SFTP / QFTP 文件传输、端口转发、ZMODEM 传输、多标签分屏与广播输入放进一个轻量的原生窗口里。本手册按「装好就能用」的顺序编写，既适合第一次接触 Qshell 的用户，也适合作为日常查阅的速查文档。</p>
 <h2 id="quick-start">1. 快速开始</h2>
@@ -208,7 +208,7 @@
 </table>
 <h3 id="12">1.2 安装</h3>
 <ol>
-<li>打开<a href="index.html#download">下载页面</a>、GitHub Releases 或 Gitee 国内镜像（<code>https://gitee.com/liwq12/qshell/releases</code>），下载 <code>QShell-Setup-v1.5.76.exe</code>。</li>
+<li>打开<a href="index.html#download">下载页面</a>、GitHub Releases 或 Gitee 国内镜像（<code>https://gitee.com/liwq12/qshell/releases</code>），下载 <code>QShell-Setup-v1.5.81.exe</code>。</li>
 <li>双击运行安装程序，按向导确认安装位置与选项：
    - 是否创建桌面快捷方式与开始菜单快捷方式（快捷方式显示为 <strong>Qshell</strong>，文件名为 <code>Qshell.lnk</code>）；
    - 可附加安装 Android / 串口校准工具 <code>serialcal.exe</code>、AWS SSM 依赖检测等。</li>
@@ -216,7 +216,7 @@
 <li>从旧版本升级时直接运行新版安装程序覆盖即可；向导会自动保留已有会话、设置与密钥，并替换旧的 <code>QShell.lnk</code> 快捷方式。</li>
 </ol>
 <p>也可以直接下载便携版 <code>QShell.exe</code> 双击运行，免安装。首次运行会自动创建数据目录。</p>
-<p><strong>macOS 版按需发布</strong>：加 QQ 群 <code>747478069</code> 联系作者；本次 v1.5.76 仅发布 Windows 版本。</p>
+<p><strong>macOS 版按需发布</strong>：加 QQ 群 <code>747478069</code> 联系作者；本次 v1.5.81 仅发布 Windows 版本。</p>
 <h3 id="13">1.3 第一次打开</h3>
 <p>第一次启动会显示欢迎页，提供「新建会话」「打开本地 Shell」「快速连接」三个入口；之后启动会直接进入上次的工作状态。你可以：</p>
 <ul>
@@ -230,7 +230,7 @@
 <li><strong>保存并连接</strong>：点击「保存并连接」后，首次连接 SSH 会显示主机密钥指纹，确认后输入密码或完成认证。</li>
 <li><strong>打开文件面板</strong>：点击工具栏的 SFTP 按钮或按 <code>Ctrl+Shift+E</code>，右侧会出现 SFTP 双栏文件面板；也可在 SSH 会话上右键选择「用 QFTP 打开」打开独立文件传输窗口。</li>
 <li><strong>多标签与分屏</strong>：双击标签可克隆当前会话到新标签；按住标签向右拖拽创建左右分屏、向下拖拽创建上下分屏，拖拽分屏会把当前所有标签页按顺序一起排入布局（各自保留会话），也可右键标签选择分屏方向，最多 4 个窗格；分屏后每个窗格顶部都有独立标签栏（标签 + <code>+</code> 新建 + 最大化 / 还原），焦点窗格强调色高亮；分屏时不再显示全局标签栏，各窗格标签栏直接占据最上方一排（与 Xshell 一致），其他标签页可通过最后一个窗格标签栏的切换按钮选择；拖动窗格之间的分隔条可调整大小，双击分隔条恢复等分。</li>
-<li><strong>调整外观</strong>：设置 → 外观可切换 8 套统一主题、终端独立配色与自定义强调色。</li>
+<li><strong>调整外观</strong>：设置 → 外观可切换 14 套统一主题（支持全部 / 深色 / 浅色筛选）、终端独立配色、自定义强调色与竖线光标宽度。</li>
 </ol>
 <h2 id="ui-tour">2. 界面导览</h2>
 <table>
@@ -432,14 +432,14 @@
 <h3 id="61">6.1 打开方式</h3>
 <ul>
 <li><strong>侧边 SFTP 面板</strong>：连接 SSH 会话后按 <code>Ctrl+Shift+E</code> 或点击工具栏 SFTP 按钮，在窗口右侧打开；跟随当前活动的 SSH 标签页。</li>
-<li><strong>QFTP 独立窗口</strong>：在 SSH 会话上右键选择「用 QFTP 打开」，或从工具栏 / 工具菜单 / 文件菜单打开独立 QFTP 窗口（双栏文件管理器铺满整个窗口，不再与终端混排）。未指定会话时显示已保存 SSH 会话列表供选择，窗口顶部可随时切换会话。</li>
+<li><strong>QFTP 独立窗口</strong>：在 SSH 会话上右键选择「用 QFTP 打开」，或从工具栏 / 工具菜单 / 文件菜单打开独立 QFTP 窗口（双栏文件管理器铺满整个窗口，不再与终端混排）。未指定会话时按分组显示已保存 SSH 会话列表（含最近使用、未分组、分组内搜索与键盘直连）；QFTP 支持多会话标签并存，切换标签保留目录与后台传输，关闭有传输任务的标签前会先确认；顶部与首页可直接输入 <code>user@host:端口</code> 快速连接。</li>
 <li><strong>堡垒机后的 SFTP（跳转目标）</strong>：在会话属性 → 连接 →「SFTP 跳转目标（可选）」选择保存有目标服务器凭据的 SSH 会话。终端仍登录堡垒机；打开 SFTP 时 QShell 通过当前 SSH 连接的 <code>direct-tcpip</code> 转发再连目标服务器，复用目标会话的主机、端口、用户名与已保存凭据（密码 / 私钥 / 键盘交互验证与主机密钥确认）。需堡垒机允许 TCP 转发，JumpServer / KoKo 等需开启转发；留空时仍连接当前会话主机。</li>
 </ul>
 <h3 id="62">6.2 双栏文件管理基础</h3>
 <ul>
 <li>支持本地双栏与远程路径栏直接输入路径跳转，本地端提供磁盘 / 常用位置下拉（主目录、桌面、文档、下载等）与前进 / 后退历史。</li>
-<li>支持按列排序、按名称筛选、刷新（<code>F5</code>）、上级目录。</li>
-<li>双击文件夹进入；选中文件或文件夹后双击可在两侧之间传输；支持 <code>F2</code> 重命名、<code>Delete</code> 删除、<code>Ctrl / Shift</code> 多选与右键批量操作。</li>
+<li>支持按列排序、按名称筛选、刷新（<code>F5</code>）、上级目录；非根目录首行显示 <code>..</code>，双击返回上一级；路径栏右侧时钟按钮可打开最近访问的 20 个历史目录，远程路径栏星标按钮可打开目录书签（<code>Ctrl+D</code> 管理、<code>Ctrl+Shift+D</code> 收藏当前目录）。</li>
+<li>双击文件夹进入；选中文件或文件夹后双击可在两侧之间传输；支持 <code>F2</code> 重命名、<code>Delete</code> 删除、<code>Ctrl / Shift</code> 多选与右键批量操作。<code>F2</code> / <code>Delete</code> / <code>Ctrl+Shift+N</code> 会按当前焦点面板作用于本地或远程；本地右键支持新建文件夹、重命名、删除（根目录保护）、在资源管理器中打开、复制完整路径 / 文件名。</li>
 <li>远程端支持新建文件夹、重命名、递归删除、修改权限（chmod：输入八进制权限如 <code>755</code>）、远程编辑（每次编辑使用独立本地副本目录，同一会话同一路径重复打开复用副本；系统编辑器保存后自动上传回远端原路径）。</li>
 </ul>
 <h3 id="63">6.3 上传、下载与冲突处理</h3>
@@ -501,7 +501,7 @@
 </blockquote>
 <h2 id="appearance">9. 外观、布局与个性化</h2>
 <ul>
-<li><strong>8 套统一主题</strong>：深色有曜石黑、极光夜、松林绿、暖砂、石墨；浅色有云母白、晨曦、雾紫。每套主题同时定义界面与终端配色，切换即全局统一。</li>
+<li><strong>14 套统一主题</strong>：深色有曜石黑、极光夜、松林绿、暖砂、石墨、东京夜、摩卡紫灰、极地雪原、玫瑰月光；浅色有云母白、晨曦、雾紫、宣纸白、琥珀晨光。每套主题同时定义界面与终端配色，切换即全局统一；主题选择支持全部 / 深色 / 浅色筛选。</li>
 <li><strong>终端页面独立配色</strong>：设置 → 外观 →「终端页面配色」可选择「跟随界面主题」或「独立配色」，例如界面用云母白、终端用曜石黑。独立配色只作用于终端窗格，标签栏与标签始终跟随界面主题，不会随终端一起变暗；右键设置的标签自定义颜色继续有效。查看 → 终端配色 菜单也提供快捷切换。</li>
 <li><strong>自定义强调色</strong>：设置 → 外观 →「强调色」可跟随当前主题，或选择 6 种预设、自定义任意颜色；按钮、选中项、焦点描边、悬停和进度提示会同步变化。</li>
 <li><strong>终端背景</strong>：设置 → 外观 →「终端背景与透明度」可自定义背景色、0%–90% 透明度，或上传 PNG / JPG / WebP / BMP / GIF 作为终端背景图片并调整图片不透明度。</li>
@@ -591,7 +591,7 @@
 </tr>
 <tr>
 <td>关闭当前标签</td>
-<td><code>Ctrl+W</code></td>
+<td><code>Ctrl+W</code>（终端内默认删词，可在设置关闭）</td>
 </tr>
 <tr>
 <td>重命名标签页</td>
@@ -599,11 +599,15 @@
 </tr>
 <tr>
 <td>下一个 / 上一个标签</td>
-<td><code>Ctrl+Tab</code> / <code>Ctrl+Shift+Tab</code></td>
+<td><code>Ctrl+Tab</code> / <code>Ctrl+Shift+Tab</code>、<code>Ctrl+PgDown</code> / <code>Ctrl+PgUp</code></td>
 </tr>
 <tr>
 <td>向左 / 向右选择连接（连接栏）</td>
-<td><code>Ctrl+←</code> / <code>Ctrl+→</code></td>
+<td><code>Ctrl+←</code> / <code>Ctrl+→</code>（终端聚焦时默认按词移动光标）</td>
+</tr>
+<tr>
+<td>切换到左 / 右 / 上 / 下方分屏窗格</td>
+<td><code>Ctrl+Alt+←</code> / <code>→</code> / <code>↑</code> / <code>↓</code></td>
 </tr>
 <tr>
 <td>复制 / 粘贴</td>
@@ -663,7 +667,7 @@
 </tr>
 </tbody>
 </table>
-<p>快捷键可在 设置 → 快捷键 中自定义或禁用；<code>Ctrl+←/→</code> 默认用于连接栏方向切换（会优先于终端按词移动，可在设置中改绑或禁用）。键映射在 设置 → 键映射 中配置（仅终端聚焦时生效）。</p>
+<p>快捷键可在 设置 → 快捷键 中自定义或禁用；终端内 <code>Ctrl+←/→</code> 默认发送给 shell 按词移动光标（可在 设置 → 终端 关闭「终端内 Ctrl+←/→ 按词移动光标」），非终端焦点下用于连接栏方向切换；<code>Ctrl+Alt+方向键</code> 在分屏窗格间切换焦点。键映射在 设置 → 键映射 中配置（仅终端聚焦时生效）。</p>
 <h2 id="cli">12. 命令行参数</h2>
 <table>
 <thead>
@@ -706,7 +710,7 @@ QShell.exe --open-session s-xxxxxxxx
 <h3 id="q4">Q4：桌面快捷方式叫什么？升级后为什么没有出现两个快捷方式？</h3>
 <p>新版快捷方式名称为 <strong>Qshell</strong>（<code>Qshell.lnk</code>）。从旧版升级时安装程序会自动替换原来的 <code>QShell.lnk</code>，不会留下重复项；卸载时会同时清理新旧名称。</p>
 <h3 id="q5-sftp-pro">Q5：为什么有些 SFTP / 分屏 / 端口转发功能提示需要 Pro？</h3>
-<p>免费版可使用终端会话、会话管理、快速连接与 8 套主题；多标签分屏、广播输入、SFTP 文件传输与端口转发属于 Pro 功能。首次启动赠送 14 天 Pro 体验，到期自动回到免费版，不影响终端基础使用。可在 帮助 → 授权管理 中查看状态或激活授权。</p>
+<p>免费版可使用终端会话、会话管理、快速连接与 14 套主题；多标签分屏、广播输入、SFTP 文件传输与端口转发属于 Pro 功能。首次启动赠送 14 天 Pro 体验，到期自动回到免费版，不影响终端基础使用。可在 帮助 → 授权管理 中查看状态或激活授权。</p>
 <h3 id="q6sftp-qftp">Q6：SFTP / QFTP 里大文件传输中断了怎么办？</h3>
 <p>传输队列支持断点续传：暂停、失败或取消的任务会保留 <code>.rterm-part</code> 临时文件，重新连接同一 SSH 会话后可在队列中点击「继续」从已传位置恢复，或点击「重新开始」清空断点重传。关闭重开 Qshell 后队列仍在，但会先显示为「已暂停」，需要重新连接对应会话后才能继续。</p>
 <h3 id="q7-rz-sz">Q7：终端里执行 <code>rz</code> / <code>sz</code> 没有反应？</h3>
@@ -720,7 +724,7 @@ QShell.exe --open-session s-xxxxxxxx
 <h3 id="q11">Q11：忘记锁定密码怎么办？</h3>
 <p>锁定终端仅遮挡当前窗口并保持连接，不保存可恢复的明文密码；如忘记解锁密码，可关闭 Qshell 进程后重新启动（会话不会丢失，已保存凭据仍由系统 DPAPI 保护）。</p>
 <h3 id="q12macos">Q12：macOS 版从哪里获取？</h3>
-<p>macOS 版按需发布，加 QQ 群 747478069 联系作者；本次 v1.5.76 仅发布 Windows 版本，公开下载页与 Release 日常仅提供 Windows 版本。</p>
+<p>macOS 版按需发布，加 QQ 群 747478069 联系作者；本次 v1.5.81 仅发布 Windows 版本，公开下载页与 Release 日常仅提供 Windows 版本。</p>
 <h2 id="pro">14. 免费版、Pro 授权与获取支持</h2>
 <h3 id="141">14.1 版本对比</h3>
 <table>
@@ -768,7 +772,7 @@ QShell.exe --open-session s-xxxxxxxx
 <li>反馈问题时建议附上：Qshell 版本号（设置 → 关于）、Windows 版本、协议与目标设备类型、完整错误提示或相关日志片段（请勿发送密码、私钥或未脱敏的敏感信息）。</li>
 </ul>
 <h2 id="changelog">15. 版本与更新</h2>
-<p>本手册对应 <strong>Qshell v1.5.76</strong>。当前版本将会话管理器开关固定到顶部工具栏最左侧，移除左侧窄栏与悬浮展开箭头；打开 / 收起始终同一位置，不占额外宽度、不遮挡终端，并同步 <code>aria-pressed</code> 与设置说明；本次仅发布 Windows 版本。</p>
+<p>本手册对应 <strong>Qshell v1.5.81</strong>。v1.5.77 – v1.5.81 累积更新包括：QFTP 目录书签、<code>..</code> 上级行、本地文件管理、分组直连与多会话标签；终端内 Ctrl+方向键按词移动、PgUp/PgDn 切标签、分屏键盘切窗格、查找匹配计数；菜单全键盘导航与 Ctrl+W 删词；SSH 隧道卡片去闪烁重设计、竖线光标宽度、新增 6 套主题，以及新增主题保存与任务栏图标修复；本次仅发布 Windows 版本。</p>
       </article>
     </main>
   </div>
@@ -784,7 +788,7 @@ QShell.exe --open-session s-xxxxxxxx
         <a href="https://gitee.com/liwq12/qshell" target="_blank" rel="noopener">Gitee 镜像</a>
         <a href="index.html#pro">交流群</a>
       </div>
-      <div class="footer-copy"><span>© 2026 Qshell · 终端工作台</span><span>本手册对应 Qshell v1.5.76</span></div>
+      <div class="footer-copy"><span>© 2026 Qshell · 终端工作台</span><span>本手册对应 Qshell v1.5.81</span></div>
     </div>
   </footer>
   <button class="back-top" id="backTop" type="button" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-5 5m5-5 5 5"/></svg></button>
