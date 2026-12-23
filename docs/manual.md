@@ -1,6 +1,6 @@
 # Qshell 使用手册
 
-> **适用版本：v1.5.82** · 更新日期：2026-12-23 · 适用平台：Windows 10 / 11 · macOS 12+（通用版）
+> **适用版本：v1.5.83** · 更新日期：2026-12-23 · 适用平台：Windows 10 / 11 · macOS 12+（通用版）
 
 Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH、Telnet、RLogin、串口、本地 Shell（含 WSL）、AWS SSM、SFTP / QFTP 文件传输、端口转发、ZMODEM 传输、多标签分屏与广播输入放进一个轻量的原生窗口里。本手册按「装好就能用」的顺序编写，既适合第一次接触 Qshell 的用户，也适合作为日常查阅的速查文档。
 
@@ -10,14 +10,14 @@ Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH
 
 | 项目 | 要求 |
 |---|---|
-| 操作系统 | Windows 10 / 11（64 位）；macOS 12+（Apple Silicon / Intel 通用版，v1.5.82 同步发布） |
+| 操作系统 | Windows 10 / 11（64 位）；macOS 12+（Apple Silicon / Intel 通用版，v1.5.83 同步发布） |
 | 运行环境 | 系统自带 WebView2 Runtime（Windows 11 默认内置；Windows 10 如缺失请安装 Microsoft Edge WebView2 Runtime） |
 | 安装权限 | 默认按当前用户安装到 `%LOCALAPPDATA%\Programs\QShell`，**无需管理员权限** |
 | 数据目录 | `%APPDATA%\QShell`（保存会话、设置、密钥索引与日志） |
 
 ### 1.2 安装
 
-1. 打开[下载页面](index.html#download)、GitHub Releases 或 Gitee 国内镜像（`https://gitee.com/liwq12/qshell/releases`），下载 `QShell-Setup-v1.5.82.exe`；macOS 下载 `QShell-v1.5.82-macos-universal.zip`。
+1. 打开[下载页面](index.html#download)、GitHub Releases 或 Gitee 国内镜像（`https://gitee.com/liwq12/qshell/releases`），下载 `QShell-Setup-v1.5.83.exe`；macOS 下载 `QShell-v1.5.83-macos-universal.zip`。
 2. 双击运行安装程序，按向导确认安装位置与选项：
    - 是否创建桌面快捷方式与开始菜单快捷方式（快捷方式显示为 **Qshell**，文件名为 `Qshell.lnk`）；
    - 可附加安装 Android / 串口校准工具 `serialcal.exe`、AWS SSM 依赖检测等。
@@ -26,7 +26,7 @@ Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH
 
 也可以直接下载便携版 `QShell.exe` 双击运行，免安装。首次运行会自动创建数据目录。
 
-macOS 通用版 `QShell-v1.5.82-macos-universal.zip`（Apple Silicon + Intel）已在 v1.5.82 同步发布，解压后运行 `QShell.app`；后续版本仍按需发布，加 QQ 群 `747478069` 联系作者。
+macOS 通用版 `QShell-v1.5.83-macos-universal.zip`（Apple Silicon + Intel）已在 v1.5.83 同步发布，解压后运行 `QShell.app`；后续版本仍按需发布，加 QQ 群 `747478069` 联系作者。
 
 ### 1.3 第一次打开
 
@@ -93,9 +93,9 @@ macOS 通用版 `QShell-v1.5.82-macos-universal.zip`（Apple Silicon + Intel）�
 
 ### 3.4 导入、导出与从其他客户端迁移
 
-- **导入 / 导出中心**：点击侧栏底部「导入 / 导出」按钮，或菜单「文件 → 导入 / 导出中心…」。中心内可按 **系统类型 / 标签 / 分组** 筛选并实时预览符合条件的会话数量与系统类型分布。
-- **会话表格（规范模板 CSV）**：固定 10 列 `主机名称,协议,主机地址,端口,用户名,认证方式,分组,标签,备注,系统类型`，标签列用分号 `;` 分隔。可「下载空白模板…」「导出会话表格（CSV）…」「按系统类型分别导出…」（在所选文件夹生成 `会话-linux.csv`、`会话-未设置.csv` 等）以及「导入表格 CSV…」。导出文件为 UTF-8 带 BOM、CRLF 换行，可直接用 Excel / WPS 编辑；导入时自动识别列名与表头顺序，兼容 UTF-8 / UTF-16 / GB18030，主机地址自动去空格，重复会话跳过，无效行按「第 N 行：原因」提示。
-- **其他资源导出**：按当前筛选条件导出快速命令、密钥库公钥（仅公钥）、已知主机指纹、脚本、宏清单（不含录制按键）、AWS SSM 连接配置（CSV）。会话导入 / 导出仅提供表格规范模板（CSV），所有导出均**不包含密码、私钥口令、私钥与宏按键**。
+- **导入 / 导出中心**：点击侧栏底部「导入 / 导出」按钮，或菜单「文件 → 导入 / 导出中心…」。导出时直接勾选要导出的资源，默认导出 `.qsh` 资源包，可选 `.xsh`；可勾选导出会话密码、私钥口令与代理密码。导入时选择格式（或自动识别）后，自动识别文件中的资源并预览；支持 `.qsh`、`.xsh`、`.xts`、`.csv / .tsv`、`.reg`、OpenSSH `config`，`.xsh / .xts` 会检测是否包含密码并可选择是否导入。
+- **资源包与 Xshell 会话**：`.qsh` 资源包包含所选资源及可选会话密码/口令（勾选导出密码时以明文写入，请妥善保管文件）；`.xsh` 仅导出 SSH / Telnet / RLogin 会话，单个会话保存为 `.xsh` 文件，多个会话选择一个文件夹后每台服务器生成一个 `.xsh`（勾选密码时以 Xshell 兼容方式加密写入）。
+- **导出资源范围**：会话、快速命令、已知主机、脚本、宏（含步骤内容）、密钥库公钥（仅公钥清单）、AWS SSM 连接配置；未勾选「导出密码」时不包含会话密码、私钥口令与代理密码。
 - **从 Xshell / PuTTY / OpenSSH 导入**：菜单「会话 → 从 Xshell / PuTTY / OpenSSH 导入…」，不检测软件安装位置，直接选择文件解析：
   - OpenSSH：选择任意 `config` 文件（支持 Host / HostName / User / Port / IdentityFile / ServerAliveInterval / ForwardAgent，跳过通配符 Host 块）；
   - Xshell：选择 `.xts` 导出包、单个 `.xsh` 文件，或包含 `.xts` / `.xsh` 的会话文件夹（递归解析，最多 500 个会话；支持 UTF-16 / UTF-8 与 GBK 归档文件名）；
@@ -328,7 +328,7 @@ Qshell 的数据默认保存在 `%APPDATA%\QShell`（可在 设置 → 数据与
 ### 10.2 安全机制
 
 - **凭据保护**：会话密码、私钥口令、代理密码、AWS 凭据、宏 / 脚本使用 Windows DPAPI 加密后落盘，不会以明文写入配置文件。
-- **导出不含凭据**：导出的表格 CSV 仅包含连接与资源清单信息，不包含任何密码、私钥口令或宏按键。
+- **密码导出需确认**：默认不包含密码；勾选「导出密码」后会导出会话密码、私钥口令与代理密码，请妥善保管导出文件。
 - **主机密钥校验**：首次连接采用 TOFU 确认；主机密钥变化会拦截并提示，可在设置 → 数据与安全中管理已知主机。
 - **更新校验**：在线更新下载完成后校验 SHA-256，优先使用 Release 资产 digest，缺失时回退到 `SHA256SUMS.txt`。
 
@@ -424,7 +424,7 @@ Qshell 已放开算法兼容（含国密 SM2 / SM3 / SM4、1024 位 DH-GEX、CBC
 锁定终端仅遮挡当前窗口并保持连接，不保存可恢复的明文密码；如忘记解锁密码，可关闭 Qshell 进程后重新启动（会话不会丢失，已保存凭据仍由系统 DPAPI 保护）。
 
 ### Q12：macOS 版从哪里获取？
-v1.5.82 已同步发布 macOS 通用版 `QShell-v1.5.82-macos-universal.zip`（Apple Silicon + Intel），可直接从 GitHub Releases 或 Gitee Releases 下载；后续版本 macOS 版仍按需发布，加 QQ 群 747478069 联系作者。
+v1.5.83 已同步发布 macOS 通用版 `QShell-v1.5.83-macos-universal.zip`（Apple Silicon + Intel），可直接从 GitHub Releases 或 Gitee Releases 下载；后续版本 macOS 版仍按需发布，加 QQ 群 747478069 联系作者。
 
 ## 14. 免费版、Pro 授权与获取支持
 
@@ -451,4 +451,4 @@ v1.5.82 已同步发布 macOS 通用版 `QShell-v1.5.82-macos-universal.zip`（A
 
 ## 15. 版本与更新
 
-本手册对应 **Qshell v1.5.82**。当前版本修复 Windows 任务栏大图标设置，并同步发布 macOS 通用版（Apple Silicon + Intel）；同时包含 v1.5.77 – v1.5.81 累积更新：QFTP 目录书签、`..` 上级行、本地文件管理、分组直连与多会话标签；终端内 Ctrl+方向键按词移动、PgUp/PgDn 切标签、分屏键盘切窗格、查找匹配计数；菜单全键盘导航与 Ctrl+W 删词；SSH 隧道卡片去闪烁重设计、竖线光标宽度、新增 6 套主题，以及新增主题保存修复。
+本手册对应 **Qshell v1.5.83**。当前版本简化导入 / 导出中心：导出直接勾选资源（默认 `.qsh`，可选 `.xsh`）并支持导出密码，导入选择格式后自动识别资源并预览，`.xsh / .xts` 自动检测密码并可选择是否导入；修复 macOS 私钥与 SSH 用户证书选择器无法选中无扩展名文件的问题；同时包含 v1.5.77 – v1.5.82 累积更新与 macOS 通用版发布。
