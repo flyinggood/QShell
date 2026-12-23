@@ -1,6 +1,6 @@
 # Qshell 使用手册
 
-> **适用版本：v1.5.81** · 更新日期：2026-12-22 · 适用平台：Windows 10 / 11（macOS 版按需发布）
+> **适用版本：v1.5.82** · 更新日期：2026-12-23 · 适用平台：Windows 10 / 11 · macOS 12+（通用版）
 
 Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH、Telnet、RLogin、串口、本地 Shell（含 WSL）、AWS SSM、SFTP / QFTP 文件传输、端口转发、ZMODEM 传输、多标签分屏与广播输入放进一个轻量的原生窗口里。本手册按「装好就能用」的顺序编写，既适合第一次接触 Qshell 的用户，也适合作为日常查阅的速查文档。
 
@@ -10,14 +10,14 @@ Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH
 
 | 项目 | 要求 |
 |---|---|
-| 操作系统 | Windows 10 / 11（64 位）；macOS 版按需发布，加 QQ 群 747478069 联系作者 |
+| 操作系统 | Windows 10 / 11（64 位）；macOS 12+（Apple Silicon / Intel 通用版，v1.5.82 同步发布） |
 | 运行环境 | 系统自带 WebView2 Runtime（Windows 11 默认内置；Windows 10 如缺失请安装 Microsoft Edge WebView2 Runtime） |
 | 安装权限 | 默认按当前用户安装到 `%LOCALAPPDATA%\Programs\QShell`，**无需管理员权限** |
 | 数据目录 | `%APPDATA%\QShell`（保存会话、设置、密钥索引与日志） |
 
 ### 1.2 安装
 
-1. 打开[下载页面](index.html#download)、GitHub Releases 或 Gitee 国内镜像（`https://gitee.com/liwq12/qshell/releases`），下载 `QShell-Setup-v1.5.81.exe`。
+1. 打开[下载页面](index.html#download)、GitHub Releases 或 Gitee 国内镜像（`https://gitee.com/liwq12/qshell/releases`），下载 `QShell-Setup-v1.5.82.exe`；macOS 下载 `QShell-v1.5.82-macos-universal.zip`。
 2. 双击运行安装程序，按向导确认安装位置与选项：
    - 是否创建桌面快捷方式与开始菜单快捷方式（快捷方式显示为 **Qshell**，文件名为 `Qshell.lnk`）；
    - 可附加安装 Android / 串口校准工具 `serialcal.exe`、AWS SSM 依赖检测等。
@@ -26,7 +26,7 @@ Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH
 
 也可以直接下载便携版 `QShell.exe` 双击运行，免安装。首次运行会自动创建数据目录。
 
-**macOS 版按需发布**：加 QQ 群 `747478069` 联系作者；本次 v1.5.81 仅发布 Windows 版本。
+macOS 通用版 `QShell-v1.5.82-macos-universal.zip`（Apple Silicon + Intel）已在 v1.5.82 同步发布，解压后运行 `QShell.app`；后续版本仍按需发布，加 QQ 群 `747478069` 联系作者。
 
 ### 1.3 第一次打开
 
@@ -424,7 +424,7 @@ Qshell 已放开算法兼容（含国密 SM2 / SM3 / SM4、1024 位 DH-GEX、CBC
 锁定终端仅遮挡当前窗口并保持连接，不保存可恢复的明文密码；如忘记解锁密码，可关闭 Qshell 进程后重新启动（会话不会丢失，已保存凭据仍由系统 DPAPI 保护）。
 
 ### Q12：macOS 版从哪里获取？
-macOS 版按需发布，加 QQ 群 747478069 联系作者；本次 v1.5.81 仅发布 Windows 版本，公开下载页与 Release 日常仅提供 Windows 版本。
+v1.5.82 已同步发布 macOS 通用版 `QShell-v1.5.82-macos-universal.zip`（Apple Silicon + Intel），可直接从 GitHub Releases 或 Gitee Releases 下载；后续版本 macOS 版仍按需发布，加 QQ 群 747478069 联系作者。
 
 ## 14. 免费版、Pro 授权与获取支持
 
@@ -439,16 +439,16 @@ macOS 版按需发布，加 QQ 群 747478069 联系作者；本次 v1.5.81 仅�
 
 - 首次启动自动赠送 **14 天 Pro 体验**，到期自动降为免费版。
 - 许可证为离线签名字符串，可选机器码绑定；在应用内「帮助 → 授权管理…」输入授权码即可激活。
-- 需要个人 / 企业 Pro 授权、定制或批量授权，请加入 QQ 群 **747478069** 或扫描[官方微信群入群页](wechat.html)加入微信群联系作者。
+- **授权码加作者微信免费获取**；需要个人 / 企业 Pro 授权、定制或批量授权，也可加入 QQ 群 **747478069** 或扫描[官方微信群入群页](wechat.html)加入微信群联系作者。
 
 ### 14.2 反馈与支持
 
 - **QQ 交流群：747478069**（扫码或搜索群号加入；使用问题、版本更新、功能建议与 Pro 授权欢迎进群交流）。
 - **微信群：Qshell交流群**（扫描[官方微信群入群页](wechat.html)加入；二维码有效期至 12 月 29 日，过期请加 QQ 群联系作者更新）。
 - **GitHub Releases**：获取最新安装包、SHA-256 校验值与更新日志。
-- **Gitee 国内镜像**：`https://gitee.com/liwq12/qshell/releases`（与 GitHub 同步发布 Windows 安装包及校验值）。
+- **Gitee 国内镜像**：`https://gitee.com/liwq12/qshell/releases`（与 GitHub 同步发布 Windows 与 macOS 安装包及校验值）。
 - 反馈问题时建议附上：Qshell 版本号（设置 → 关于）、Windows 版本、协议与目标设备类型、完整错误提示或相关日志片段（请勿发送密码、私钥或未脱敏的敏感信息）。
 
 ## 15. 版本与更新
 
-本手册对应 **Qshell v1.5.81**。v1.5.77 – v1.5.81 累积更新包括：QFTP 目录书签、`..` 上级行、本地文件管理、分组直连与多会话标签；终端内 Ctrl+方向键按词移动、PgUp/PgDn 切标签、分屏键盘切窗格、查找匹配计数；菜单全键盘导航与 Ctrl+W 删词；SSH 隧道卡片去闪烁重设计、竖线光标宽度、新增 6 套主题，以及新增主题保存与任务栏图标修复；本次仅发布 Windows 版本。
+本手册对应 **Qshell v1.5.82**。当前版本修复 Windows 任务栏大图标设置，并同步发布 macOS 通用版（Apple Silicon + Intel）；同时包含 v1.5.77 – v1.5.81 累积更新：QFTP 目录书签、`..` 上级行、本地文件管理、分组直连与多会话标签；终端内 Ctrl+方向键按词移动、PgUp/PgDn 切标签、分屏键盘切窗格、查找匹配计数；菜单全键盘导航与 Ctrl+W 删词；SSH 隧道卡片去闪烁重设计、竖线光标宽度、新增 6 套主题，以及新增主题保存修复。

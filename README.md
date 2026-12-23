@@ -15,7 +15,7 @@
 
 ---
 
-Qshell 是一款面向工程师与运维人员的 Windows 桌面终端工作台（macOS 版按需发布，加 QQ 群 747478069 联系作者）：SSH、Telnet、RLogin、串口、本地 Shell（含 WSL）、SFTP 文件传输、端口转发、AWS SSM 会话、ZMODEM / XMODEM / YMODEM 文件传输、多标签分屏、多窗口与撰写栏、广播输入，一处完成。原生桌面客户端，安装即用，轻量、启动快、占用低。
+Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端工作台（macOS 通用版支持 Apple Silicon 与 Intel）：SSH、Telnet、RLogin、串口、本地 Shell（含 WSL）、SFTP 文件传输、端口转发、AWS SSM 会话、ZMODEM / XMODEM / YMODEM 文件传输、多标签分屏、多窗口与撰写栏、广播输入，一处完成。原生桌面客户端，安装即用，轻量、启动快、占用低。
 
 > 本仓库只提供产品介绍与安装包下载，不包含源代码。
 
@@ -23,18 +23,21 @@ Qshell 是一款面向工程师与运维人员的 Windows 桌面终端工作台�
 
 ## 下载
 
-前往 **[Releases](../../releases/latest)** 下载最新版本（当前 v1.5.81，Windows）：
+前往 **[Releases](../../releases/latest)** 下载最新版本（当前 v1.5.82，Windows + macOS）：
 
 | 文件 | 说明 |
 |---|---|
-| `QShell-Setup-v1.5.81.exe` | Windows 图形安装程序（按用户安装，无需管理员权限，支持应用内在线更新） |
+| `QShell-Setup-v1.5.82.exe` | Windows 图形安装程序（按用户安装，无需管理员权限，支持应用内在线更新） |
 | `QShell.exe` | Windows 便携版，下载即用 |
+| `QShell-v1.5.82-macos-universal.zip` | macOS 通用版（Apple Silicon + Intel，解压后运行 `QShell.app`） |
+| `QShell-v1.5.82-macos-universal.zip.sha256` | macOS 通用版 SHA-256 校验值 |
 | `serialcal.exe` | 串口帧格式 / 波特率校准工具（Windows，配合 RS232 / 串口设备使用） |
 | `SHA256SUMS.txt` | 以上 Windows 文件的 SHA-256 校验值 |
 
 - Windows 10 / 11，需要系统自带的 WebView2 运行时。
-- **macOS 版按需发布**：加 QQ 群 **747478069** 联系作者；公开下载页与 Release 日常仅提供 Windows 版本。
-- **国内镜像（Gitee）**：<https://gitee.com/liwq12/qshell> 同步发布 Windows 安装包。
+- macOS 12 及以上（Apple Silicon / Intel 通用版），本地终端使用系统默认登录 Shell（zsh / bash）。
+- **国内镜像（Gitee）**：<https://gitee.com/liwq12/qshell> 同步发布 Windows 与 macOS 安装包。
+- 后续版本 macOS 版按需发布，加 QQ 群 **747478069** 联系作者。
 - 安装 v1.5.0 及以上版本后，可在「帮助 → 检查更新…」里一键升级到新版本；从 v1.5.63 起，GitHub 不可达或下载失败时会自动切换到 Gitee 国内镜像完成检查与下载，并校验同一份 SHA-256。
 
 ## 功能一览
@@ -95,7 +98,7 @@ Qshell 是一款面向工程师与运维人员的 Windows 桌面终端工作台�
 | SFTP 文件传输、端口转发 |  | ✓ |
 
 - 首次启动自动赠送 **14 天 Pro 体验**，到期后自动回到免费版，不影响终端基础使用。
-- **获取 Pro 授权**：加入 QQ 交流群 **747478069** 或扫描顶部微信群二维码联系作者（提供个人授权与企业授权，一机一码，离线可用）。
+- **获取 Pro 授权**：授权码加作者微信免费获取；可扫描顶部微信群二维码或加入 QQ 交流群 **747478069** 联系作者（提供个人授权与企业授权，一机一码，离线可用）。
 - 在应用内「帮助 → 授权管理…」输入授权码即可激活，激活后立即生效。
 
 ## 开发团队
@@ -109,6 +112,12 @@ Qshell 是一款面向工程师与运维人员的 Windows 桌面终端工作台�
 感谢每一位提交代码、参与测试和提出建议的同行者，也欢迎更多朋友来 GitHub 参与 Qshell。
 
 ## 更新日志
+
+### v1.5.82
+任务栏图标修复与 macOS 通用版：
+- **任务栏图标修复**：启动时同时设置窗口大图标（`ICON_BIG`）与小图标（`ICON_SMALL`），Windows 任务栏按钮稳定显示 QShell 应用图标。
+- **macOS 通用版同步发布**：`QShell-v1.5.82-macos-universal.zip`（Apple Silicon + Intel），解压后运行 `QShell.app`；同时提供 `.sha256` 校验文件。
+- 同时包含 v1.5.77 – v1.5.81 累积更新：QFTP 本地与远程文件管理、分组直连与多会话标签、Xshell `.xts` 导出包导入、终端键盘流、6 套新主题、SSH 隧道卡片重做、最小化恢复与 SFTP 稳定性修复。
 
 ### v1.5.81
 v1.5.77 – v1.5.81 累积更新：QFTP 对标 Xftp、键盘效率、主题与稳定性：
