@@ -1,71 +1,70 @@
-<!doctype html>
-<html lang="zh-CN" data-theme="dark">
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="zh-CN">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>使用手册 · Qshell 终端工作台</title>
-  <meta name="description" content="Qshell 完整使用手册：安装升级、会话管理、SSH / 串口 / AWS SSM 协议、终端效率技巧、SFTP / QFTP 文件传输、端口转发与快捷键速查。" />
-  <meta name="theme-color" content="#070b12" />
-  <link rel="icon" href="assets/site/favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" href="assets/site/appicon.png" />
-  <link rel="stylesheet" href="assets/site/site.css" />
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>使用手册 · Qshell 终端工作台</title>
+<meta content="Qshell 完整使用手册：安装升级、会话管理、SSH / 串口 / AWS SSM 协议、终端效率技巧、SFTP / QFTP 文件传输、端口转发与快捷键速查。" name="description"/>
+<meta content="#070b12" name="theme-color"/>
+<link href="assets/site/favicon.ico" rel="icon" sizes="any"/>
+<link href="assets/site/appicon.png" rel="icon" type="image/png"/>
+<link href="assets/site/site.css" rel="stylesheet"/>
 </head>
 <body class="manual-page">
-  <div class="manual-progress" id="readProgress" aria-hidden="true"></div>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand-link" href="index.html" aria-label="Qshell 首页">
-        <img src="assets/site/appicon.png" alt="" />
-        <b>Qshell</b>
-        <small>v1.5.87</small>
-      </a>
-      <nav class="site-nav" data-site-nav aria-label="主导航">
-        <a href="index.html#features">功能</a>
-        <a href="index.html#tour">界面</a>
-        <a href="manual.html" class="active" aria-current="page">使用手册</a>
-        <a href="index.html#download">下载</a>
-        <a href="index.html#pro">Pro 与交流群</a>
-      </nav>
-      <div class="header-actions">
-        <a class="icon-btn" href="https://github.com/flyinggood/QShell" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .6a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.25.78-.55v-2.1c-3.17.69-3.84-1.35-3.84-1.35-.52-1.31-1.27-1.66-1.27-1.66-1.03-.71.08-.7.08-.7 1.14.08 1.74 1.17 1.74 1.17 1.01 1.74 2.66 1.24 3.31.95.1-.73.4-1.24.72-1.52-2.53-.29-5.2-1.27-5.2-5.64 0-1.25.45-2.27 1.17-3.07-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.18-1.48 3.14-1.17 3.14-1.17.62 1.57.23 2.73.11 3.02.73.8 1.17 1.82 1.17 3.07 0 4.38-2.67 5.35-5.22 5.63.41.36.78 1.06.78 2.14v3.18c0 .3.2.66.79.55A11.4 11.4 0 0 0 12 .6z"/></svg>
-        </a>
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换主题">
-          <svg class="ico-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
-          <svg class="ico-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2z"/></svg>
-        </button>
-        <a class="btn sm header-download" href="index.html#download">下载</a>
-        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="打开导航">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <section class="manual-hero">
-    <div class="wrap">
-      <nav class="breadcrumb" aria-label="面包屑"><a href="index.html">首页</a><span>/</span><span>使用手册</span></nav>
-      <h1>Qshell 使用手册</h1>
-      <p class="sub">从安装、第一个 SSH 会话，到 QFTP 断点续传、AWS SSM、端口转发与效率技巧，一份手册覆盖日常使用的全部关键操作。</p>
-      <div class="manual-meta">
-        <span class="pill accent">适用版本 v1.5.87</span>
-        <span class="pill">Windows 10 / 11</span>
-        <span class="pill">约 20 分钟阅读</span>
-        <button class="pill btn-like" type="button" data-print>打印 / 另存为 PDF</button>
-        <a class="pill btn-like" href="manual.md" download>下载 Markdown</a>
-      </div>
-    </div>
-  </section>
-
-  <div class="wrap manual-layout">
-    <div class="manual-tools"><button class="btn sm ghost manual-toc-toggle" type="button" data-toc-toggle aria-expanded="false">展开目录</button></div>
-    <aside class="manual-sidebar" aria-label="手册目录">
-      <div class="manual-search-wrap">
-        <svg class="manual-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-        <input class="manual-search" id="manualSearch" type="search" placeholder="搜索章节…" autocomplete="off" aria-label="搜索手册章节" />
-      </div>
-      <div class="manual-search-meta"><span>目录</span><span id="manualSearchCount"></span></div>
-      <ul class="manual-nav">
+<div aria-hidden="true" class="manual-progress" id="readProgress"></div>
+<header class="site-header">
+<div class="wrap header-inner">
+<a aria-label="Qshell 首页" class="brand-link" href="index.html">
+<img alt="" src="assets/site/appicon.png"/>
+<b>Qshell</b>
+<small>v1.5.88</small>
+</a>
+<nav aria-label="主导航" class="site-nav" data-site-nav="">
+<a href="index.html#features">功能</a>
+<a href="index.html#tour">界面</a>
+<a aria-current="page" class="active" href="manual.html">使用手册</a>
+<a href="index.html#download">下载</a>
+<a href="index.html#pro">Pro 与交流群</a>
+</nav>
+<div class="header-actions">
+<a aria-label="GitHub 仓库" class="icon-btn" href="https://github.com/flyinggood/QShell" rel="noopener" target="_blank" title="GitHub 仓库">
+<svg aria-hidden="true" fill="currentColor" height="17" viewbox="0 0 24 24" width="17"><path d="M12 .6a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.25.78-.55v-2.1c-3.17.69-3.84-1.35-3.84-1.35-.52-1.31-1.27-1.66-1.27-1.66-1.03-.71.08-.7.08-.7 1.14.08 1.74 1.17 1.74 1.17 1.01 1.74 2.66 1.24 3.31.95.1-.73.4-1.24.72-1.52-2.53-.29-5.2-1.27-5.2-5.64 0-1.25.45-2.27 1.17-3.07-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.18-1.48 3.14-1.17 3.14-1.17.62 1.57.23 2.73.11 3.02.73.8 1.17 1.82 1.17 3.07 0 4.38-2.67 5.35-5.22 5.63.41.36.78 1.06.78 2.14v3.18c0 .3.2.66.79.55A11.4 11.4 0 0 0 12 .6z"></path></svg>
+</a>
+<button aria-label="切换主题" class="icon-btn" data-theme-toggle="" type="button">
+<svg aria-hidden="true" class="ico-sun" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="17"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path></svg>
+<svg aria-hidden="true" class="ico-moon" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="17"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2z"></path></svg>
+</button>
+<a class="btn sm header-download" href="index.html#download">下载</a>
+<button aria-expanded="false" aria-label="打开导航" class="icon-btn nav-toggle" data-nav-toggle="" type="button">
+<svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24" width="18"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+</button>
+</div>
+</div>
+</header>
+<section class="manual-hero">
+<div class="wrap">
+<nav aria-label="面包屑" class="breadcrumb"><a href="index.html">首页</a><span>/</span><span>使用手册</span></nav>
+<h1>Qshell 使用手册</h1>
+<p class="sub">从安装、第一个 SSH 会话，到 QFTP 断点续传、AWS SSM、端口转发与效率技巧，一份手册覆盖日常使用的全部关键操作。</p>
+<div class="manual-meta">
+<span class="pill accent">适用版本 v1.5.88</span>
+<span class="pill">Windows 10 / 11</span>
+<span class="pill">约 20 分钟阅读</span>
+<button class="pill btn-like" data-print="" type="button">打印 / 另存为 PDF</button>
+<a class="pill btn-like" download="" href="manual.md">下载 Markdown</a>
+</div>
+</div>
+</section>
+<div class="wrap manual-layout">
+<div class="manual-tools"><button aria-expanded="false" class="btn sm ghost manual-toc-toggle" data-toc-toggle="" type="button">展开目录</button></div>
+<aside aria-label="手册目录" class="manual-sidebar">
+<div class="manual-search-wrap">
+<svg aria-hidden="true" class="manual-search-ico" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+<input aria-label="搜索手册章节" autocomplete="off" class="manual-search" id="manualSearch" placeholder="搜索章节…" type="search"/>
+</div>
+<div class="manual-search-meta"><span>目录</span><span id="manualSearchCount"></span></div>
+<ul class="manual-nav">
 <li><a href="#quick-start">1. 快速开始</a>
 <ul>
 <li><a href="#11">1.1 系统要求</a></li>
@@ -168,14 +167,14 @@
 </li>
 <li><a href="#changelog">15. 版本与更新</a>
 </li>
-      </ul>
-      <div class="manual-search-empty" id="manualSearchEmpty" hidden>没有匹配的章节，换个关键词试试。</div>
-    </aside>
-    <main class="manual-main">
-      <article class="manual-article">
+</ul>
+<div class="manual-search-empty" hidden="" id="manualSearchEmpty">没有匹配的章节，换个关键词试试。</div>
+</aside>
+<main class="manual-main">
+<article class="manual-article">
 <h1 id="qshell">Qshell 使用手册</h1>
 <blockquote>
-<p><strong>适用版本：v1.5.87</strong> · 更新日期：2026-12-24 · 适用平台：Windows 10 / 11 · macOS 12+（通用版）</p>
+<p><strong>适用版本：v1.5.88</strong> · 更新日期：2026-12-24 · 适用平台：Windows 10 / 11 · macOS 12+（通用版）</p>
 </blockquote>
 <p>Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH、Telnet、RLogin、串口、本地 Shell（含 WSL）、AWS SSM、SFTP / QFTP 文件传输、端口转发、ZMODEM 传输、多标签分屏与广播输入放进一个轻量的原生窗口里。本手册按「装好就能用」的顺序编写，既适合第一次接触 Qshell 的用户，也适合作为日常查阅的速查文档。</p>
 <h2 id="quick-start">1. 快速开始</h2>
@@ -190,7 +189,7 @@
 <tbody>
 <tr>
 <td>操作系统</td>
-<td>Windows 10 / 11（64 位）；macOS 12+（Apple Silicon / Intel 通用版，v1.5.87 同步发布）</td>
+<td>Windows 10 / 11（64 位）；macOS 12+（Apple Silicon / Intel 通用版，v1.5.88 同步发布）</td>
 </tr>
 <tr>
 <td>运行环境</td>
@@ -208,7 +207,7 @@
 </table>
 <h3 id="12">1.2 安装</h3>
 <ol>
-<li>打开<a href="index.html#download">下载页面</a>、GitHub Releases 或 Gitee 国内镜像（<code>https://gitee.com/liwq12/qshell/releases</code>），下载 <code>QShell-Setup-v1.5.87.exe</code>；macOS 下载 <code>QShell-v1.5.87-macos-universal.zip</code>。</li>
+<li>打开<a href="index.html#download">下载页面</a>、GitHub Releases 或 Gitee 国内镜像（<code>https://gitee.com/liwq12/qshell/releases</code>），下载 <code>QShell-Setup-v1.5.88.exe</code>；macOS 下载 <code>QShell-v1.5.88-macos-universal.zip</code>。</li>
 <li>双击运行安装程序，按向导确认安装位置与选项：
    - 是否创建桌面快捷方式与开始菜单快捷方式（快捷方式显示为 <strong>Qshell</strong>，文件名为 <code>Qshell.lnk</code>）；
    - 可附加安装 Android / 串口校准工具 <code>serialcal.exe</code>、AWS SSM 依赖检测等。</li>
@@ -216,7 +215,7 @@
 <li>从旧版本升级时直接运行新版安装程序覆盖即可；向导会自动保留已有会话、设置与密钥，并替换旧的 <code>QShell.lnk</code> 快捷方式。</li>
 </ol>
 <p>也可以直接下载便携版 <code>QShell.exe</code> 双击运行，免安装。首次运行会自动创建数据目录。</p>
-<p>macOS 通用版 <code>QShell-v1.5.87-macos-universal.zip</code>（Apple Silicon + Intel）已在 v1.5.87 同步发布，解压后运行 <code>QShell.app</code>；后续版本仍按需发布，加 QQ 群 <code>747478069</code> 联系作者。</p>
+<p>macOS 通用版 <code>QShell-v1.5.88-macos-universal.zip</code>（Apple Silicon + Intel）已在 v1.5.88 同步发布，解压后运行 <code>QShell.app</code>；后续版本仍按需发布，加 QQ 群 <code>747478069</code> 联系作者。</p>
 <h3 id="13">1.3 第一次打开</h3>
 <p>第一次启动会显示欢迎页，提供「新建会话」「打开本地 Shell」「快速连接」三个入口；之后启动会直接进入上次的工作状态。你可以：</p>
 <ul>
@@ -230,7 +229,7 @@
 <li><strong>保存并连接</strong>：点击「保存并连接」后，首次连接 SSH 会显示主机密钥指纹，确认后输入密码或完成认证。</li>
 <li><strong>打开文件面板</strong>：点击工具栏的 SFTP 按钮或按 <code>Ctrl+Shift+E</code>，右侧会出现 SFTP 双栏文件面板；也可在 SSH 会话上右键选择「用 QFTP 打开」打开独立文件传输窗口。</li>
 <li><strong>多标签与分屏</strong>：双击标签可克隆当前会话到新标签；按住标签向右拖拽创建左右分屏、向下拖拽创建上下分屏，拖拽分屏会把当前所有标签页按顺序一起排入布局（各自保留会话），也可右键标签选择分屏方向，最多 4 个窗格；分屏后每个窗格顶部都有独立标签栏（标签 + <code>+</code> 新建 + 最大化 / 还原），焦点窗格强调色高亮；分屏时不再显示全局标签栏，各窗格标签栏直接占据最上方一排（与 Xshell 一致），其他标签页可通过最后一个窗格标签栏的切换按钮选择；拖动窗格之间的分隔条可调整大小，双击分隔条恢复等分。</li>
-<li><strong>调整外观</strong>：设置 → 外观可切换 16 套统一主题（支持全部 / 深色 / 浅色筛选）、终端独立配色、自定义强调色与竖线光标宽度。</li>
+<li><strong>调整外观</strong>：设置 → 外观可切换 6 套精品主题（3 套暗色：曜石黑、东京夜、复古暖棕；3 套亮色：云母白、琥珀晨光、雾紫），也可在「终端页面配色」或 查看 → 终端配色 中为终端单独选择 8 套独立配色，并可自定义强调色与竖线光标宽度。</li>
 </ol>
 <h2 id="ui-tour">2. 界面导览</h2>
 <table>
@@ -247,7 +246,7 @@
 </tr>
 <tr>
 <td>菜单栏</td>
-<td>文件 / 编辑 / 查看 / 工具 / 会话 / 窗口 / 帮助，覆盖全部功能与快捷键提示</td>
+<td>文件 / 编辑 / 查看 / 终端 / 工具 / 窗口｜设置 / 帮助 / 关于，覆盖全部功能与快捷键提示；「设置」「帮助」点击直达弹窗，「关于」包含软件介绍、团队成员、打赏开发经费、联系方式与激活专用页</td>
 </tr>
 <tr>
 <td>工具栏</td>
@@ -290,7 +289,7 @@
 <li><strong>终端 / 外观 / 日志</strong>：编码、终端类型、启动命令、回滚行数、字体大小、配色预览、日志路径与自动拆分；</li>
 <li><strong>端口转发</strong>：为这条会话预设本地 / 远程 / SOCKS5 转发规则，并可设为连接后自动启动。</li>
 </ul>
-<p>标题栏的「下一步」与「保存并连接」可随时按顺序切换步骤；同一组参数在一次向导内保留。</p>
+<p>向导底部提供上一步 / 下一步 / 测试连接 / 取消 / 保存 / 保存并连接（编辑已保存会话时为 删除会话 / 测试连接 / 取消 / 保存 / 保存并连接），同一组参数在一次向导内保留。SSH 会话可随时点击「测试连接」用当前填写的参数发起一次真实 SSH 握手（不会保存会话）：成功时显示连接耗时与服务器标识，失败时显示原因；编辑已保存会话时会复用已保存的密码与私钥口令。</p>
 <h3 id="32">3.2 快速连接</h3>
 <p>工具栏的快速连接框支持：</p>
 <ul>
@@ -307,18 +306,12 @@
 <li>标签右键「添加到分组栏」可把当前标签加入顶部分组栏的「分组栏链接」区域（已添加时菜单显示「取消收藏」）；链接 chip 单击直接打开对应会话，悬停显示 <code>×</code> 可取消收藏，右键菜单也可「取消收藏」，也可把链接 chip 拖到分组芯片上移动分组。</li>
 <li>顶部分组栏支持重命名、删除分组与在该组新建会话。</li>
 </ul>
-<h3 id="34">3.4 导入、导出与从其他客户端迁移</h3>
-<ul>
-<li><strong>导入 / 导出中心</strong>：点击侧栏底部「导入 / 导出」按钮，或菜单「文件 → 导入 / 导出中心…」。导出格式对齐 Xshell：<code>.qsh</code> 仅导出会话，<code>.qts</code> 导出 Qshell 全资源包（默认勾选全部资源），<code>.xsh</code> 仅导出会话，<code>.xts</code> 导出全资源包 ZIP（内含 <code>QShell/qshell.json</code> 与 <code>Xshell/*.xsh</code>，并兼容原生 Xshell <code>.xts</code> 导入），<code>.xlsx / .csv / .tsv</code> 为表格；可勾选导出会话密码、私钥口令与代理密码。导入时选择格式（或自动识别）后，自动识别文件中的资源并预览；支持 <code>.qsh / .qts</code>、<code>.xsh / .xts</code>、<code>.xlsx / .csv / .tsv</code>、<code>.reg</code>、OpenSSH <code>config</code>，<code>.xsh / .xts</code> 会检测是否包含密码并可选择是否导入。</li>
-<li><strong>资源包与 Xshell 会话</strong>：<code>.qsh</code> 仅包含会话及可选会话密码；<code>.qts</code> 包含全部所选资源及可选会话密码/口令；<code>.qsh / .qts</code> 可设置导出密码（PBKDF2-SHA256 + AES-256-GCM），未设置密码时勾选导出密码会以明文写入，请妥善保管文件。<code>.xsh</code> 仅导出 SSH / Telnet / RLogin 会话，单个会话保存为 <code>.xsh</code> 文件，多个会话选择一个文件夹后每台服务器生成一个 <code>.xsh</code>（勾选密码时以 Xshell 兼容方式加密写入）。</li>
-<li><strong>导出资源范围</strong>：会话、快速命令、已知主机、脚本、宏（含步骤内容）、密钥库公钥（仅公钥清单）、AWS SSM 连接配置；未勾选「导出密码」时不包含会话密码、私钥口令与代理密码。</li>
-<li><strong>从 Xshell / PuTTY / OpenSSH 导入</strong>：菜单「会话 → 从 Xshell / PuTTY / OpenSSH 导入…」，不检测软件安装位置，直接选择文件解析：</li>
-<li>OpenSSH：选择任意 <code>config</code> 文件（支持 Host / HostName / User / Port / IdentityFile / ServerAliveInterval / ForwardAgent，跳过通配符 Host 块）；</li>
-<li>Xshell：选择 <code>.xts</code> 导出包、单个 <code>.xsh</code> 文件，或包含 <code>.xts</code> / <code>.xsh</code> 的会话文件夹（递归解析，最多 500 个会话；支持 UTF-16 / UTF-8 与 GBK 归档文件名）；</li>
-<li>PuTTY：选择从 PuTTY 导出的 <code>.reg</code> 注册表文件（支持 UTF-16 与 UTF-8，解析主机、端口、用户名、公钥路径、Agent 转发）。
-  解析后卡片会显示路径、数量与前几条样例，勾选来源即可导入；重复会话自动跳过，解析失败或有问题的文件会在卡片内提示。</li>
-</ul>
-<h3 id="35">3.5 启动恢复与多窗口</h3>
+<h3 id="34">3.4 导入、导出与从其他客户端迁移</h3><ul>
+<li><strong>导入 / 导出中心</strong>：点击侧栏底部「导入 / 导出」按钮，或菜单「文件 → 导入 / 导出中心…」。导出时可勾选要导出的资源（会话、快速命令、已知主机、脚本、宏、密钥库公钥、AWS SSM 连接），默认格式 <code>.qsh</code> 为 Qshell 资源包（默认全选，可按勾选资源导出）；<code>.qts</code> 为 Qshell 全资源包，<code>.xts</code> 为全资源包 ZIP（内含 <code>QShell/qshell.json</code> 与 <code>Xshell/*.xsh</code>，并兼容原生 Xshell <code>.xts</code> 导入），这两种格式固定包含全部资源；<code>.xsh</code> 仅导出 SSH / Telnet / RLogin 会话；<code>.xlsx / .csv / .tsv</code> 为表格导出。在 <code>.qsh</code> 与 <code>.xlsx</code> 之间切换会保留已勾选的资源。可勾选导出会话密码、私钥口令与代理密码。导入时选择格式（或自动识别）后，自动识别文件中的资源并预览；支持 <code>.qsh / .qts</code>、<code>.xsh / .xts</code>、<code>.xlsx / .csv / .tsv</code>、<code>.reg</code>、OpenSSH <code>config</code>，<code>.xsh / .xts</code> 会检测是否包含密码并可选择是否导入。</li>
+<li><strong>资源包与 Xshell 会话</strong>：<code>.qsh</code> 可包含任意勾选资源及可选会话密码/口令；<code>.qts</code> 包含全部资源及可选会话密码/口令；<code>.qsh / .qts</code> 可设置导出密码（PBKDF2-SHA256 + AES-256-GCM），未设置密码时勾选导出密码会以明文写入，请妥善保管文件。<code>.xsh</code> 仅导出 SSH / Telnet / RLogin 会话，单个会话保存为 <code>.xsh</code> 文件，多个会话选择一个文件夹后每台服务器生成一个 <code>.xsh</code>（勾选密码时以 Xshell 兼容方式加密写入）。</li>
+<li><strong>导出资源范围</strong>：会话、快速命令、已知主机、脚本、宏（含步骤内容）、密钥库公钥（仅公钥清单）、AWS SSM 连接配置；未勾选「导出会话密码」时不包含会话密码、私钥口令与代理密码（「导出密码」用于对整个文件加密，不是凭据选择）。</li>
+<li><strong>从 Xshell / PuTTY / OpenSSH 导入</strong>：菜单「文件 → 从 Xshell / PuTTY / OpenSSH 导入…」，不检测软件安装位置，直接选择文件解析：<ul><li>OpenSSH：选择任意 <code>config</code> 文件（支持 Host / HostName / User / Port / IdentityFile / ServerAliveInterval / ForwardAgent，跳过通配符 Host 块）；</li><li>Xshell：选择 <code>.xts</code> 导出包、单个 <code>.xsh</code> 文件，或包含 <code>.xts</code> / <code>.xsh</code> 的会话文件夹（递归解析，最多 500 个会话；支持 UTF-16 / UTF-8 与 GBK 归档文件名）；</li><li>PuTTY：选择从 PuTTY 导出的 <code>.reg</code> 注册表文件（支持 UTF-16 与 UTF-8，解析主机、端口、用户名、公钥路径、Agent 转发）。</li></ul><p>解析后卡片会显示路径、数量与前几条样例，勾选来源即可导入；重复会话自动跳过，解析失败或有问题的文件会在卡片内提示。</p></li>
+</ul><h3 id="35">3.5 启动恢复与多窗口</h3>
 <ul>
 <li>设置 → 终端 →「启动时恢复上次打开的标签页」（默认开启）：退出时保存已打开的已保存会话标签，下次启动自动恢复并重连（最多 16 个）。</li>
 <li>「文件 → 新建窗口」打开独立窗口；会话右键「在新窗口中打开」可将某条已保存会话放到独立窗口。</li>
@@ -334,7 +327,7 @@
 <li><strong>会话代理</strong>：不使用 / HTTP CONNECT / SOCKS5 / SOCKS4·4a；支持代理用户名与密码（DPAPI 加密保存）。</li>
 <li><strong>SSH Agent 转发</strong>：会话属性 → 连接勾选「转发 SSH Agent」；Windows 需要 OpenSSH Authentication Agent 服务处于运行状态。</li>
 <li><strong>X11 转发</strong>：会话属性 → 连接开启 X11 转发并填写显示地址（如 <code>:0</code> 对应本机 <code>127.0.0.1:6000</code>），需本机运行 VcXsrv / Xming 等 X 服务器。</li>
-<li><strong>主机密钥</strong>：首次连接显示 SHA256 指纹并请确认；已保存主机的密钥变化会以红色警告拦截；可在 设置 → 数据与安全 管理已知主机。</li>
+<li><strong>测试连接</strong>：新建或编辑 SSH 会话时点击底部「测试连接」，使用当前填写的地址、端口与认证信息发起一次真实 SSH 握手并读取服务器标识，成功显示连接耗时与服务器标识，失败显示具体原因；不会保存会话，编辑已保存会话时会复用已保存的密码 / 私钥口令。</li><li><strong>主机密钥</strong>：首次连接显示 SHA256 指纹并请确认；已保存主机的密钥变化会以红色警告拦截；可在 设置 → 数据与安全 管理已知主机。</li>
 </ul>
 <h3 id="42-telnet-rlogin">4.2 Telnet 与 RLogin</h3>
 <ul>
@@ -378,7 +371,7 @@
 <li><strong>分屏时切换其他标签页</strong>：当还有别的标签页时，最后一个窗格的标签栏右侧会出现切换按钮（叠层图标）。点击后在下拉菜单中列出其他标签页，选择即可切换；切回单窗格标签页后自动恢复全局标签栏。</li>
 <li><strong>调整窗格大小</strong>：分屏窗格之间的分隔条可拖动——左右分屏时左右拖动分隔条，上下分屏时上下拖动分隔条，即可调整相邻两个窗格的宽度 / 高度，拖动过程中各窗格终端会自动重新适配行列数；双击分隔条立即恢复等分。</li>
 <li><strong>最大化 / 还原窗格</strong>：点击窗格标签栏的最大化按钮、双击窗格标签，或在窗格右键菜单选择「最大化窗格」，即可把当前窗格临时放大到整个终端区域；再次点击还原按钮、双击窗格标签或右键选择「还原窗格」即可恢复原来的分屏布局与窗格大小。</li>
-<li><strong>关闭仍有连接的标签页</strong>：会弹出确认框，按钮为「断开并关闭」；单个活动连接时提示「将断开连接」，多个连接时提示「将全部断开」。关闭其他标签页或全部标签页时，确认按钮为「全部断开并关闭」。</li>
+<li><strong>关闭仍有连接的标签页</strong>：会弹出确认框，按钮为「断开并关闭」；单个活动连接时提示「将断开连接」，多个连接时提示「将全部断开」。关闭其他标签页或全部标签页时，确认按钮为「全部断开并关闭」。</li><li><strong>Ctrl+D 正常退出</strong>：远程 Shell 按 <code>Ctrl+D</code> 正常退出（退出码 0）时显示「会话已结束 / 退出码 0」，不弹重新连接、不自动重连；焦点落在「关闭标签」按钮上，直接按 <code>Enter</code> 即可关闭标签。网络断开仍显示「正在重新连接」与「取消」。</li>
 <li>工具栏「广播」可将键盘输入同时发送到当前标签的所有已连接窗格（写入前会再次确认状态）。</li>
 </ul>
 <h3 id="52">5.2 复制、粘贴与多行确认</h3>
@@ -499,16 +492,14 @@
 <blockquote>
 <p>使用 SSM 功能需要本机已安装 AWS CLI v2 与 AWS Session Manager Plugin，并在账号中开启 SSM Agent 在线实例。Qshell 在安装和连接时会给出缺失依赖的中文提示。</p>
 </blockquote>
-<h2 id="appearance">9. 外观、布局与个性化</h2>
-<ul>
-<li><strong>16 套统一主题</strong>：深色有曜石黑、极光夜、松林绿、暖砂、石墨、东京夜、摩卡紫灰、极地雪原、玫瑰月光、德古拉（Dracula）、复古暖棕（Gruvbox Dark）；浅色有云母白、晨曦、雾紫、宣纸白、琥珀晨光。每套主题同时定义界面与终端配色，切换即全局统一；主题选择支持全部 / 深色 / 浅色筛选。</li>
-<li><strong>终端页面独立配色</strong>：设置 → 外观 →「终端页面配色」可选择「跟随界面主题」或「独立配色」，例如界面用云母白、终端用曜石黑。独立配色只作用于终端窗格，标签栏与标签始终跟随界面主题，不会随终端一起变暗；右键设置的标签自定义颜色继续有效。查看 → 终端配色 菜单也提供快捷切换。</li>
+<h2 id="appearance">9. 外观、布局与个性化</h2><ul>
+<li><strong>6 套精品主题</strong>：暗色 3 套为曜石黑、东京夜、复古暖棕（Gruvbox Dark），亮色 3 套为云母白、琥珀晨光（Ayu Light）、雾紫。每套主题同时打磨界面与终端色板，切换即全局统一；主题选择支持全部 / 深色 / 浅色筛选，也可在 查看 → 主题 中快速切换。</li>
+<li><strong>终端配色独立</strong>：设置 → 外观 →「终端页面配色」可选择「跟随界面主题」或「独立配色」，独立配色提供 8 套与界面主题解耦的终端色板：暗色为曜石蓝、东京夜、复古暖棕、德古拉（Dracula），浅色为云母白、琥珀晨光、雾紫、宣纸白。例如界面用云母白、终端用德古拉；独立配色只作用于终端窗格，标签栏与标签始终跟随界面主题，不会随终端一起变暗，右键设置的标签自定义颜色继续有效。查看 → 终端配色 菜单也提供快捷切换。</li>
 <li><strong>自定义强调色</strong>：设置 → 外观 →「强调色」可跟随当前主题，或选择 6 种预设、自定义任意颜色；按钮、选中项、焦点描边、悬停和进度提示会同步变化。</li>
 <li><strong>终端背景</strong>：设置 → 外观 →「终端背景与透明度」可自定义背景色、0%–90% 透明度，或上传 PNG / JPG / WebP / BMP / GIF 作为终端背景图片并调整图片不透明度。</li>
 <li><strong>标签页宽度</strong>：设置 → 外观 → 界面布局可调整标签最小宽度（60–360px）与最大宽度（60–600px）。</li>
 <li><strong>其他布局</strong>：顶部分组栏、左侧会话栏可在查看菜单或设置中显示 / 收起；窗口置顶在查看菜单切换；关闭到托盘在设置 → 终端中开启。</li>
-</ul>
-<h2 id="security">10. 设置与数据安全</h2>
+</ul><h2 id="security">10. 设置与数据安全</h2>
 <h3 id="101">10.1 数据目录</h3>
 <p>Qshell 的数据默认保存在 <code>%APPDATA%\QShell</code>（可在 设置 → 数据与安全 中查看或更改）：</p>
 <table>
@@ -554,10 +545,10 @@
 <li><strong>更新校验</strong>：在线更新下载完成后校验 SHA-256，优先使用 Release 资产 digest，缺失时回退到 <code>SHA256SUMS.txt</code>。</li>
 </ul>
 <h3 id="103">10.3 在线更新</h3>
-<p>启动约 2.5 秒后会自动检查最新正式版本（可在 设置 → 关于 关闭「启动时自动检查更新」）。更新链路优先连接 GitHub；当 GitHub 不可达、超时、接口异常，或找不到对应版本安装包时，会自动切换到国内 Gitee 镜像（<code>https://gitee.com/liwq12/qshell</code>）完成检查，无需手动设置。有新版本时关于页会显示版本号、发布日期与更新说明；点击「下载并安装」可查看进度，下载完成后校验通过才会静默覆盖安装并重启。</p>
+<p>启动约 2.5 秒后会自动检查最新正式版本（可在 关于 → 软件介绍 → 软件更新 中关闭「启动时自动检查更新」）。更新链路优先连接 GitHub；当 GitHub 不可达、超时、接口异常，或找不到对应版本安装包时，会自动切换到国内 Gitee 镜像（<code>https://gitee.com/liwq12/qshell</code>）完成检查，无需手动设置。有新版本时「关于 → 软件介绍」的软件更新卡片会显示版本号、发布日期与更新说明；点击「下载并安装」可查看进度，下载完成后校验通过才会静默覆盖安装并重启。</p>
 <ul>
 <li><strong>下载自动回退</strong>：GitHub 下载失败（网络中断、超时、连接被重置等）时，会自动改用 Gitee 上同一版本的安装包继续下载；两条链路使用同一份 SHA-256 校验值，校验不通过不会安装。</li>
-<li><strong>更新源可见</strong>：设置页「关于」更新卡片与更新弹窗会显示本次检查 / 下载使用的是 GitHub 还是「国内镜像（Gitee）」；两个源都不可用时给出明确错误提示。</li>
+<li><strong>更新源可见</strong>：「关于 → 软件介绍」中的软件更新卡片与更新提示会显示本次检查 / 下载使用的是 GitHub 还是「国内镜像（Gitee）」；两个源都不可用时给出明确错误提示。</li>
 <li>也可以随时从 GitHub Releases 或 Gitee 国内镜像手动下载最新安装包。</li>
 </ul>
 <h2 id="shortcuts">11. 快捷键速查</h2>
@@ -710,7 +701,7 @@ QShell.exe --open-session s-xxxxxxxx
 <h3 id="q4">Q4：桌面快捷方式叫什么？升级后为什么没有出现两个快捷方式？</h3>
 <p>新版快捷方式名称为 <strong>Qshell</strong>（<code>Qshell.lnk</code>）。从旧版升级时安装程序会自动替换原来的 <code>QShell.lnk</code>，不会留下重复项；卸载时会同时清理新旧名称。</p>
 <h3 id="q5-sftp-pro">Q5：为什么有些 SFTP / 分屏 / 端口转发功能提示需要 Pro？</h3>
-<p>免费版可使用终端会话、会话管理、快速连接与 16 套主题；多标签分屏、广播输入、SFTP 文件传输与端口转发属于 Pro 功能。首次启动赠送 14 天 Pro 体验，到期自动回到免费版，不影响终端基础使用。可在 帮助 → 授权管理 中查看状态或激活授权。</p>
+<p>免费版可使用终端会话、会话管理、快速连接与 6 套精品主题、8 套独立终端配色；多标签分屏、广播输入、SFTP 文件传输与端口转发属于 Pro 功能。首次启动赠送 14 天 Pro 体验，到期自动回到免费版，不影响终端基础使用。可在 关于 → 激活专用页 中查看状态或激活授权。</p>
 <h3 id="q6sftp-qftp">Q6：SFTP / QFTP 里大文件传输中断了怎么办？</h3>
 <p>传输队列支持断点续传：暂停、失败或取消的任务会保留 <code>.rterm-part</code> 临时文件，重新连接同一 SSH 会话后可在队列中点击「继续」从已传位置恢复，或点击「重新开始」清空断点重传。关闭重开 Qshell 后队列仍在，但会先显示为「已暂停」，需要重新连接对应会话后才能继续。</p>
 <h3 id="q7-rz-sz">Q7：终端里执行 <code>rz</code> / <code>sz</code> 没有反应？</h3>
@@ -718,13 +709,13 @@ QShell.exe --open-session s-xxxxxxxx
 <h3 id="q8">Q8：终端中文乱码怎么办？</h3>
 <p>在会话编辑器的「终端」步骤将编码切换为与服务器一致的 UTF-8 / GBK / GB18030 等；Qshell 支持跨分片多字节流式解码，不需要重启会话即可重新设置并观察输出。</p>
 <h3 id="q9-xshell-putty">Q9：如何把 Xshell / PuTTY 的会话导进来？</h3>
-<p>菜单「会话 → 从 Xshell / PuTTY / OpenSSH 导入…」，不需要安装这些客户端：OpenSSH 选择 <code>config</code> 文件，Xshell 选择 <code>.xts</code> 导出包、<code>.xsh</code> 文件或会话文件夹，PuTTY 选择导出的 <code>.reg</code> 文件；解析后可预览并勾选导入，重复会话自动跳过，不包含任何密码。</p>
+<p>菜单「文件 → 从 Xshell / PuTTY / OpenSSH 导入…」，不需要安装这些客户端：OpenSSH 选择 <code>config</code> 文件，Xshell 选择 <code>.xts</code> 导出包、<code>.xsh</code> 文件或会话文件夹，PuTTY 选择导出的 <code>.reg</code> 文件；解析后可预览并勾选导入，重复会话自动跳过，不包含任何密码。</p>
 <h3 id="q10">Q10：如何修改界面强调色或终端背景？</h3>
-<p>设置 → 外观：「强调色」支持跟随主题、6 种预设或任意自定义颜色；「终端背景与透明度」支持自定义背景色、透明度或上传背景图片；「终端页面配色」可让终端独立于界面主题使用暗色或浅色配色。</p>
+<p>设置 → 外观：「强调色」支持跟随主题、6 种预设或任意自定义颜色；「终端背景与透明度」支持自定义背景色、透明度或上传背景图片；「终端页面配色」可让终端独立于界面主题使用 8 套暗色 / 浅色配色。</p>
 <h3 id="q11">Q11：忘记锁定密码怎么办？</h3>
 <p>锁定终端仅遮挡当前窗口并保持连接，不保存可恢复的明文密码；如忘记解锁密码，可关闭 Qshell 进程后重新启动（会话不会丢失，已保存凭据仍由系统 DPAPI 保护）。</p>
 <h3 id="q12macos">Q12：macOS 版从哪里获取？</h3>
-<p>v1.5.87 已同步发布 macOS 通用版 <code>QShell-v1.5.87-macos-universal.zip</code>（Apple Silicon + Intel），可直接从 GitHub Releases 或 Gitee Releases 下载；后续版本 macOS 版仍按需发布，加 QQ 群 747478069 联系作者。</p>
+<p>v1.5.88 已同步发布 macOS 通用版 <code>QShell-v1.5.88-macos-universal.zip</code>（Apple Silicon + Intel），可直接从 GitHub Releases 或 Gitee Releases 下载；后续版本 macOS 版仍按需发布，加 QQ 群 747478069 联系作者。</p>
 <h2 id="pro">14. 免费版、Pro 授权与获取支持</h2>
 <h3 id="141">14.1 版本对比</h3>
 <table>
@@ -760,7 +751,9 @@ QShell.exe --open-session s-xxxxxxxx
 </table>
 <ul>
 <li>首次启动自动赠送 <strong>14 天 Pro 体验</strong>，到期自动降为免费版。</li>
-<li>许可证为离线签名字符串，可选机器码绑定；在应用内「帮助 → 授权管理…」输入授权码即可激活。</li>
+<li>
+<li>许可证为离线签名字符串，可选机器码绑定；在应用内「关于 → 激活专用页」输入授权码即可激活。</li>
+</li>
 <li><strong>授权码加作者微信免费获取</strong>；需要个人 / 企业 Pro 授权、定制或批量授权，也可加入 QQ 群 <strong>747478069</strong> 或扫描<a href="wechat.html">官方微信群入群页</a>加入微信群联系作者。</li>
 </ul>
 <h3 id="142">14.2 反馈与支持</h3>
@@ -769,29 +762,28 @@ QShell.exe --open-session s-xxxxxxxx
 <li><strong>微信群：Qshell交流群</strong>（扫描<a href="wechat.html">官方微信群入群页</a>加入；二维码有效期至 12 月 29 日，过期请加 QQ 群联系作者更新）。</li>
 <li><strong>GitHub Releases</strong>：获取最新安装包、SHA-256 校验值与更新日志。</li>
 <li><strong>Gitee 国内镜像</strong>：<code>https://gitee.com/liwq12/qshell/releases</code>（与 GitHub 同步发布 Windows 与 macOS 安装包及校验值）。</li>
-<li>反馈问题时建议附上：Qshell 版本号（设置 → 关于）、Windows 版本、协议与目标设备类型、完整错误提示或相关日志片段（请勿发送密码、私钥或未脱敏的敏感信息）。</li>
+<li>
+<li>反馈问题时建议附上：Qshell 版本号（关于 → 软件介绍，或标题栏版本徽标）、Windows 版本、协议与目标设备类型、完整错误提示或相关日志片段（请勿发送密码、私钥或未脱敏的敏感信息）。</li>
+</li>
 </ul>
-<h2 id="changelog">15. 版本与更新</h2>
-<p>本手册对应 <strong>Qshell v1.5.87</strong>。当前版本修正多屏 / 最小化恢复后 WebView2 缩放误读导致的闪屏与分辨率变化，同屏缩放一致时不调用窗口尺寸 API；导入 / 导出格式对齐 Xshell（<code>.qsh</code> 仅会话、<code>.qts</code> 全资源包、<code>.xsh</code> 仅会话、<code>.xts</code> 全资源包 ZIP 并兼容原生 Xshell 包，<code>.xlsx / .csv / .tsv</code> 表格完整支持）；终端主题扩充至 16 套（新增德古拉 Dracula 与复古暖棕 Gruvbox Dark）；修复 macOS 全屏并将窗口按钮调整为左上角红黄绿顺序，Windows / macOS 全屏保留顶部快速命令栏；<code>Ctrl+D</code> 正常退出显示「会话已结束 / 退出码 0」且不自动重连，可一键关闭标签，与网络断开的「正在重新连接」清晰区分；同时包含 v1.5.77 – v1.5.86 累积更新与 macOS 通用版发布。</p>
-      </article>
-    </main>
-  </div>
-
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div class="footer-brand"><img src="assets/site/appicon.png" alt="" /><b>Qshell</b><span>终端工作台</span></div>
-      <div class="footer-links">
-        <a href="index.html">官网首页</a>
-        <a href="index.html#download">下载</a>
-        <a href="https://github.com/flyinggood/QShell/releases" target="_blank" rel="noopener">更新日志</a>
-        <a href="https://github.com/flyinggood/QShell" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://gitee.com/liwq12/qshell" target="_blank" rel="noopener">Gitee 镜像</a>
-        <a href="index.html#pro">交流群</a>
-      </div>
-      <div class="footer-copy"><span>© 2026 Qshell · 终端工作台</span><span>本手册对应 Qshell v1.5.87</span></div>
-    </div>
-  </footer>
-  <button class="back-top" id="backTop" type="button" aria-label="回到顶部" title="回到顶部"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-5 5m5-5 5 5"/></svg></button>
-  <script src="assets/site/site.js"></script>
+<h2 id="changelog">15. 版本与更新</h2><p>本手册对应 <strong>Qshell v1.5.88</strong>。当前版本修复导入 / 导出中心无法选择资源、无法导出的问题：<code>.qsh</code> 恢复为可按勾选资源导出的 Qshell 资源包（默认全选，可自由勾选 / 全选，在 <code>.qsh</code> 与 <code>.xlsx</code> 间切换保留选择），<code>.qts / .xts</code> 仍为全资源包、<code>.xsh</code> 仅导出会话；重新设计顶部菜单栏（文件 / 编辑 / 查看 / 终端 / 工具 / 窗口｜设置 / 帮助 / 关于，无重复入口），软件介绍、团队成员、打赏开发经费、联系方式、激活专用页、设置、帮助与快捷键统一为居中弹窗；界面主题精简为 6 套精品主题（3 暗 3 亮），终端配色独立为 8 套方案（4 暗 4 亮，可在 设置 → 外观 → 终端页面配色 或 查看 → 终端配色 切换）；新建 / 编辑 SSH 会话新增「测试连接」，页脚整理为上一步 / 下一步 / 测试连接 / 取消 / 保存 / 保存并连接；<code>Ctrl+D</code> 正常退出后焦点落在「关闭标签」，直接按 <code>Enter</code> 即可关闭；最小化恢复不闪屏，不再调用窗口尺寸 API，仅页面 DPR 与窗口 DPI 确实不一致时重新同步 WebView2；同步发布 macOS 通用版（Apple Silicon + Intel）。</p></article>
+</main>
+</div>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<div class="footer-brand"><img alt="" src="assets/site/appicon.png"/><b>Qshell</b><span>终端工作台</span></div>
+<div class="footer-links">
+<a href="index.html">官网首页</a>
+<a href="index.html#download">下载</a>
+<a href="https://github.com/flyinggood/QShell/releases" rel="noopener" target="_blank">更新日志</a>
+<a href="https://github.com/flyinggood/QShell" rel="noopener" target="_blank">GitHub</a>
+<a href="https://gitee.com/liwq12/qshell" rel="noopener" target="_blank">Gitee 镜像</a>
+<a href="index.html#pro">交流群</a>
+</div>
+<div class="footer-copy"><span>© 2026 Qshell · 终端工作台</span><span>本手册对应 Qshell v1.5.88</span></div>
+</div>
+</footer>
+<button aria-label="回到顶部" class="back-top" id="backTop" title="回到顶部" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 19V5m0 0-5 5m5-5 5 5"></path></svg></button>
+<script src="assets/site/site.js"></script>
 </body>
 </html>
