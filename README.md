@@ -23,14 +23,14 @@ Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端�
 
 ## 下载
 
-前往 **[Releases](../../releases/latest)** 下载最新版本（当前 v1.5.86，Windows + macOS）：
+前往 **[Releases](../../releases/latest)** 下载最新版本（当前 v1.5.87，Windows + macOS）：
 
 | 文件 | 说明 |
 |---|---|
-| `QShell-Setup-v1.5.86.exe` | Windows 图形安装程序（按用户安装，无需管理员权限，支持应用内在线更新） |
+| `QShell-Setup-v1.5.87.exe` | Windows 图形安装程序（按用户安装，无需管理员权限，支持应用内在线更新） |
 | `QShell.exe` | Windows 便携版，下载即用 |
-| `QShell-v1.5.86-macos-universal.zip` | macOS 通用版（Apple Silicon + Intel，解压后运行 `QShell.app`） |
-| `QShell-v1.5.86-macos-universal.zip.sha256` | macOS 通用版 SHA-256 校验值 |
+| `QShell-v1.5.87-macos-universal.zip` | macOS 通用版（Apple Silicon + Intel，解压后运行 `QShell.app`） |
+| `QShell-v1.5.87-macos-universal.zip.sha256` | macOS 通用版 SHA-256 校验值 |
 | `serialcal.exe` | 串口帧格式 / 波特率校准工具（Windows，配合 RS232 / 串口设备使用） |
 | `SHA256SUMS.txt` | 以上 Windows 文件的 SHA-256 校验值 |
 
@@ -74,9 +74,9 @@ Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端�
 - **空闲断开自动重连**：端口转发隧道断开后使用同一本地端口按 1 / 2 / 4 / 8 / 16 秒退避自动重连（连续 5 次失败才报错，稳定 30 秒后重置重试预算），重连前刷新 AWS 临时凭证；SSM 终端会话开启断线自动重连后同样自动重连并显示倒计时；SOCKS5 桥接在下次连接时自动重建；RDP 不自动重连。
 
 ### 其它
-- 标签、系统类型与导入 / 导出中心：会话可打标签、按系统类型归类（Linux / Windows / macOS / Unix / 网络设备 / 其他），侧栏搜索同步匹配标签与系统类型；导入 / 导出中心可选择要导出的资源（会话、快速命令、已知主机、脚本、宏、密钥库公钥、AWS SSM 连接），支持 `.qsh` 资源包、`.xlsx` 表格与 `.xsh`（每会话一个 `.xsh`）；`.qsh` 与 `.xlsx` 可设置导出密码，导入加密文件时必须输入同一密码，支持下载可加密的会话表格模板；导入自动识别 `.qsh`、`.xlsx / .csv / .tsv`、`.xsh / .xts`、`.reg`、OpenSSH `config`，`.xsh / .xts` 自动检测密码并可选择是否导入密码。
+- 标签、系统类型与导入 / 导出中心：会话可打标签、按系统类型归类（Linux / Windows / macOS / Unix / 网络设备 / 其他），侧栏搜索同步匹配标签与系统类型；导入 / 导出中心格式对齐 Xshell：`.qsh` 仅导出会话，`.qts` 导出 Qshell 全资源包（快速命令、已知主机、脚本、宏、密钥库公钥、AWS SSM 连接等），`.xsh` 仅导出会话，`.xts` 导出全资源包 ZIP（`QShell/qshell.json` + `Xshell/*.xsh`，并兼容原生 Xshell `.xts` 导入）；`.qsh / .qts` 与 `.xlsx` 表格可设置导出密码，导入加密文件时必须输入同一密码，支持下载可加密的会话表格模板；`.xlsx / .csv / .tsv` 表格导入导出完整支持；导入自动识别 `.qsh / .qts`、`.xlsx / .csv / .tsv`、`.xsh / .xts`、`.reg`、OpenSSH `config`，`.xsh / .xts` 自动检测密码并可选择是否导入密码。
 - 从 Xshell / PuTTY / OpenSSH 导入已保存的会话：直接选择 Xshell `.xts` 导出包、`.xsh` 文件或会话文件夹、PuTTY 导出的 `.reg` 文件、OpenSSH `config` 文件解析预览后导入，不依赖检测软件安装位置。
-- 14 套统一主题（含东京夜、摩卡紫灰、极地雪原、玫瑰月光、宣纸白、琥珀晨光；界面与终端默认同主题配色，终端页面也可单独指定独立配色），主题选择支持全部 / 深色 / 浅色筛选；支持自定义界面强调色与竖线光标宽度，扁平现代按钮体系。
+- 16 套统一主题（含德古拉 Dracula、复古暖棕 Gruvbox Dark、东京夜、摩卡紫灰、极地雪原、玫瑰月光、宣纸白、琥珀晨光；界面与终端默认同主题配色，终端页面也可单独指定独立配色），主题选择支持全部 / 深色 / 浅色筛选；支持自定义界面强调色与竖线光标宽度，扁平现代按钮体系。
 - 应用内在线更新：优先 GitHub，启动自动检查、一键下载校验并升级；GitHub 不可达或下载失败时自动切换国内 Gitee 镜像，升级不丢会话与配置。
 - 窗口置顶；命令行快速连接 `--connect user@host`（新窗口直接连接，可复用已保存会话凭据）。
 
@@ -114,6 +114,15 @@ Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端�
 感谢每一位提交代码、参与测试和提出建议的同行者，也欢迎更多朋友来 GitHub 参与 Qshell。
 
 ## 更新日志
+
+### v1.5.87
+多屏最小化恢复不闪屏、Xshell 对齐的四格式导入导出、16 套终端主题、macOS 全屏与 Ctrl+D 优雅退出：
+- **多屏 / 最小化恢复不闪屏、不改分辨率**：修正 Windows WebView2 同屏最小化恢复后缩放被误读（窗口 DPI 仍为 100% 而页面按 150% 排版）的问题；仅当页面缩放与窗口 DPI 实际不一致时才通知 WebView2 重新同步。同屏缩放一致时不调用窗口尺寸 API、不改变窗口位置 / 大小 / DPI / 最大化状态，同步期间跳过按错误缩放执行的中间排版；跨屏时跟随新显示器 DPI。
+- **导入 / 导出格式对齐 Xshell**：`.qsh` 只导出会话，`.qts` 导出 Qshell 全资源包，`.xsh` 只导出会话，`.xts` 导出全资源包（ZIP 内含 `QShell/qshell.json` 与 `Xshell/*.xsh`，并兼容原生 Xshell `.xts` 导入）；`.qsh / .qts` 支持密码加密，`.xlsx / .csv / .tsv` 表格导入导出继续完整支持。
+- **终端主题扩充至 16 套**：新增 **德古拉（Dracula）** 与 **复古暖棕（Gruvbox Dark）** 两套经典主题，加上 Tokyo Night、Catppuccin Mocha、Nord、Rosé Pine、Ayu Light、宣纸白等，覆盖主流经典深色 / 浅色与终端 ANSI 配色。
+- **macOS 全屏与窗口按钮修复**：修复 macOS 全屏按钮无效；关闭 / 最小化 / 最大化按钮改为左上角红黄绿顺序，符合 macOS 操作习惯；Windows 与 macOS 全屏时均保留顶部快速命令栏。
+- **Ctrl+D 正常退出与断线区分**：远程 Shell 按 `Ctrl+D` 正常退出（退出码 0）时显示「会话已结束 / 退出码 0」，不弹重新连接框、不自动重连，主按钮为「关闭标签」可一键关闭；网络断开仍显示「正在重新连接」与「取消」。
+- 同步发布 macOS 通用版（`QShell-v1.5.87-macos-universal.zip`，Apple Silicon + Intel）。
 
 ### v1.5.86
 SSH 连接默认目录 / 心跳 / 编码设置、SSM 长文本卡死修复与全屏改进：
