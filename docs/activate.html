@@ -6,6 +6,8 @@
   <title>领取与激活 QShell Pro — 在线授权中心</title>
   <meta name="description" content="QShell Pro 在线自助领取授权码：Ed25519 离线签名、绑定机器、即时生成，分屏 / 广播输入 / SFTP / 端口转发一次解锁。" />
   <meta name="theme-color" content="#050912" />
+  <link rel="icon" href="assets/site/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="assets/site/appicon.png" />
 
   <!-- ★★★ 部署前只需修改这一处 ★★★
        1) 跨域方案（GitHub Pages + 独立 API 域名）：填你的后端完整 HTTPS 地址，例如 https://license-api.example.com
@@ -105,11 +107,12 @@
     }
     .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 20px; letter-spacing: -.4px; }
     .brand-logo {
-      width: 38px; height: 38px; border-radius: 11px; background: var(--grad);
+      width: 38px; height: 38px; border-radius: 11px;
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 6px 20px rgba(99, 102, 241, .4), inset 0 1px 0 rgba(255,255,255,.35);
-      color: #fff;
+      box-shadow: 0 6px 20px rgba(79, 228, 255, .28);
+      flex: none;
     }
+    .brand-logo img { width: 100%; height: 100%; display: block; }
     .brand-badge {
       font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
       background: rgba(99, 102, 241, .16); color: var(--accent); border: 1px solid rgba(56, 189, 248, .25); letter-spacing: .5px;
@@ -427,7 +430,7 @@
     <div class="header-inner">
       <a class="brand" href="https://flyinggood.github.io/QShell/index.html">
         <span class="brand-logo">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          <img src="assets/site/appicon.png" alt="" />
         </span>
         <span>Qshell</span>
         <span class="brand-badge">PRO</span>
