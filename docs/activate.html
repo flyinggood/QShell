@@ -12,7 +12,7 @@
        2) 同源反代方案（官网和 /api 在同一个域名下）：留空 content="" 即可
        调试时也可临时在网址后加 ?api=http://127.0.0.1:8080 覆盖此值。
   -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yf2yn7nJypqaTA+8le3wbav2itTC+xW7gEn9DoOZX9I='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://qshell.lweiqiang.xyz; base-uri 'none'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0JCC6TpR/YMAeKbgluI5EO4A8tCp5KV55m18lUQE/ZQ='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://qshell.lweiqiang.xyz; base-uri 'none'; form-action 'self'" />
   <meta name="license-api-base" content="https://qshell.lweiqiang.xyz" />
 
   <style>
@@ -742,9 +742,11 @@
         var ctrl = new AbortController();
         var timer = setTimeout(function () { ctrl.abort(); }, 25000);
         var method = opts.method || 'GET';
+        var hdrs = {};
+        if (opts.body) hdrs['Content-Type'] = 'application/json';
         return fetch(API_BASE + path, {
           method: method,
-          headers: { 'Content-Type': 'application/json' },
+          headers: hdrs,
           body: opts.body ? JSON.stringify(opts.body) : undefined,
           signal: ctrl.signal,
           credentials: 'omit',
