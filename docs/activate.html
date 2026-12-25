@@ -12,6 +12,7 @@
        2) 同源反代方案（官网和 /api 在同一个域名下）：留空 content="" 即可
        调试时也可临时在网址后加 ?api=http://127.0.0.1:8080 覆盖此值。
   -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yf2yn7nJypqaTA+8le3wbav2itTC+xW7gEn9DoOZX9I='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://qshell.lweiqiang.xyz; base-uri 'none'; form-action 'self'" />
   <meta name="license-api-base" content="https://qshell.lweiqiang.xyz" />
 
   <style>
