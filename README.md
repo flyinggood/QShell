@@ -1,25 +1,12 @@
 # Qshell · 终端工作台
 
-<p align="right">
-  <a href="https://flyinggood.github.io/QShell/wechat.html" target="_blank" rel="noopener" title="查看 Qshell 官方微信群入群页">
-    <img src="docs/assets/wechat-group.png" alt="Qshell 官方微信群二维码（群聊：Qshell交流群）" width="220" />
-  </a><br />
-  <img src="docs/assets/qq-group.jpg" alt="Qshell QQ 交流群二维码（QQ 群 747478069）" width="220" />
-</p>
-
-**Qshell 官方交流群：QQ 群 `747478069` · 微信群「Qshell交流群」**（用手机 QQ / 微信扫描右侧二维码，或访问[官方微信群入群页](https://flyinggood.github.io/QShell/wechat.html)）
-
-使用问题、版本更新、**专业版授权**、企业定制都欢迎进群联系作者。微信群二维码有效期至 **12 月 29 日**，过期请加 QQ 群联系作者更新。
-
-<br clear="right"/>
-
----
-
 Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端工作台（macOS 通用版支持 Apple Silicon 与 Intel）：SSH、Telnet、RLogin、串口、本地 Shell（含 WSL）、SFTP 文件传输、端口转发、AWS SSM 会话、ZMODEM / XMODEM / YMODEM 文件传输、多标签分屏、多窗口与撰写栏、广播输入，一处完成。原生桌面客户端，安装即用，轻量、启动快、占用低。
+
+**官网**：<https://flyinggood.github.io/QShell/> · **使用手册**：<https://flyinggood.github.io/QShell/manual.html> · **交流群**：QQ 群 `747478069` · 微信群「Qshell交流群」
 
 > 本仓库只提供产品介绍与安装包下载，不包含源代码。
 
-**官网**：<https://flyinggood.github.io/QShell/> · **使用手册**：<https://flyinggood.github.io/QShell/manual.html>
+---
 
 ## 下载
 
@@ -106,8 +93,24 @@ Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端�
 | SFTP 文件传输、端口转发 |  | ✓ |
 
 - 首次启动自动赠送 **14 天 Pro 体验**，到期后自动回到免费版，不影响终端基础使用。
-- **获取 Pro 授权**：授权码加作者微信免费获取；可扫描顶部微信群二维码或加入 QQ 交流群 **747478069** 联系作者（提供个人授权与企业授权，一机一码，离线可用）。
+- **获取 Pro 授权**：授权码加作者微信免费获取；可扫描[交流群二维码](#交流群)或加入 QQ 交流群 **747478069** 联系作者（提供个人授权与企业授权，一机一码，离线可用）。
 - 在应用内「关于 → 激活专用页」输入授权码即可激活，激活后立即生效。
+
+## 交流群
+
+使用问题、版本更新、**专业版授权**、企业定制都欢迎进群联系作者。微信群二维码有效期至 **12 月 29 日**，过期请加 QQ 群联系作者更新。
+
+<p align="center">
+  <img src="docs/assets/qq-group-qr.jpg" alt="Qshell QQ 交流群二维码（QQ 群 747478069）" width="180" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://flyinggood.github.io/QShell/wechat.html" target="_blank" rel="noopener" title="查看 Qshell 官方微信群入群页">
+    <img src="docs/assets/wechat-group.png" alt="Qshell 官方微信群二维码（群聊：Qshell交流群）" width="180" />
+  </a>
+</p>
+
+<p align="center">
+  <strong>QQ 群 747478069</strong>　·　<strong>微信群「Qshell交流群」</strong>　·　<a href="https://flyinggood.github.io/QShell/wechat.html" target="_blank" rel="noopener">官方入群页</a>
+</p>
 
 ## 开发团队
 
@@ -142,7 +145,7 @@ QFTP 独立站点与设置编码、笔记便签、大量标签优化、QFTP 布�
 - **新建 / 编辑会话测试连接**：SSH 会话编辑弹窗新增「测试连接」，页脚整理为 上一步 / 下一步 / 测试连接 / 取消 / 保存 / 保存并连接，显示连接耗时、服务器标识或失败原因；编辑已保存会话时复用已保存的密码与私钥口令。
 - **Ctrl+D 后 Enter 直接关闭标签**：远程 Shell 正常退出（退出码 0）后焦点落在「关闭标签」，按 Enter 即可关闭；网络断开仍显示「正在重新连接」与「取消」。
 - **最小化恢复不闪屏**：恢复时不再调用窗口尺寸 API，仅在页面 DPR 与窗口 DPI 确实不一致时重新同步 WebView2，并保持窗口位置 / 大小 / DPI / 最大化状态不变。
-- 同步发布 macOS 通用版（`QShell-v1.5.89-macos-universal.zip`，Apple Silicon + Intel）。
+- 同步发布 macOS 通用版（`QShell-v1.5.88-macos-universal.zip`，Apple Silicon + Intel）。
 
 ### v1.5.87
 多屏最小化恢复不闪屏、Xshell 对齐的四格式导入导出、16 套终端主题、macOS 全屏与 Ctrl+D 优雅退出：
@@ -580,6 +583,6 @@ QFTP 独立 SFTP 窗口 · 更新内容提示：
 
 ## 常见问题
 
-- **如何获取授权 / 购买 Pro？** 加 QQ 群 **747478069**、扫描顶部微信群二维码，或在群里私聊群主联系作者。
+- **如何获取授权 / 购买 Pro？** 加 QQ 群 **747478069**、扫描上方[交流群二维码](#交流群)，或在群里私聊群主联系作者。
 - **更新从哪里来？** 应用会读取本仓库 Releases 的最新版本；可在「关于 → 软件介绍 → 软件更新」关闭启动时自动检查。
 - **问题反馈**：欢迎在 QQ 群 / 微信群里反馈，附上版本号和复现步骤会更快定位。微信群二维码有效期至 12 月 29 日，过期请加 QQ 群联系更新。
