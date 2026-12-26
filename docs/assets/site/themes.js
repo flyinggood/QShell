@@ -1,11 +1,12 @@
 (() => {
-  const ids = ['tidal', 'sunset', 'jade', 'iris', 'rice-paper', 'glacier'];
+  const classics = new Set(['aurora', 'evergreen', 'sandstone', 'graphite', 'dawn', 'catppuccin', 'nord', 'rose-pine', 'paper', 'dracula']);
+  const ids = ['tidal', 'sunset', 'jade', 'iris', 'rice-paper', 'glacier', ...classics];
   const ansi = ['black','red','green','yellow','blue','magenta','cyan','white'];
   const gallery = document.querySelector('#gallery');
   const dialog = document.querySelector('#detail');
   const search = document.querySelector('#search');
   const status = document.querySelector('#status');
-  let themes = [], mode = 'all';
+  let themes = [], mode = location.hash === '#classic' ? 'classic' : 'all';
 
   async function load(id) {
     const url = new URL('themes/' + id + '.qs-theme', document.baseURI);
@@ -22,7 +23,8 @@
     const {name, tag, term, ui, url} = theme;
     get('h2').textContent = name;
     get('.tag').textContent = tag;
-    get('.author').textContent = theme.author + '  /  ' + (theme.mode === 'dark' ? '深色' : '浅色');
+    get('.author').textContent = theme.author + '  /  ' + (theme.mode === 'dark' ? '深色' : '浅色') +
+      (classics.has(theme.id) ? '  /  经典回归' : '');
     const preview = get('.preview');
     const colors = {terminal:term.bg, title:ui.bgTitlebar, label:ui.text2, fg:term.fg, cursor:term.cursor};
     for (const key of ansi) colors[key] = term[key];
@@ -60,7 +62,7 @@
 
   function render() {
     const query = search.value.trim().toLowerCase();
-    const shown = themes.filter(t => (mode === 'all' || t.mode === mode) &&
+    const shown = themes.filter(t => (mode === 'all' || t.mode === mode || (mode === 'classic' && classics.has(t.id))) &&
       [t.name,t.id,t.tag,t.author,t.description].join(' ').toLowerCase().includes(query));
     gallery.replaceChildren(...shown.map(t => card(t)));
     status.textContent = themes.length < ids.length ? '部分主题加载失败，请刷新页面重试。' :
@@ -68,9 +70,16 @@
   }
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
   const filters = document.querySelectorAll('[data-mode]');
+  function syncFilter() {
+    for (const f of filters) f.setAttribute('aria-pressed', String(f.dataset.mode === mode));
+  }
+  syncFilter();
   for (const b of filters) b.onclick = () => {
     mode = b.dataset.mode;
-    for (const f of filters) f.setAttribute('aria-pressed', String(f === b));
+    if (mode === 'classic' || location.hash === '#classic') {
+      history.replaceState(null, '', location.pathname + location.search + (mode === 'classic' ? '#classic' : ''));
+    }
+    syncFilter();
     render();
   };
   search.addEventListener('input', render);

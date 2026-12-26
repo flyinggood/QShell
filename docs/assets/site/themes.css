@@ -61,6 +61,8 @@ footer { padding:30px 0 54px; font-size:14px; }
 @media(max-width:720px){
   .intro { flex-direction:column; gap:6px; padding:30px 0 22px; }
   #gallery { grid-template-columns:minmax(0,1fr); }
+  .filters [role=group] { width:100%; }
+  .filters button { flex:1 0 auto; padding-inline:4px; }
   .filters label,.filters input { width:100%; min-width:0; }
   .info { padding:14px; }
   .console { padding:15px; font-size:clamp(11px,3.45vw,14px); }
