@@ -2,7 +2,7 @@
 
 Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端工作台（macOS 通用版支持 Apple Silicon 与 Intel）：SSH、Telnet、RLogin、串口、本地 Shell（含 WSL）、SFTP 文件传输、端口转发、AWS SSM 会话、ZMODEM / XMODEM / YMODEM 文件传输、多标签分屏、多窗口与撰写栏、广播输入，一处完成。原生桌面客户端，安装即用，轻量、启动快、占用低。
 
-**官网**：<https://flyinggood.github.io/QShell/> · **使用手册**：<https://flyinggood.github.io/QShell/manual.html> · **交流群**：QQ 群 `747478069` · 微信群「Qshell交流群」
+**官网**：<https://flyinggood.github.io/QShell/> · [主题社区](https://flyinggood.github.io/QShell/themes.html) · **使用手册**：<https://flyinggood.github.io/QShell/manual.html> · **交流群**：QQ 群 `747478069` · 微信群「Qshell交流群」
 
 > 本仓库只提供产品介绍与安装包下载，不包含源代码。
 
@@ -10,20 +10,20 @@ Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端�
 
 ## 下载
 
-前往 **[Releases](../../releases/latest)** 下载最新版本（当前 v1.5.92，Windows + macOS）：
+前往 **[Releases](../../releases/latest)** 下载最新版本（当前 v1.5.93，Windows + macOS）：
 
 | 文件 | 说明 |
 |---|---|
-| `QShell-Setup-v1.5.92.exe` | Windows 图形安装程序（按用户安装，无需管理员权限，支持应用内在线更新） |
+| `QShell-Setup-v1.5.93.exe` | Windows 图形安装程序（按用户安装，无需管理员权限，支持应用内在线更新） |
 | `QShell.exe` | Windows 便携版，下载即用 |
-| `QShell-v1.5.92-macos-universal.zip` | macOS 通用版（Apple Silicon + Intel，解压后运行 `QShell.app`） |
-| `QShell-v1.5.92-macos-universal.zip.sha256` | macOS 通用版 SHA-256 校验值 |
+| `QShell-v1.5.93-macos-universal.zip` | macOS 通用版（Apple Silicon + Intel，解压后运行 `QShell.app`） |
+| `QShell-v1.5.93-macos-universal.zip.sha256` | macOS 通用版 SHA-256 校验值 |
 | `serialcal.exe` | 串口帧格式 / 波特率校准工具（Windows，配合 RS232 / 串口设备使用） |
 | `SHA256SUMS.txt` | 以上 Windows 文件的 SHA-256 校验值 |
 
 - Windows 10 / 11，需要系统自带的 WebView2 运行时。
 - macOS 12 及以上（Apple Silicon / Intel 通用版），本地终端使用系统默认登录 Shell（zsh / bash）。
-- **国内镜像（Gitee）**：<https://gitee.com/liwq12/qshell> 提供部分历史版本下载；v1.5.92 仅发布在 GitHub Releases。
+- **国内镜像（Gitee）**：<https://gitee.com/liwq12/qshell> 提供部分历史版本下载；v1.5.93 仅发布在 GitHub Releases。
 - 后续版本 macOS 版按需发布，加 QQ 群 **747478069** 联系作者。
 - 安装 v1.5.0 及以上版本后，可在「关于 → 软件介绍」中检查并一键升级到新版本；从 v1.5.63 起，GitHub 不可达时会尝试 Gitee 国内镜像（镜像仅包含已同步版本，未完成同版本校验时不会降级覆盖）。
 
@@ -125,6 +125,12 @@ Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端�
 
 ## 更新日志
 
+### v1.5.93
+
+本版在 Windows 和 macOS 同步推出主题社区，支持从官网链接和本地文件导入配色。QFTP 增加独立 FTP 站点，优化目录导航、拖放和失败任务重试。FTP 连接使用明文传输，建议优先使用 SFTP。macOS 改进 Command 快捷键、Ctrl 终端组合键、全屏窗口与文件选择。
+
+在「设置 → 外观」点击「打开官网社区」。选中主题下的「复制链接」，回到 Qshell 点击「从官网链接导入」，粘贴并选择「下载并导入」。也可以下载 .qs-theme 文件，再点击「导入主题包」。导入后会立即保存在本机，最多 50 套，相同 ID 再次导入会更新原主题。点击「保存设置」应用配色，点「取消」仅撤销预览。若终端仍是旧颜色，请把「终端页面配色」切换为「跟随界面主题」。
+
 ### v1.5.92
 多窗口数据安全保护、远程编辑与传输防覆盖、macOS 损坏修复：
 - **多窗口与数据保护**：会话与密码凭据按记录合并提交，保存失败完整回滚不丢其他窗口密码；SSM 账号、脚本、宏与已知主机支持多窗口合并写入。
@@ -139,7 +145,7 @@ macOS 本地化与终端兼容、命令广播 / 同步输入、笔记双向停�
 - **命令广播与同步输入**：工具栏广播按钮支持选择全部或指定标签；输入命令可发送一次（可选追加回车），也可对所选多个终端开启持续同步输入（键盘与粘贴）；顶部同步条可调整范围或停止，新开 / 重连的终端不会自动加入，断开自动移出；终端自动回包不参与广播。
 - **笔记便签**：支持在右侧与底部之间切换停靠并记住尺寸，底部可拖拽调整高度；终端右键「选区记入笔记」直接新建或追加到当前便签并聚焦正文；切换便签自动保存防丢稿。
 - **界面与图标**：广播与笔记界面适配中英文切换（查看菜单可切换）；完善侧栏 / SFTP / 笔记同时打开时的自适应宽度；更新应用图标、安装程序与 Keygen 图标。
-- 同步发布 macOS 通用版（`QShell-v1.5.92-macos-universal.zip`，Apple Silicon + Intel）。
+- 同步发布 macOS 通用版（`QShell-v1.5.91-macos-universal.zip`，Apple Silicon + Intel）。
 
 ### v1.5.89
 QFTP 独立站点与设置编码、笔记便签、大量标签优化、QFTP 布局与拖拽、统一精品弹窗：

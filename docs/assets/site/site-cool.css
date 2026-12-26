@@ -39,6 +39,11 @@
 .landing .site-header { height: 68px; border-bottom-color: transparent; }
 .landing .site-header.scrolled { background: var(--header-bg); border-bottom-color: var(--border); backdrop-filter: blur(22px) saturate(1.35); }
 .landing .brand-link img { width: 30px; height: 30px; box-shadow: 0 0 0 1px rgba(120, 200, 255, .25), 0 8px 24px rgba(50, 140, 255, .4); }
+@media (min-width: 901px) and (max-width: 1040px) {
+  .landing .header-inner { gap: 12px; }
+  .landing .site-nav { gap: 1px; margin-left: 0; }
+  .landing .site-nav a { padding-inline: 7px; white-space: nowrap; }
+}
 .landing .site-nav a { position: relative; font-weight: 550; }
 .landing .site-nav a::after { content: ""; position: absolute; left: 11px; right: 11px; bottom: 3px; height: 1px; background: linear-gradient(90deg, var(--cool-cyan), var(--cool-violet)); transform: scaleX(0); transform-origin: 0 50%; transition: transform .22s var(--ease); }
 .landing .site-nav a:hover::after, .landing .site-nav a.active::after { transform: scaleX(1); }
