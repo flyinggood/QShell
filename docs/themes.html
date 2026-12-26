@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>主题社区 · Qshell</title>
+  <meta name="description" content="预览并下载 Qshell 终端和界面配色，复制链接即可在设置中导入。">
+  <link rel="icon" href="assets/site/favicon.ico">
+  <link rel="stylesheet" href="assets/site/site.css">
+  <link rel="stylesheet" href="assets/site/themes.css">
+  <script defer src="assets/site/site.js"></script>
+  <script defer src="assets/site/themes.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="index.html" aria-label="Qshell 首页">
+        <img src="assets/site/appicon.png" alt="" />
+        <b>Qshell</b>
+      </a>
+      <nav class="site-nav" data-site-nav aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="themes.html" aria-current="page" class="active">主题社区</a>
+        <a href="manual.html">使用手册</a>
+        <a href="index.html#download">下载</a>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-btn" href="https://github.com/flyinggood/QShell" target="_blank" rel="noopener" aria-label="GitHub 仓库" title="GitHub 仓库">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .6a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.25.78-.55v-2.1c-3.17.69-3.84-1.35-3.84-1.35-.52-1.31-1.27-1.66-1.27-1.66-1.03-.71.08-.7.08-.7 1.14.08 1.74 1.17 1.74 1.17 1.01 1.74 2.66 1.24 3.31.95.1-.73.4-1.24.72-1.52-2.53-.29-5.2-1.27-5.2-5.64 0-1.25.45-2.27 1.17-3.07-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.18-1.48 3.14-1.17 3.14-1.17.62 1.57.23 2.73.11 3.02.73.8 1.17 1.82 1.17 3.07 0 4.38-2.67 5.35-5.22 5.63.41.36.78 1.06.78 2.14v3.18c0 .3.2.66.79.55A11.4 11.4 0 0 0 12 .6z"/></svg>
+        </a>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="切换主题">
+          <svg class="ico-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+          <svg class="ico-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2z"/></svg>
+        </button>
+        <a class="btn sm header-download" href="index.html#download">下载</a>
+        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="打开导航">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>主题社区</h1>
+        <p>为 Qshell 挑一套配色。点击终端预览，查看完整的 ANSI 色板。</p>
+      </div>
+      <details>
+        <summary>如何导入主题？</summary>
+        <p>请使用 <a href="index.html#download">Qshell v1.5.93 或更高版本</a>。</p>
+        <ol>
+          <li>点击喜欢的主题下方的「复制链接」。</li>
+          <li>打开「设置 → 外观 → 从官网链接导入」，粘贴并选择「下载并导入」。</li>
+          <li>确认预览效果后，点击「保存设置」。如需终端同步换色，选择「跟随界面主题」。</li>
+        </ol>
+        <p>也可以下载 .qs-theme 文件，在「设置 → 外观 → 导入主题包」中打开。导入后可离线使用。</p>
+      </details>
+    </div>
+    <section aria-label="主题列表">
+      <div class="filters">
+        <div role="group" aria-label="按明暗筛选">
+          <button type="button" data-mode="all" aria-pressed="true">全部</button>
+          <button type="button" data-mode="dark" aria-pressed="false">深色</button>
+          <button type="button" data-mode="light" aria-pressed="false">浅色</button>
+        </div>
+        <label><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="search" type="search" autocomplete="off" aria-label="搜索名称、作者或颜色" placeholder="搜索名称、作者或颜色">
+        </label>
+      </div>
+      <p id="status" role="status">正在读取主题包…</p>
+      <div id="gallery"></div>
+      <noscript>请启用 JavaScript 查看配色预览。也可从 <a href="https://github.com/flyinggood/QShell/tree/main/docs/themes">GitHub 主题目录</a> 下载。</noscript>
+    </section>
+    <footer>想分享自己的配色？下载任一主题包作为模板，用文本编辑器修改名称、ID 和颜色，测试导入后发到 <a href="index.html#pro">Qshell 交流群</a>。</footer>
+  </main>
+  <template id="card">
+    <article>
+      <button class="preview" type="button">
+        <span class="window"><i></i><i></i><i></i><span class="tab">~/workspace</span><span class="expand">↗</span></span>
+        <span class="console">
+          <span><b>dev@qshell</b> <em>~/workspace</em> <strong>main</strong></span>
+          <span><b>❯</b> git status --short</span>
+          <span>  <u>M</u> src/theme.js</span>
+          <span>  <b>A</b> assets/colors.json</span>
+          <span><b>❯</b> <i></i></span>
+        </span>
+      </button>
+      <div class="info">
+        <div class="identity"><h2></h2><span class="tag"></span></div>
+        <p class="author"></p>
+        <p class="description"></p>
+        <div class="palette"></div>
+        <div class="actions">
+          <button class="btn sm copy" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg><span aria-live="polite">复制链接</span></button>
+          <a class="btn sm ghost" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载主题包</a>
+        </div>
+      </div>
+    </article>
+  </template>
+  <dialog id="detail" aria-labelledby="selected-title">
+    <form method="dialog"><button class="icon-btn" aria-label="关闭">×</button></form>
+    <div id="selected"></div>
+  </dialog>
+</body>
+</html>
