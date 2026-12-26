@@ -1,6 +1,6 @@
 # Qshell 使用手册
 
-> **适用版本：v1.5.89** · 更新日期：2026-12-24 · 适用平台：Windows 10 / 11 · macOS 12+（通用版）
+> **适用版本：v1.5.92** · 更新日期：2026-12-26 · 适用平台：Windows 10 / 11 · macOS 12+（通用版）
 
 Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH、Telnet、RLogin、串口、本地 Shell（含 WSL）、AWS SSM、SFTP / QFTP 文件传输、端口转发、ZMODEM 传输、多标签分屏与广播输入放进一个轻量的原生窗口里。本手册按「装好就能用」的顺序编写，既适合第一次接触 Qshell 的用户，也适合作为日常查阅的速查文档。
 
@@ -10,14 +10,14 @@ Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH
 
 | 项目 | 要求 |
 |---|---|
-| 操作系统 | Windows 10 / 11（64 位）；macOS 12+（Apple Silicon / Intel 通用版，v1.5.89 同步发布） |
+| 操作系统 | Windows 10 / 11（64 位）；macOS 12+（Apple Silicon / Intel 通用版，v1.5.92 同步发布） |
 | 运行环境 | 系统自带 WebView2 Runtime（Windows 11 默认内置；Windows 10 如缺失请安装 Microsoft Edge WebView2 Runtime） |
 | 安装权限 | 默认按当前用户安装到 `%LOCALAPPDATA%\Programs\QShell`，**无需管理员权限** |
 | 数据目录 | `%APPDATA%\QShell`（保存会话、设置、密钥索引与日志） |
 
 ### 1.2 安装
 
-1. 打开[下载页面](index.html#download)、GitHub Releases 或 Gitee 国内镜像（`https://gitee.com/liwq12/qshell/releases`），下载 `QShell-Setup-v1.5.89.exe`；macOS 下载 `QShell-v1.5.89-macos-universal.zip`。
+1. 打开[下载页面](index.html#download)或 GitHub Releases，下载 `QShell-Setup-v1.5.92.exe`；macOS 下载 `QShell-v1.5.92-macos-universal.zip`。
 2. 双击运行安装程序，按向导确认安装位置与选项：
    - 是否创建桌面快捷方式与开始菜单快捷方式（快捷方式显示为 **Qshell**，文件名为 `Qshell.lnk`）；
    - 可附加安装 Android / 串口校准工具 `serialcal.exe`、AWS SSM 依赖检测等。
@@ -26,7 +26,7 @@ Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH
 
 也可以直接下载便携版 `QShell.exe` 双击运行，免安装。首次运行会自动创建数据目录。
 
-macOS 通用版 `QShell-v1.5.89-macos-universal.zip`（Apple Silicon + Intel）已在 v1.5.89 同步发布，解压后运行 `QShell.app`；后续版本仍按需发布，加 QQ 群 `747478069` 联系作者。
+macOS 通用版 `QShell-v1.5.92-macos-universal.zip`（Apple Silicon + Intel）已在 v1.5.92 同步发布，解压后运行 `QShell.app`；后续版本仍按需发布，加 QQ 群 `747478069` 联系作者。
 
 ### 1.3 第一次打开
 
@@ -434,7 +434,7 @@ Qshell 已放开算法兼容（含国密 SM2 / SM3 / SM4、1024 位 DH-GEX、CBC
 锁定终端仅遮挡当前窗口并保持连接，不保存可恢复的明文密码；如忘记解锁密码，可关闭 Qshell 进程后重新启动（会话不会丢失，已保存凭据仍由系统 DPAPI 保护）。
 
 ### Q12：macOS 版从哪里获取？
-v1.5.89 已同步发布 macOS 通用版 `QShell-v1.5.89-macos-universal.zip`（Apple Silicon + Intel），可直接从 GitHub Releases 或 Gitee Releases 下载；后续版本 macOS 版仍按需发布，加 QQ 群 747478069 联系作者。
+v1.5.92 已同步发布 macOS 通用版 `QShell-v1.5.92-macos-universal.zip`（Apple Silicon + Intel），可直接从 GitHub Releases 下载（本版仅发布于 GitHub）；后续版本 macOS 版仍按需发布，加 QQ 群 747478069 联系作者。
 
 ## 14. 免费版、Pro 授权与获取支持
 
@@ -461,4 +461,4 @@ v1.5.89 已同步发布 macOS 通用版 `QShell-v1.5.89-macos-universal.zip`（A
 
 ## 15. 版本与更新
 
-本手册对应 **Qshell v1.5.89**。当前版本新增 QFTP 独立服务器列表（独立保存、不与 QShell 主会话同步，支持按分组浏览、搜索、快速连接、跨分组拖拽与分组拖拽排序）；右侧新增笔记便签面板（多条便签、置顶、颜色标签、搜索、关联当前会话、Markdown 预览、复制与插入终端、输入自动保存）；重排 QFTP 工作区（增大文件列表与路径字号、精简顶部栏、工具栏一键 QFTP 按当前会话打开、标签右键按标签服务器打开、文件菜单打开 QFTP 首页）；QFTP 工具栏与状态栏新增「编码」按钮，远程编辑按所选编码转码打开并回写；大量标签页自动紧凑、可滚动切换与可搜索标签切换弹层；软件介绍、团队成员、打赏开发经费、联系方式、激活专用页、设置、帮助统一为 960×720 四比三弹窗（帮助分为快速上手 / 快捷键双标签页）；最小化恢复不闪屏、不改分辨率；同步发布 macOS 通用版（Apple Silicon + Intel）。
+本手册对应 **Qshell v1.5.92**。当前版本重点保护多窗口数据安全与远程编辑完整性（会话与凭据按记录合并提交、失败完整回滚，SSM 账号/脚本/宏/已知主机合并写入；备份与导入导出完整保留 QFTP 独立站点与跳板机关联，解密失败不再导出空内容；恢复传输遵守禁止覆盖策略，远程编辑检测他人修改后停止重试并保留本地副本与原权限）；修复 macOS 通用版因签名后替换图标导致提示「文件已损坏」的问题；修复网络工具箱 HTTP 探测与 DNS 查询调用，并同步发布 Windows 版与 macOS 通用版（Apple Silicon + Intel）。
