@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>主题社区 · Qshell</title>
-  <meta name="description" content="预览并下载 Qshell 终端和界面配色，复制链接即可在设置中导入。">
+  <meta name="description" content="预览、下载和分享 Qshell 界面与终端主题。使用模板编写配色，在浏览器中校验并发布。">
+  <meta name="theme-api" content="https://qshell.lweiqiang.xyz/api/v1/themes">
   <link rel="icon" href="assets/site/favicon.ico">
   <link rel="stylesheet" href="assets/site/site.css">
-  <link rel="stylesheet" href="assets/site/themes.css?v=classic1">
+  <link rel="stylesheet" href="assets/site/themes.css?v=1.5.94">
   <script defer src="assets/site/site.js"></script>
-  <script defer src="assets/site/themes.js?v=classic1"></script>
+  <script type="module" src="assets/site/themes.js?v=1.5.94"></script>
 </head>
 <body>
   <header class="site-header">
@@ -43,18 +44,20 @@
     <div class="intro">
       <div>
         <h1>主题社区</h1>
-        <p>共 16 套主题，含 10 套旧版经典配色。点击终端预览，查看完整的 ANSI 色板。</p>
+        <p id="summary">浏览官方与用户配色，点击终端预览完整的 ANSI 色板。</p>
+        <details>
+          <summary>如何导入主题？</summary>
+          <ol>
+            <li>下载 <code>.qs-theme</code>，打开 <a href="index.html#download">Qshell v1.5.93 或更高版本</a>，在「设置 → 外观 → 导入主题包」选择文件。</li>
+            <li>也可复制链接，在「从官网链接导入」中粘贴并点击「下载并导入」。v1.5.94 起支持用户作品链接，v1.5.93 请先下载作品文件。</li>
+            <li>预览满意后点击「保存设置」。如需终端同步换色，选择「跟随界面主题」。</li>
+          </ol>
+        </details>
       </div>
-      <details>
-        <summary>如何导入主题？</summary>
-        <p>请使用 <a href="index.html#download">Qshell v1.5.93 或更高版本</a>。</p>
-        <ol>
-          <li>点击喜欢的主题下方的「复制链接」。</li>
-          <li>打开「设置 → 外观 → 从官网链接导入」，粘贴并选择「下载并导入」。</li>
-          <li>确认预览效果后，点击「保存设置」。如需终端同步换色，选择「跟随界面主题」。</li>
-        </ol>
-        <p>也可以下载 .qs-theme 文件，在「设置 → 外观 → 导入主题包」中打开。导入后可离线使用。</p>
-      </details>
+      <div class="tools">
+        <a class="btn" href="#guide">编写规范</a>
+        <a class="btn primary" href="#upload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>创作与上传</a>
+      </div>
     </div>
     <section aria-label="主题列表">
       <div class="filters">
@@ -63,16 +66,19 @@
           <button type="button" data-mode="dark" aria-pressed="false">深色</button>
           <button type="button" data-mode="light" aria-pressed="false">浅色</button>
           <button type="button" data-mode="classic" aria-pressed="false">经典回归</button>
+          <button type="button" data-mode="community" aria-pressed="false">用户作品</button>
         </div>
         <label><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
           <input id="search" type="search" autocomplete="off" aria-label="搜索名称、作者或颜色" placeholder="搜索名称、作者或颜色">
         </label>
       </div>
+      <p id="community-status" role="status"></p>
       <p id="status" role="status">正在读取主题包…</p>
       <div id="gallery"></div>
+      <button type="button" class="btn" id="more" hidden>查看更多</button>
       <noscript>请启用 JavaScript 查看配色预览。也可从 <a href="https://github.com/flyinggood/QShell/tree/main/docs/themes">GitHub 主题目录</a> 下载。</noscript>
     </section>
-    <footer>想分享自己的配色？下载任一主题包作为模板，用文本编辑器修改名称、ID 和颜色，测试导入后发到 <a href="index.html#pro">Qshell 交流群</a>。</footer>
+    <footer>想分享自己的配色？<a href="theme-template.qs-theme" download>下载模板</a>，参考<a href="#guide">编写规范</a>，再<a href="#upload">编辑并预览</a>。如需反馈或下架作品，请将主题 ID 发到 <a href="index.html#pro">Qshell 交流群</a>。</footer>
   </main>
   <template id="card">
     <article>
@@ -101,6 +107,71 @@
   <dialog id="detail" aria-labelledby="selected-title">
     <form method="dialog"><button class="icon-btn" aria-label="关闭">×</button></form>
     <div id="selected"></div>
+  </dialog>
+  <dialog id="composer" class="sheet" aria-labelledby="composer-title">
+    <form method="dialog"><button class="icon-btn" aria-label="关闭">×</button></form>
+    <h2 id="composer-title">创作与上传</h2>
+    <p>选择文件，或直接修改下方模板。发布前，编辑和预览都在本机完成。</p>
+    <div class="tools">
+      <button type="button" class="btn sm" id="choose-file">选择主题文件</button>
+      <input id="theme-file" type="file" accept=".qs-theme,.json" hidden>
+      <a href="theme-template.qs-theme" class="btn sm ghost" download>下载模板</a>
+      <button type="button" class="btn sm ghost" id="open-guide">编写规范</button>
+    </div>
+    <div class="workbench">
+      <div class="source">
+        <label for="theme-json">主题 JSON</label>
+        <textarea spellcheck="false" id="theme-json" placeholder="粘贴 JSON 或选择 .qs-theme / .json 文件" aria-describedby="validation"></textarea>
+      </div>
+      <div class="proof">
+        <div id="preview"></div>
+        <p role="status" id="validation">正在载入模板…</p>
+      </div>
+    </div>
+    <div class="publish-row">
+      <p id="publish-availability" role="status">正在检查投稿服务，可先编辑并保存到本机。</p>
+      <div class="tools">
+        <button type="button" class="btn" id="save-local" disabled>保存到本机</button>
+        <button type="button" class="btn primary" id="publish" disabled>发布到社区</button>
+      </div>
+    </div>
+    <p role="status" id="publish-status"></p>
+  </dialog>
+  <dialog id="spec" class="sheet" aria-labelledby="spec-title">
+    <form method="dialog"><button class="icon-btn" aria-label="关闭">×</button></form>
+    <h2 id="spec-title">主题编写规范 · v1</h2>
+    <p>从「雾港」模板开始。先改 ID、主题名和署名，再编辑颜色。只想自己用，可以直接保存到本机。</p>
+    <div class="tools">
+      <a class="btn sm" href="theme-template.qs-theme" download>下载完整模板</a>
+      <a class="btn sm ghost" href="theme-v1.schema.json" download>下载 JSON Schema</a>
+      <button class="btn sm primary" id="try-it" type="button">在线试写</button>
+    </div>
+    <h3>1　填写主题信息</h3>
+    <p>使用 UTF-8 编码，将单个 JSON 对象保存为 <code>.qs-theme</code> 或 <code>.json</code>，最大 512 KB。不要加注释、尾逗号、外层 theme 包装、CSS、脚本或额外字段。</p>
+    <dl>
+      <dt>schemaVersion</dt><dd>固定为数字 <code>1</code>。</dd>
+      <dt>id</dt><dd>3–32 位小写英文字母或数字，单词间可用单个连字符，如 <code>lin-mist</code>。避开官方和已发布的 ID。客户端会添加 <code>custom-</code> 前缀，请勿自行添加。</dd>
+      <dt>name / author</dt><dd>必填，分别为主题名和公开昵称，最多 40 和 80 个字符。</dd>
+      <dt>mode</dt><dd>深色填 <code>"dark"</code>，浅色填 <code>"light"</code>。</dd>
+      <dt>tag / description</dt><dd>选填，分别为标签和简介，最多 40 和 240 个字符。所有文字请写成单行。</dd>
+    </dl>
+    <h3>2　配齐 ui 的 17 个颜色</h3>
+    <p>所有颜色都用带井号的六位十六进制字符串，如 <code>"#68d9c4"</code>。字段名区分大小写。改编经典主题时，请删掉由客户端推导的 <code>accent2</code>、<code>accentDeep</code> 和 <code>accentContrast</code>。</p>
+    <dl>
+      <dt>应用背景</dt><dd><code>bgApp</code> 主背景，<code>bgDeep</code> 底层，<code>bgTitlebar</code> 标题栏，<code>bgToolbar</code> 工具栏。</dd>
+      <dt>面板背景</dt><dd><code>bgSidebar</code> 侧栏，<code>bgPanel</code> 面板，<code>bgElevated</code> 浮层，<code>bgInput</code> 输入框。</dd>
+      <dt>文字</dt><dd><code>text</code>、<code>text2</code>、<code>text3</code>、<code>text4</code> 从主文字到弱提示。</dd>
+      <dt>强调与状态</dt><dd><code>accent</code> 主色，<code>green</code> 成功，<code>amber</code> 警告，<code>red</code> 错误，<code>violet</code> 辅助强调。</dd>
+    </dl>
+    <h3>3　配齐 term 的 21 个颜色</h3>
+    <dl>
+      <dt>终端</dt><dd><code>bg</code> 背景，<code>fg</code> 文字，<code>cursor</code> 光标，<code>sel</code> 选区背景，<code>selFg</code> 选区文字。</dd>
+      <dt>ANSI 标准色</dt><dd><code>black red green yellow blue magenta cyan white</code></dd>
+      <dt>ANSI 高亮色</dt><dd><code>brightBlack brightRed brightGreen brightYellow brightBlue brightMagenta brightCyan brightWhite</code></dd>
+    </dl>
+    <h3>4　验证并试用</h3>
+    <p>Qshell 要求 <code>ui.bgApp</code> 与 <code>ui.text</code> 对比度至少为 3.0，<code>term.bg</code> 与 <code>term.fg</code> 至少为 4.5。JSON Schema 只检查结构，请在上传页确认实际对比度和预览。</p>
+    <p>先保存到本机，在「设置 → 外观 → 导入主题包」试用。检查输入框、选区和终端高亮后再发布。官网不覆盖同 ID 作品，发布新版请换 ID。相同 ID 导入本机会替换已导入的配色。</p>
   </dialog>
 </body>
 </html>

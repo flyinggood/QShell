@@ -1,6 +1,6 @@
 # Qshell 使用手册
 
-> **适用版本：v1.5.93** · 更新日期：2026-12-27 · 适用平台：Windows 10 / 11 · macOS 12+（通用版）
+> **适用版本：v1.5.94** · 更新日期：2026-12-27 · 适用平台：Windows 10 / 11 · macOS 12+（通用版）
 
 Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH、Telnet、RLogin、串口、本地 Shell（含 WSL）、AWS SSM、SFTP / QFTP 文件传输、端口转发、ZMODEM 传输、多标签分屏与广播输入放进一个轻量的原生窗口里。本手册按「装好就能用」的顺序编写，既适合第一次接触 Qshell 的用户，也适合作为日常查阅的速查文档。
 
@@ -10,14 +10,14 @@ Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH
 
 | 项目 | 要求 |
 |---|---|
-| 操作系统 | Windows 10 / 11（64 位）；macOS 12+（Apple Silicon / Intel 通用版，v1.5.93 同步发布） |
+| 操作系统 | Windows 10 / 11（64 位）；macOS 12+（Apple Silicon / Intel 通用版，v1.5.94 同步发布） |
 | 运行环境 | 系统自带 WebView2 Runtime（Windows 11 默认内置；Windows 10 如缺失请安装 Microsoft Edge WebView2 Runtime） |
 | 安装权限 | 默认按当前用户安装到 `%LOCALAPPDATA%\Programs\QShell`，**无需管理员权限** |
 | 数据目录 | `%APPDATA%\QShell`（保存会话、设置、密钥索引与日志） |
 
 ### 1.2 安装
 
-1. 打开[下载页面](index.html#download)或 GitHub Releases，下载 `QShell-Setup-v1.5.93.exe`；macOS 下载 `QShell-v1.5.93-macos-universal.zip`。
+1. 打开[下载页面](index.html#download)或 GitHub Releases，下载 `QShell-Setup-v1.5.94.exe`；macOS 下载 `QShell-v1.5.94-macos-universal.zip`。
 2. 双击运行安装程序，按向导确认安装位置与选项：
    - 是否创建桌面快捷方式与开始菜单快捷方式（快捷方式显示为 **Qshell**，文件名为 `Qshell.lnk`）；
    - 可附加安装 Android / 串口校准工具 `serialcal.exe`、AWS SSM 依赖检测等。
@@ -26,7 +26,7 @@ Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH
 
 也可以直接下载便携版 `QShell.exe` 双击运行，免安装。首次运行会自动创建数据目录。
 
-macOS 通用版 `QShell-v1.5.93-macos-universal.zip`（Apple Silicon + Intel）已在 v1.5.93 同步发布，解压后运行 `QShell.app`；后续版本仍按需发布，加 QQ 群 `747478069` 联系作者。
+macOS 通用版 `QShell-v1.5.94-macos-universal.zip`（Apple Silicon + Intel）已在 v1.5.94 同步发布，解压后运行 `QShell.app`。应用采用临时签名，未经 Apple 公证。后续版本仍按需发布，加 QQ 群 `747478069` 联系作者。
 
 ### 1.3 第一次打开
 
@@ -311,7 +311,8 @@ SSH 是 Qshell 的核心协议，支持：
 
 ## 9. 外观、布局与个性化
 
-- **[主题社区](themes.html)**　在「设置 → 外观」点击「打开官网社区」。选中主题下的「复制链接」，回到 Qshell 点击「从官网链接导入」，粘贴并选择「下载并导入」。也可以下载 .qs-theme 文件，再点击「导入主题包」。导入后会立即保存在本机，最多 50 套，相同 ID 再次导入会更新原主题。点击「保存设置」应用配色，点「取消」仅撤销预览。若终端仍是旧颜色，请把「终端页面配色」切换为「跟随界面主题」。
+- **[主题社区](themes.html)**　在「设置 → 外观」点击「打开官网社区」。下载 `.qs-theme` 文件后，回到 Qshell 点击「导入主题包」。也可以复制主题链接，在「从官网链接导入」中粘贴。v1.5.94 起支持用户作品链接，v1.5.93 请先下载作品文件。导入后会立即保存在本机，最多 50 套，相同 ID 再次导入会更新原主题。点击「保存设置」应用配色，点「取消」仅撤销预览。若终端仍是旧颜色，请把「终端页面配色」切换为「跟随界面主题」。
+- **[创作与上传](themes.html#upload)**　按[编写规范](themes.html#guide)修改[完整模板](theme-template.qs-theme)，填入新 ID 和公开昵称。选择文件或粘贴 JSON，检查预览与对比度，保存到本机试用。投稿服务可用时，点击「发布到社区」即可公开分享配色和署名。投稿服务暂不可用时，仍可预览和保存主题包。已发布的 ID 不能覆盖。
 - **6 套内置主题**：暗色 3 套为曜石黑、东京夜、复古暖棕（Gruvbox Dark），亮色 3 套为云母白、琥珀晨光（Ayu Light）、雾紫。每套主题同时打磨界面与终端色板，切换即全局统一；主题选择支持全部 / 深色 / 浅色筛选，也可在 查看 → 主题 中快速切换。
 - **终端配色独立**：设置 → 外观 →「终端页面配色」可选择「跟随界面主题」或「独立配色」，独立配色提供 8 套与界面主题解耦的终端色板：暗色为曜石蓝、东京夜、复古暖棕、德古拉（Dracula），浅色为云母白、琥珀晨光、雾紫、宣纸白。例如界面用云母白、终端用德古拉；独立配色只作用于终端窗格，标签栏与标签始终跟随界面主题，不会随终端一起变暗，右键设置的标签自定义颜色继续有效。查看 → 终端配色 菜单也提供快捷切换。
 - **自定义强调色**：设置 → 外观 →「强调色」可跟随当前主题，或选择 6 种预设、自定义任意颜色；按钮、选中项、焦点描边、悬停和进度提示会同步变化。
@@ -435,7 +436,7 @@ Qshell 已放开算法兼容（含国密 SM2 / SM3 / SM4、1024 位 DH-GEX、CBC
 锁定终端仅遮挡当前窗口并保持连接，不保存可恢复的明文密码；如忘记解锁密码，可关闭 Qshell 进程后重新启动（会话不会丢失，已保存凭据仍由系统 DPAPI 保护）。
 
 ### Q12：macOS 版从哪里获取？
-v1.5.93 已同步发布 macOS 通用版 `QShell-v1.5.93-macos-universal.zip`（Apple Silicon + Intel），可直接从 GitHub Releases 下载（本版仅发布于 GitHub）；后续版本 macOS 版仍按需发布，加 QQ 群 747478069 联系作者。
+v1.5.94 已同步发布 macOS 通用版 `QShell-v1.5.94-macos-universal.zip`（Apple Silicon + Intel），可直接从 GitHub Releases 下载（本版仅发布于 GitHub）；后续版本 macOS 版仍按需发布，加 QQ 群 747478069 联系作者。
 
 ## 14. 免费版、Pro 授权与获取支持
 
@@ -457,9 +458,9 @@ v1.5.93 已同步发布 macOS 通用版 `QShell-v1.5.93-macos-universal.zip`（A
 - **QQ 交流群：747478069**（扫码或搜索群号加入；使用问题、版本更新、功能建议与 Pro 授权欢迎进群交流）。
 - **微信群：Qshell交流群**（扫描[官方微信群入群页](wechat.html)加入；二维码有效期至 12 月 29 日，过期请加 QQ 群联系作者更新）。
 - **GitHub Releases**：获取最新安装包、SHA-256 校验值与更新日志。
-- **Gitee 国内镜像**：`https://gitee.com/liwq12/qshell/releases`（提供部分历史版本，v1.5.93 请从 GitHub 下载）。
+- **Gitee 国内镜像**：`https://gitee.com/liwq12/qshell/releases`（提供部分历史版本，v1.5.94 请从 GitHub 下载）。
 - 反馈问题时建议附上：Qshell 版本号（关于 → 软件介绍，或标题栏版本徽标）、Windows 版本、协议与目标设备类型、完整错误提示或相关日志片段（请勿发送密码、私钥或未脱敏的敏感信息）。
 
 ## 15. 版本与更新
 
-本手册对应 **Qshell v1.5.93**。本版在 Windows 和 macOS 同步推出主题社区，支持从官网链接和本地文件导入配色。QFTP 增加独立 FTP 站点，优化目录导航、拖放和失败任务重试。FTP 连接使用明文传输，建议优先使用 SFTP。macOS 改进 Command 快捷键、Ctrl 终端组合键、全屏窗口与文件选择。
+本手册对应 **Qshell v1.5.94**。Windows 和 macOS 的「设置 → 外观」新增「创作与上传」，可在官网从模板开始编辑主题，预览终端配色、检查对比度并保存到本机。本版还支持直接导入社区作品链接。

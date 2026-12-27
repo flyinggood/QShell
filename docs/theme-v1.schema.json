@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QShell 社区主题 v1",
+  "description": "上传前还需检查 ID 是否占用，以及 QShell 对比度，ui.bgApp / text ≥ 3，term.bg / fg ≥ 4.5。",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "author",
+    "mode",
+    "ui",
+    "term"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 32,
+      "pattern": "^(?!custom-)[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 40,
+      "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]*$",
+      "minLength": 1,
+      "not": {
+        "pattern": "^\\s*$"
+      }
+    },
+    "author": {
+      "type": "string",
+      "maxLength": 80,
+      "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]*$",
+      "minLength": 1,
+      "not": {
+        "pattern": "^\\s*$"
+      }
+    },
+    "mode": {
+      "enum": [
+        "dark",
+        "light"
+      ]
+    },
+    "tag": {
+      "type": "string",
+      "maxLength": 40,
+      "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]*$"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 240,
+      "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f]*$"
+    },
+    "ui": {
+      "type": "object",
+      "required": [
+        "bgApp",
+        "bgDeep",
+        "bgTitlebar",
+        "bgToolbar",
+        "bgSidebar",
+        "bgPanel",
+        "bgElevated",
+        "bgInput",
+        "text",
+        "text2",
+        "text3",
+        "text4",
+        "accent",
+        "green",
+        "amber",
+        "red",
+        "violet"
+      ],
+      "maxProperties": 17,
+      "additionalProperties": {
+        "$ref": "#/$defs/color"
+      }
+    },
+    "term": {
+      "type": "object",
+      "required": [
+        "bg",
+        "fg",
+        "cursor",
+        "sel",
+        "selFg",
+        "black",
+        "red",
+        "green",
+        "yellow",
+        "blue",
+        "magenta",
+        "cyan",
+        "white",
+        "brightBlack",
+        "brightRed",
+        "brightGreen",
+        "brightYellow",
+        "brightBlue",
+        "brightMagenta",
+        "brightCyan",
+        "brightWhite"
+      ],
+      "maxProperties": 21,
+      "additionalProperties": {
+        "$ref": "#/$defs/color"
+      }
+    }
+  },
+  "$defs": {
+    "color": {
+      "type": "string",
+      "pattern": "^#[A-Fa-f0-9]{6}$"
+    }
+  }
+}

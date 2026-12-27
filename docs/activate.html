@@ -12,9 +12,9 @@
   <!-- ★★★ 部署前只需修改这一处 ★★★
        1) 跨域方案（GitHub Pages + 独立 API 域名）：填你的后端完整 HTTPS 地址，例如 https://license-api.example.com
        2) 同源反代方案（官网和 /api 在同一个域名下）：留空 content="" 即可
-       调试时也可临时在网址后加 ?api=http://127.0.0.1:8080 覆盖此值。
+       仅限本地回环页面调试，可在网址后加 ?api=http://127.0.0.1:8080 覆盖此值。
   -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0JCC6TpR/YMAeKbgluI5EO4A8tCp5KV55m18lUQE/ZQ='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://qshell.lweiqiang.xyz; base-uri 'none'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AA+ydM1dtp2ROIOffjWmxTKkGzyVplfEbm5EmLx1HdQ=' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://qshell.lweiqiang.xyz https://challenges.cloudflare.com; base-uri 'none'; form-action 'self'" />
   <meta name="license-api-base" content="https://qshell.lweiqiang.xyz" />
 
   <style>
@@ -529,6 +529,11 @@
             </div>
           </div>
 
+          <div class="field" id="turnstileField" hidden>
+            <div class="field-label"><span>安全验证</span><span class="opt">请完成 Cloudflare 人机验证</span></div>
+            <div id="turnstileWidget"></div>
+          </div>
+
           <button class="primary-btn" type="submit" id="submitBtn">
             <span class="shine" aria-hidden="true"></span>
             <span class="spinner" aria-hidden="true"></span>
@@ -696,15 +701,23 @@
       });
 
       // ── API configuration ──────────────────────────
-      var params = new URLSearchParams(location.search);
+      function isLoopback(host) {
+        return host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
+      }
       var meta = document.querySelector('meta[name="license-api-base"]');
-      var API_BASE = (params.get('api') || (meta && meta.content) || '').trim().replace(/\/+$/, '');
-
-      // HTTPS GitHub Pages cannot fetch http:// APIs (browser Mixed Content block).
-      // The license server binary serves this same page on its own HTTP origin,
-      // so hand off seamlessly to it unless ?noredirect=1 is explicitly passed.
-      if (location.protocol === 'https:' && /^http:\/\//i.test(API_BASE) && params.get('noredirect') !== '1') {
-        window.location.replace(API_BASE.replace(/\/+$/, '') + '/');
+      var localOverride = isLoopback(location.hostname) && new URLSearchParams(location.search).get('api');
+      var rawApiBase = (localOverride || (meta && meta.content) || '').trim();
+      var apiConfigError = '';
+      var API_BASE = '';
+      try {
+        var apiURL = new URL(rawApiBase || location.origin, location.href);
+        if (localOverride && !isLoopback(apiURL.hostname)) throw new Error('本地调试只允许回环地址');
+        if (apiURL.username || apiURL.password || apiURL.hash || apiURL.search) throw new Error('授权服务地址不能包含用户信息、查询参数或片段');
+        if (location.protocol === 'https:' && apiURL.protocol !== 'https:') throw new Error('HTTPS 页面只能连接 HTTPS 授权服务');
+        if (apiURL.protocol !== 'http:' && apiURL.protocol !== 'https:') throw new Error('授权服务地址协议无效');
+        API_BASE = apiURL.origin + apiURL.pathname.replace(/\/+$/, '');
+      } catch (e) {
+        apiConfigError = e.message || '授权服务地址无效';
       }
 
       var el = function (id) { return document.getElementById(id); };
@@ -722,6 +735,30 @@
       var serverCfg = { requireMachine: true, codeCooldownSec: 60 };
       var cooldownTimer = null;
       var currentKey = '';
+      var turnstileToken = '';
+      var turnstileWidgetId = null;
+
+      function renderTurnstile(cfg) {
+        if (!cfg || !cfg.turnstileEnabled || !cfg.turnstileSiteKey) return;
+        var field = el('turnstileField');
+        if (!field) return;
+        field.hidden = false;
+        var render = function () {
+          if (turnstileWidgetId !== null || !window.turnstile) return;
+          turnstileWidgetId = window.turnstile.render('#turnstileWidget', {
+            sitekey: cfg.turnstileSiteKey,
+            callback: function (token) { turnstileToken = token || ''; },
+            'expired-callback': function () { turnstileToken = ''; },
+            'error-callback': function () { turnstileToken = ''; }
+          });
+        };
+        var script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.async = true;
+        script.onload = function () { window.turnstile.ready(render); };
+        script.onerror = function () { showMsg('安全验证加载失败，请检查网络并刷新页面。'); };
+        document.head.appendChild(script);
+      }
 
       function setFormLoading(btn, loading, labelText) {
         btn.classList.toggle('loading', loading);
@@ -738,8 +775,11 @@
       var isPlaceholderApi = /(^|\.)example\.com$/i.test(apiHost);
 
       function apiFetch(path, opts) {
+        if (apiConfigError) {
+          return Promise.reject(new Error(apiConfigError));
+        }
         if (isPlaceholderApi) {
-          return Promise.reject(new Error('当前页面尚未配置真实的授权服务地址（仍是示例域名）。请部署后端后修改页面顶部 meta[name="license-api-base"]，或通过 URL 参数 ?api=https://你的域名 访问。'));
+          return Promise.reject(new Error('当前页面尚未配置真实的授权服务地址（仍是示例域名）。请部署后端后修改页面顶部 meta[name="license-api-base"]。'));
         }
         opts = opts || {};
         var ctrl = new AbortController();
@@ -753,6 +793,7 @@
           body: opts.body ? JSON.stringify(opts.body) : undefined,
           signal: ctrl.signal,
           credentials: 'omit',
+          redirect: 'error',
           mode: 'cors'
         }).then(function (resp) {
           clearTimeout(timer);
@@ -773,14 +814,15 @@
       }
 
       // ── Public config & status pill ────────────────
-      if (isPlaceholderApi) {
+      if (apiConfigError || isPlaceholderApi) {
         el('statusPill').classList.remove('ok', 'bad');
-        el('apiStatusText').textContent = '待接入服务';
-        el('policyNote').textContent = '领取说明：填写机器码并验证邮箱后即可在线获取授权码，同时发送至邮箱备份。同一邮箱在同一台机器上重复领取会直接返回原授权码，不重复扣减次数。';
+        el('apiStatusText').textContent = apiConfigError ? '地址无效' : '待接入服务';
+        el('policyNote').textContent = apiConfigError || '领取说明：填写机器码并验证邮箱后即可在线获取授权码，同时发送至邮箱备份。同一邮箱在同一台机器上重复领取会直接返回原授权码，不重复扣减次数。';
       } else {
       var t0 = performance.now();
       apiFetch('/api/v1/config', { method: 'GET' }).then(function (cfg) {
         serverCfg = Object.assign(serverCfg, cfg);
+        renderTurnstile(cfg);
         var ms = Math.max(1, Math.round(performance.now() - t0));
         var pill = el('statusPill');
         pill.classList.remove('bad');
@@ -923,10 +965,14 @@
           emailInput.focus();
           return;
         }
+        if (serverCfg.turnstileEnabled && !turnstileToken) {
+          showMsg('请先完成安全验证。');
+          return;
+        }
         showMsg('');
         sendBtn.disabled = true;
         sendBtn.querySelector('span').textContent = '发送中…';
-        apiFetch('/api/v1/email-code', { method: 'POST', body: { email: email } }).then(function (data) {
+        apiFetch('/api/v1/email-code', { method: 'POST', body: { email: email, turnstileToken: turnstileToken } }).then(function (data) {
           showMsg('验证码已发送至 ' + email + '，请查收邮件（含垃圾邮件箱）。', true);
           startCooldown(data.cooldownSeconds || serverCfg.codeCooldownSec || 60);
           otpBoxes[0].focus();
@@ -934,6 +980,9 @@
           sendBtn.disabled = false;
           sendBtn.querySelector('span').textContent = '重新获取';
           showMsg(err.message);
+        }).finally(function () {
+          turnstileToken = '';
+          if (window.turnstile && turnstileWidgetId !== null) window.turnstile.reset(turnstileWidgetId);
         });
       });
 
