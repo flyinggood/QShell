@@ -1,6 +1,6 @@
 # Qshell 使用手册
 
-> **适用版本：v1.5.96** · 更新日期：2026-12-27 · 适用平台：Windows 10 / 11 · macOS 12+（通用版）
+> **适用版本：v1.5.97** · 更新日期：2026-12-28 · 适用平台：Windows 10 / 11 · macOS 12+（通用版）
 
 Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH、Telnet、RLogin、串口、本地 Shell（含 WSL）、AWS SSM、SFTP / QFTP 文件传输、端口转发、ZMODEM 传输、多标签分屏与广播输入放进一个轻量的原生窗口里。本手册按「装好就能用」的顺序编写，既适合第一次接触 Qshell 的用户，也适合作为日常查阅的速查文档。
 
@@ -10,14 +10,14 @@ Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH
 
 | 项目 | 要求 |
 |---|---|
-| 操作系统 | Windows 10 / 11（64 位）；macOS 12+（Apple Silicon / Intel 通用版，v1.5.96 同步发布） |
+| 操作系统 | Windows 10 / 11（64 位）；macOS 12+（Apple Silicon / Intel 通用版，v1.5.97 同步发布） |
 | 运行环境 | 系统自带 WebView2 Runtime（Windows 11 默认内置；Windows 10 如缺失请安装 Microsoft Edge WebView2 Runtime） |
 | 安装权限 | 默认按当前用户安装到 `%LOCALAPPDATA%\Programs\QShell`，**无需管理员权限** |
 | 数据目录 | `%APPDATA%\QShell`（保存会话、设置、密钥索引与日志） |
 
 ### 1.2 安装
 
-1. 打开[下载页面](index.html#download)或 GitHub Releases，下载 `QShell-Setup-v1.5.96.exe`；macOS 下载 `QShell-v1.5.96-macos-universal.zip`。
+1. 打开[下载页面](index.html#download)或 GitHub Releases，下载 `QShell-Setup-v1.5.97.exe`；macOS 下载 `QShell-v1.5.97-macos-universal.zip`。
 2. 双击运行安装程序，按向导确认安装位置与选项：
    - 是否创建桌面快捷方式与开始菜单快捷方式（快捷方式显示为 **Qshell**，文件名为 `Qshell.lnk`）；
    - 可附加安装 Android / 串口校准工具 `serialcal.exe`、AWS SSM 依赖检测等。
@@ -26,7 +26,7 @@ Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH
 
 也可以直接下载便携版 `QShell.exe` 双击运行，免安装。首次运行会自动创建数据目录。
 
-macOS 通用版 `QShell-v1.5.96-macos-universal.zip`（Apple Silicon + Intel）已在 v1.5.96 同步发布，解压后运行 `QShell.app`。应用采用临时签名，未经 Apple 公证。后续版本仍按需发布，加 QQ 群 `747478069` 联系作者。
+macOS 通用版 `QShell-v1.5.97-macos-universal.zip`（Apple Silicon + Intel）已在 v1.5.97 同步发布，解压后运行 `QShell.app`。应用采用临时签名，未经 Apple 公证。后续版本仍按需发布，加 QQ 群 `747478069` 联系作者。
 
 ### 1.3 第一次打开
 
@@ -150,7 +150,7 @@ SSH 是 Qshell 的核心协议，支持：
 
 ### 4.6 断线自动重连
 
-会话属性 → 常规勾选「断线后自动重连」，或在 设置 → 终端 开启全局默认。意外断开后按 1 / 2 / 4 / 8 / 16 秒间隔最多自动重试 5 次；连接恢复后计数清零。手动断开或关闭标签会立即停止重连。
+会话属性 → 常规勾选「断线后自动重连」，或在 设置 → 终端 开启全局默认。意外断开后按 1 / 2 / 4 / 8 / 16 秒间隔最多自动重试 5 次；连接恢复后计数清零。手动断开或关闭标签会立即停止重连。重连成功后，旧连接上的宏、脚本与未发完的粘贴会自动停止，键盘输入与粘贴按连接顺序发送；取消自动重连后可立即手动重连。
 
 ## 5. 终端使用与效率技巧
 
@@ -184,10 +184,10 @@ SSH 是 Qshell 的核心协议，支持：
 
 ### 5.3 查找、字体缩放与全屏
 
-- 按 `Ctrl+F` 打开终端查找栏，可切换区分大小写、全词匹配、正则表达式；非法正则会在查找栏内提示。
+- 按 `Ctrl+F` 打开终端查找栏，可切换区分大小写、全词匹配、正则表达式；非法正则会在查找栏内提示。超过 4096 行时自动分批查找，中文输入法组词期间暂停搜索、回车立即执行；后台标签暂停关键词高亮，切回后自动恢复。
 - `Ctrl+=` / `Ctrl+-` 缩放终端字体，`Ctrl+0` 恢复默认；也可以按住 `Ctrl`（macOS 为 `Cmd`）滚动鼠标滚轮缩放，普通滚轮仍滚动终端回滚缓冲区。
 - `F11` 进入终端全屏（专注模式），隐藏界面外壳并铺满屏幕；右上角按钮或 `F11` 退出。
-- 右键菜单「导出终端内容」可将当前滚动缓冲与屏幕内容导出为纯文本文件。
+- 右键菜单「导出终端内容」可将当前滚动缓冲与屏幕内容导出为纯文本文件；持续刷屏时按点击时的内容导出，不会混入后续输出。重置或清屏后，旧输出不再重新出现。
 
 ### 5.4 锁定终端
 
@@ -197,6 +197,7 @@ SSH 是 Qshell 的核心协议，支持：
 
 - 状态栏或终端右键菜单可开始 / 停止日志，输出为去除 ANSI 控制符的 UTF-8 纯文本，可选时间戳。
 - 会话属性 → 日志可设置日志目录、是否自动开始、按日期拆分或按文件大小拆分并自动轮转。
+- 同名会话分别记录日志文件；超长单行按设置分卷，写入失败时停止记录并在界面提醒。
 
 ### 5.6 快速命令栏与撰写栏
 
@@ -436,7 +437,7 @@ Qshell 已放开算法兼容（含国密 SM2 / SM3 / SM4、1024 位 DH-GEX、CBC
 锁定终端仅遮挡当前窗口并保持连接，不保存可恢复的明文密码；如忘记解锁密码，可关闭 Qshell 进程后重新启动（会话不会丢失，已保存凭据仍由系统 DPAPI 保护）。
 
 ### Q12：macOS 版从哪里获取？
-v1.5.96 已同步发布 macOS 通用版 `QShell-v1.5.96-macos-universal.zip`（Apple Silicon + Intel），可从 GitHub Releases 或 [Gitee 国内镜像](https://gitee.com/liwq12/qshell/releases/tag/v1.5.96) 下载；后续版本 macOS 版仍按需发布，加 QQ 群 747478069 联系作者。
+v1.5.97 已同步发布 macOS 通用版 `QShell-v1.5.97-macos-universal.zip`（Apple Silicon + Intel），可从 GitHub Releases 或 [Gitee 国内镜像](https://gitee.com/liwq12/qshell/releases/tag/v1.5.97) 下载；后续版本 macOS 版仍按需发布，加 QQ 群 747478069 联系作者。
 
 ## 14. 免费版、Pro 授权与获取支持
 
@@ -458,9 +459,9 @@ v1.5.96 已同步发布 macOS 通用版 `QShell-v1.5.96-macos-universal.zip`（A
 - **QQ 交流群：747478069**（扫码或搜索群号加入；使用问题、版本更新、功能建议与 Pro 授权欢迎进群交流）。
 - **微信群：Qshell交流群**（扫描[官方微信群入群页](wechat.html)加入；二维码有效期至 12 月 29 日，过期请加 QQ 群联系作者更新）。
 - **GitHub Releases**：获取最新安装包、SHA-256 校验值与更新日志。
-- **Gitee 国内镜像**：`https://gitee.com/liwq12/qshell/releases`（已同步发布 v1.5.96 Windows 与 macOS 安装包）。
+- **Gitee 国内镜像**：`https://gitee.com/liwq12/qshell/releases`（已同步发布 v1.5.97 Windows 与 macOS 安装包）。
 - 反馈问题时建议附上：Qshell 版本号（关于 → 软件介绍，或标题栏版本徽标）、Windows 版本、协议与目标设备类型、完整错误提示或相关日志片段（请勿发送密码、私钥或未脱敏的敏感信息）。
 
 ## 15. 版本与更新
 
-本手册对应 **Qshell v1.5.96**。Windows 终端背景新增「系统桌面」透出模式；背景透明度与图片透明度分层控制、向右越透明，文字始终清晰；Windows 与 macOS 同步发布至 GitHub 与 Gitee。
+本手册对应 **Qshell v1.5.97**。断线重连后旧宏、脚本与未发完的粘贴自动停止，输入按连接顺序发送；同名会话独立记录日志，超长单行可自动分卷；持续刷屏也能按点击位置导出内容，长回滚区分批搜索并在中文输入法组词期间暂停；后台标签暂停关键词高亮。Windows 与 macOS 同步发布至 GitHub 与 Gitee。
