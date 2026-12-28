@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>主题社区 · Qshell</title>
-  <meta name="description" content="预览、下载和分享 Qshell 界面与终端主题。使用模板编写配色，在浏览器中校验并发布。">
+  <meta name="description" content="预览、下载和分享 Qshell 界面与终端主题。使用模板编写配色，在浏览器中校验并提交审核。">
   <meta name="theme-api" content="https://qshell.lweiqiang.xyz/api/v1/themes">
   <link rel="icon" href="assets/site/favicon.ico">
   <link rel="stylesheet" href="assets/site/site.css">
   <link rel="stylesheet" href="assets/site/themes.css?v=1.5.94">
   <script defer src="assets/site/site.js"></script>
-  <script type="module" src="assets/site/themes.js?v=1.5.94"></script>
+  <script type="module" src="assets/site/themes.js?v=1.5.98"></script>
 </head>
 <body>
   <header class="site-header">
@@ -113,7 +113,7 @@
   <dialog id="composer" class="sheet" aria-labelledby="composer-title">
     <form method="dialog"><button class="icon-btn" aria-label="关闭">×</button></form>
     <h2 id="composer-title">创作与上传</h2>
-    <p>选择文件，或直接修改下方模板。发布前，编辑和预览都在本机完成。</p>
+    <p>选择文件，或直接修改下方模板。提交前，编辑和预览都在本机完成；通过管理员审核后才会公开。</p>
     <div class="tools">
       <button type="button" class="btn sm" id="choose-file">选择主题文件</button>
       <input id="theme-file" type="file" accept=".qs-theme,.json" hidden>
@@ -134,7 +134,7 @@
       <p id="publish-availability" role="status">正在检查投稿服务，可先编辑并保存到本机。</p>
       <div class="tools">
         <button type="button" class="btn" id="save-local" disabled>保存到本机</button>
-        <button type="button" class="btn primary" id="publish" disabled>发布到社区</button>
+        <button type="button" class="btn primary" id="publish" disabled>提交审核</button>
       </div>
     </div>
     <p role="status" id="publish-status"></p>
@@ -173,7 +173,7 @@
     </dl>
     <h3>4　验证并试用</h3>
     <p>Qshell 要求 <code>ui.bgApp</code> 与 <code>ui.text</code> 对比度至少为 3.0，<code>term.bg</code> 与 <code>term.fg</code> 至少为 4.5。JSON Schema 只检查结构，请在上传页确认实际对比度和预览。</p>
-    <p>先保存到本机，在「设置 → 外观 → 导入主题包」试用。检查输入框、选区和终端高亮后再发布。官网不覆盖同 ID 作品，发布新版请换 ID。相同 ID 导入本机会替换已导入的配色。</p>
+    <p>先保存到本机，在「设置 → 外观 → 导入主题包」试用。检查输入框、选区和终端高亮后再提交审核。官网不覆盖同 ID 作品，提交新版请换 ID。相同 ID 导入本机会替换已导入的配色。</p>
   </dialog>
 </body>
 </html>

@@ -1,8 +1,13 @@
 import {classics, official, validate} from './theme-format.js';
-import {setupComposer} from './theme-composer.js';
+import {setupComposer} from './theme-composer.js?v=1.5.98';
 
 async function init() {
   const api = document.querySelector('meta[name=theme-api]').content;
+  const cacheBust = url => {
+    const u = new URL(url, location.href);
+    u.searchParams.set('_', Date.now().toString(36));
+    return u.href;
+  };
   const ansi = ['black','red','green','yellow','blue','magenta','cyan','white'];
   const gallery = document.querySelector('#gallery');
   const dialog = document.querySelector('#detail');
@@ -93,7 +98,7 @@ async function init() {
     if (published) {
       const message = document.createElement('p');
       message.className = 'published';
-      message.textContent = '已发布到社区。现在可以复制链接或下载主题包。';
+      message.textContent = '已通过审核并公开。现在可以复制链接或下载主题包。';
       detail.querySelector('.info').prepend(message);
     }
     document.querySelector('#selected').replaceChildren(detail);
@@ -147,7 +152,7 @@ async function init() {
     loading = true;
     communityStatus.replaceChildren();
     try {
-      const res = await fetch(api, {signal: AbortSignal.timeout(10000)});
+      const res = await fetch(cacheBust(api), {cache: 'no-store', signal: AbortSignal.timeout(10000)});
       if (!res.ok) throw Error('社区不可用');
       const {themes} = await res.json();
       if (!Array.isArray(themes)) throw Error('无法读取用户作品');
@@ -179,7 +184,11 @@ async function init() {
   }
   const setOnline = setupComposer({
     api, schema, preview: t => card(t, true),
-    onPublished(data) {
+    onPublished(data, pending) {
+      if (pending) {
+        communityStatus.textContent = '已提交审核，管理员通过后公开。';
+        return;
+      }
       const theme = communityTheme(data);
       const reload = Boolean(communityStatus.textContent);
       submissions = [theme, ...submissions.filter(t => t.id !== theme.id)];

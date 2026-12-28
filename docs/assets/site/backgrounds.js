@@ -1,5 +1,10 @@
 const $ = sel => document.querySelector(sel);
 const api = $('meta[name="background-api"]').content;
+const cacheBust = url => {
+  const u = new URL(url, location.href);
+  u.searchParams.set('_', Date.now().toString(36));
+  return u.href;
+};
 const upload = $('#upload'), detail = $('#detail'), form = $('#submission');
 const official = 'backgrounds/';
 let items = [], mode = 'all', limit = 12, ready = false, submitting = false;
@@ -84,7 +89,7 @@ async function read(url, source) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 10000);
   try {
-    const response = await fetch(url, { cache: 'no-store', signal: controller.signal });
+    const response = await fetch(source === 'user' ? cacheBust(url) : url, { cache: 'no-store', signal: controller.signal });
     if (!response.ok) throw Error('HTTP ' + response.status);
     const data = await response.json();
     if (data.schemaVersion !== 1 || !Array.isArray(data.images)) throw Error('无效的图库数据');
@@ -180,6 +185,18 @@ form.onsubmit = async e => {
     const res = await fetch(api, { method:'POST', body:data, signal:controller.signal, redirect:'error' });
     const result = await res.json().catch(() => ({}));
     if (!res.ok) throw Error(result.error || (res.status === 413 ? '图片超过服务器上传限制' : '投稿失败，请稍后重试'));
+    const pending = res.status === 202;
+    if (pending) {
+      form.reset();
+      form.elements.mode.onchange();
+      URL.revokeObjectURL(previewURL);
+      chosenFile = null;
+      $('#upload .terminal-view').hidden = true;
+      $('#publish-status').textContent = '';
+      $('#status').textContent = '已提交审核，管理员通过后公开。';
+      upload.close();
+      return;
+    }
     const item = readEntry(result, 'user');
     items.unshift(item);
     $('#search').value = '';
@@ -190,11 +207,11 @@ form.onsubmit = async e => {
     chosenFile = null;
     $('#upload .terminal-view').hidden = true;
     $('#publish-status').textContent = '';
-    $('#status').textContent = '发布成功。复制分享链接即可邀请其他人查看和下载。';
+    $('#status').textContent = '已通过审核并公开。复制分享链接即可邀请其他人查看和下载。';
     upload.close();
     showDetail(item);
   } catch (e) {
-    $('#publish-status').textContent = e.name === 'AbortError' ? '请求超时，请先刷新图库确认发布结果。' : e.message;
+    $('#publish-status').textContent = e.name === 'AbortError' ? '请求超时，请先刷新图库确认提交结果。' : e.message;
   } finally {
     clearTimeout(timeout);
     submitting = false;

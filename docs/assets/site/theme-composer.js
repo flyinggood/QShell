@@ -81,7 +81,7 @@ export function setupComposer({api, schema, preview, onPublished}) {
     if (!draft || busy || !online) return;
     busy = true;
     choose.disabled = publish.disabled = editor.readOnly = save.disabled = get('open-guide').disabled = true;
-    status.textContent = '正在发布…';
+    status.textContent = '正在提交审核…';
     try {
       const res = await fetch(api, {
         method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(draft),
@@ -89,15 +89,18 @@ export function setupComposer({api, schema, preview, onPublished}) {
       });
       const data = await res.json();
       if (!res.ok) {
-        status.textContent = data.error || '发布失败，请稍后再试。';
+        status.textContent = data.error || '提交失败，请稍后再试。';
         return;
       }
       validate(data, schema);
-      status.textContent = '已发布「' + data.name + '」。发布其他作品请更换 ID。';
+      const pending = res.status === 202;
+      status.textContent = pending
+        ? '已提交审核「' + data.name + '」，管理员通过后公开。'
+        : '已通过审核「' + data.name + '」。提交其他作品请更换 ID。';
       composer.close();
-      onPublished(data);
+      onPublished(data, pending);
     } catch {
-      status.textContent = '未收到发布确认。请先保存到本机，刷新社区查看是否已发布。';
+      status.textContent = '未收到提交确认。请先保存到本机，刷新社区查看是否已进入审核。';
     } finally {
       busy = false;
       choose.disabled = editor.readOnly = get('open-guide').disabled = false;
@@ -132,7 +135,7 @@ export function setupComposer({api, schema, preview, onPublished}) {
   openFromHash();
   return available => {
     online = available;
-    get('publish-availability').textContent = online ? '点击发布后，主题及署名将公开。请使用自己的 ID 和昵称，勿填写个人联系方式。' :
+    get('publish-availability').textContent = online ? '点击提交后进入审核，管理员通过后主题及署名才会公开。请使用自己的 ID 和昵称，勿填写个人联系方式。' :
       '在线投稿暂不可用。可先保存到本机，稍后再试。';
     updateActions();
   };
