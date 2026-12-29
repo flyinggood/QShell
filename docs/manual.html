@@ -18,7 +18,7 @@
 <a aria-label="Qshell 首页" class="brand-link" href="index.html">
 <img alt="" src="assets/site/appicon.png"/>
 <b>Qshell</b>
-<small>v1.5.97</small>
+<small>v1.5.99</small>
 </a>
 <nav aria-label="主导航" class="site-nav" data-site-nav="">
 <a href="index.html#features">功能</a>
@@ -49,7 +49,7 @@
 <h1>Qshell 使用手册</h1>
 <p class="sub">从安装、第一个 SSH 会话，到 QFTP 断点续传、AWS SSM、端口转发与效率技巧，一份手册覆盖日常使用的全部关键操作。</p>
 <div class="manual-meta">
-<span class="pill accent">适用版本 v1.5.97</span>
+<span class="pill accent">适用版本 v1.5.99</span>
 <span class="pill">Windows 10 / 11</span>
 <span class="pill">约 20 分钟阅读</span>
 <button class="pill btn-like" data-print="" type="button">打印 / 另存为 PDF</button>
@@ -108,6 +108,8 @@
 <li><a href="#59">5.9 宏与自动化脚本</a></li>
 <li><a href="#510-zmodem-xmodem-ymodem">5.10 ZMODEM / XMODEM / YMODEM</a></li>
 <li><a href="#511-notes">5.11 笔记便签</a></li>
+<li><a href="#command-palette">5.12 命令面板与发送确认</a></li>
+<li><a href="#ai-assistant">5.13 AI 助手与只读自动排查（预览）</a></li>
 </ul>
 </li>
 <li><a href="#file-transfer">6. 文件传输：SFTP 与 QFTP</a>
@@ -176,7 +178,7 @@
 <article class="manual-article">
 <h1 id="qshell">Qshell 使用手册</h1>
 <blockquote>
-<p><strong>适用版本：v1.5.97</strong> · 更新日期：2026-12-28 · 适用平台：Windows 10 / 11 · macOS 12+（通用版）</p>
+<p><strong>适用版本：v1.5.99</strong> · 更新日期：2026-12-29 · 适用平台：Windows 10 / 11 · macOS 12+（通用版）</p>
 </blockquote>
 <p>Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH、Telnet、RLogin、串口、本地 Shell（含 WSL）、AWS SSM、SFTP / QFTP 文件传输、端口转发、ZMODEM 传输、多标签分屏与广播输入放进一个轻量的原生窗口里。本手册按「装好就能用」的顺序编写，既适合第一次接触 Qshell 的用户，也适合作为日常查阅的速查文档。</p>
 <h2 id="quick-start">1. 快速开始</h2>
@@ -191,7 +193,7 @@
 <tbody>
 <tr>
 <td>操作系统</td>
-<td>Windows 10 / 11（64 位）；macOS 12+（Apple Silicon / Intel 通用版，v1.5.97 同步发布）</td>
+<td>Windows 10 / 11（64 位）；macOS 12+（Apple Silicon / Intel 通用版，v1.5.99 同步发布）</td>
 </tr>
 <tr>
 <td>运行环境</td>
@@ -209,7 +211,7 @@
 </table>
 <h3 id="12">1.2 安装</h3>
 <ol>
-<li>打开<a href="index.html#download">下载页面</a>或 GitHub Releases，下载 <code>QShell-Setup-v1.5.97.exe</code>；macOS 下载 <code>QShell-v1.5.97-macos-universal.zip</code>。</li>
+<li>打开<a href="index.html#download">下载页面</a>或 GitHub Releases，下载 <code>QShell-Setup-v1.5.99.exe</code>；macOS 下载 <code>QShell-v1.5.99-macos-universal.zip</code>。</li>
 <li>双击运行安装程序，按向导确认安装位置与选项：
    - 是否创建桌面快捷方式与开始菜单快捷方式（快捷方式显示为 <strong>Qshell</strong>，文件名为 <code>Qshell.lnk</code>）；
    - 可附加安装 Android / 串口校准工具 <code>serialcal.exe</code>、AWS SSM 依赖检测等。</li>
@@ -217,7 +219,7 @@
 <li>从旧版本升级时直接运行新版安装程序覆盖即可；向导会自动保留已有会话、设置与密钥，并替换旧的 <code>QShell.lnk</code> 快捷方式。</li>
 </ol>
 <p>也可以直接下载便携版 <code>QShell.exe</code> 双击运行，免安装。首次运行会自动创建数据目录。</p>
-<p>macOS 通用版 <code>QShell-v1.5.97-macos-universal.zip</code>（Apple Silicon + Intel）已在 v1.5.97 同步发布，解压后运行 <code>QShell.app</code>。应用采用临时签名，未经 Apple 公证。后续版本仍按需发布，加 QQ 群 <code>747478069</code> 联系作者。</p>
+<p>macOS 通用版 <code>QShell-v1.5.99-macos-universal.zip</code>（Apple Silicon + Intel）已在 v1.5.99 同步发布，解压后运行 <code>QShell.app</code>。应用采用临时签名，未经 Apple 公证。后续版本仍按需发布，加 QQ 群 <code>747478069</code> 联系作者。</p>
 <h3 id="13">1.3 第一次打开</h3>
 <p>第一次启动会显示欢迎页，提供「新建会话」「打开本地 Shell」「快速连接」三个入口；之后启动会直接进入上次的工作状态。你可以：</p>
 <ul>
@@ -431,6 +433,19 @@
 <li>支持关联当前会话、Markdown 预览、复制便签内容与插入当前终端；输入自动保存，重启后保留。</li>
 <li>笔记存放在本机数据目录，不参与会话导出，适合临时记录命令、排障步骤与交接信息。</li>
 </ul>
+<h3 id="command-palette">5.12 命令面板与发送确认</h3>
+<ul>
+<li>打开「工具 → 命令面板」，或按 Ctrl+Shift+U（macOS 为 ⌘⇧U），搜索会话、快速命令、脚本、宏、便签、设置及菜单。可在键位设置中修改快捷键。</li>
+<li>在「设置 → 快速命令」开启模板，可使用 ${host}、${user}、${date} 及自定义参数。在预览中核对每个目标和展开后的多行命令。参数按原文替换，Shell 引号需按目标环境填写。</li>
+<li>在会话属性中标记生产环境，在快速命令设置中追加危险命令关键词。确认覆盖快速命令、撰写栏、粘贴、单次广播和脚本中的完整输入。逐键输入、自动登录和宏内部按键不经过整条命令检查。</li>
+<li>右键 SSH 会话可打开连接诊断。SSH 和 FTP 连接测试可查看各阶段耗时并导出脱敏报告。</li>
+</ul>
+<h3 id="ai-assistant">5.13 AI 助手与只读自动排查（预览）</h3>
+<ul>
+<li>从工具栏打开「AI 助手」。在「模型 API 设置」中添加模型接口或选择离线规则。需要模型参考终端时，可在「附件」中主动选取终端选区或最近 200 行，预览并核对脱敏结果后再发送。</li>
+<li>打开已保存的 Linux SSH 会话，在 AI 助手里选择「自动排查」。核对目标、账号、跳板机和采集命令后批准。每一轮新增的只读检查都需要重新审批。检查在独立 SSH 通道运行，结果显示证据和建议。</li>
+<li>在「任务」中可运行服务器巡检或基线巡检。选择主机、账号与检查项，核对计划后开始。可查看和导出 JSON 报告。AI 给出的命令草稿可放入撰写栏，实际发送前仍需人工确认。</li>
+</ul>
 <h2 id="file-transfer">6. 文件传输：SFTP 与 QFTP</h2>
 <h3 id="61">6.1 打开方式</h3>
 <ul>
@@ -470,6 +485,7 @@
 <li><strong>动态转发（SOCKS5）</strong>：在本机开启 SOCKS5 代理端口，通过 SSH 隧道访问远端网络。</li>
 <li>已保存规则与临时规则合并显示，可启动 / 停止，显示实时流量、连接数与错误信息；可勾选“连接后自动启动”。SSH 断开时自动清理自动启动的隧道。</li>
 <li><strong>底部状态栏「SSH 转发」按钮</strong>：位于当前 SSH 终端状态栏的服务器版本号（如 <code>OpenSSH_9.6</code>）之后，沿用状态栏紧凑按钮样式（「SSH 转发 运行 r/t」或「未配置」），不再占用终端区域；点击在按钮上方展开转发面板，汇总「运行 r/t · 自启动 n」，逐条列出规则类型（本地 / 远程 / 动态）、名称、映射关系与实时状态（运行中 / 未启动 / 启动失败），行内可直接点「启动 / 停止 / 重试」；已保存规则带「自动启动」复选框，在当前终端勾选或取消即保存到会话配置，下次连接自动开启；临时规则标注「临时」，不参与自动启动。面板底部提供「管理规则 / 配置规则」与「隧道面板」入口；非 SSH 窗格不显示，右侧不再重复显示「隧道 x/y」按钮。</li>
+<li>从已保存的 SSH 会话打开「SSH 转发」面板，新建规则时可勾选「保存为永久规则」及「连接后自动启动」。保存后也可在会话属性修改。快速连接等未保存的会话可创建临时规则。</li>
 </ul>
 <h3 id="72">7.2 网络工具箱</h3>
 <p>「工具 → 网络工具箱」提供四类诊断工具：</p>
@@ -728,7 +744,7 @@ QShell.exe --open-session s-xxxxxxxx
 <h3 id="q11">Q11：忘记锁定密码怎么办？</h3>
 <p>锁定终端仅遮挡当前窗口并保持连接，不保存可恢复的明文密码；如忘记解锁密码，可关闭 Qshell 进程后重新启动（会话不会丢失，已保存凭据仍由系统 DPAPI 保护）。</p>
 <h3 id="q12macos">Q12：macOS 版从哪里获取？</h3>
-<p>v1.5.97 已同步发布 macOS 通用版 <code>QShell-v1.5.97-macos-universal.zip</code>（Apple Silicon + Intel），可从 GitHub Releases 或 <a href="https://gitee.com/liwq12/qshell/releases/tag/v1.5.97">Gitee 国内镜像</a>下载；后续版本 macOS 版仍按需发布，加 QQ 群 747478069 联系作者。</p>
+<p>v1.5.99 已同步发布 macOS 通用版 <code>QShell-v1.5.99-macos-universal.zip</code>（Apple Silicon + Intel），可从 GitHub Releases 或 <a href="https://gitee.com/liwq12/qshell/releases/tag/v1.5.99">Gitee 国内镜像</a>下载；后续版本 macOS 版仍按需发布，加 QQ 群 747478069 联系作者。</p>
 <h2 id="pro">14. 免费版、Pro 授权与获取支持</h2>
 <h3 id="141">14.1 版本对比</h3>
 <table>
@@ -774,12 +790,12 @@ QShell.exe --open-session s-xxxxxxxx
 <li><strong>QQ 交流群：747478069</strong>（扫码或搜索群号加入；使用问题、版本更新、功能建议与 Pro 授权欢迎进群交流）。</li>
 <li><strong>微信群：Qshell交流群</strong>（扫描<a href="wechat.html">官方微信群入群页</a>加入；二维码有效期至 12 月 29 日，过期请加 QQ 群联系作者更新）。</li>
 <li><strong>GitHub Releases</strong>：获取最新安装包、SHA-256 校验值与更新日志。</li>
-<li><strong>Gitee 国内镜像</strong>：<code>https://gitee.com/liwq12/qshell/releases</code>（已同步发布 v1.5.97 Windows 与 macOS 安装包）。</li>
+<li><strong>Gitee 国内镜像</strong>：<code>https://gitee.com/liwq12/qshell/releases</code>（已同步发布 v1.5.99 Windows 与 macOS 安装包）。</li>
 <li>
 <li>反馈问题时建议附上：Qshell 版本号（关于 → 软件介绍，或标题栏版本徽标）、Windows 版本、协议与目标设备类型、完整错误提示或相关日志片段（请勿发送密码、私钥或未脱敏的敏感信息）。</li>
 </li>
 </ul>
-<h2 id="changelog">15. 版本与更新</h2><p>本手册对应 <strong>Qshell v1.5.97</strong>。断线重连后旧宏、脚本与未发完的粘贴自动停止，输入按连接顺序发送；同名会话独立记录日志，超长单行可自动分卷；持续刷屏也能按点击位置导出内容，长回滚区分批搜索并在中文输入法组词期间暂停；后台标签暂停关键词高亮。Windows 与 macOS 同步发布至 GitHub 与 Gitee。</p></article>
+<h2 id="changelog">15. 版本与更新</h2><p>本手册对应 <strong>Qshell v1.5.99</strong>。本版新增命令面板、多目标快速命令模板、生产环境发送确认与连接诊断。SSH 隧道可在当前面板保存为永久规则。AI 助手提供巡检和逐轮审批的只读自动排查预览。Windows 与 macOS 同步发布至 GitHub 与 Gitee。</p></article>
 </main>
 </div>
 <footer class="site-footer">
@@ -793,7 +809,7 @@ QShell.exe --open-session s-xxxxxxxx
 <a href="https://gitee.com/liwq12/qshell" rel="noopener" target="_blank">Gitee 镜像</a>
 <a href="index.html#pro">交流群</a>
 </div>
-<div class="footer-copy"><span>© 2026 Qshell · 终端工作台</span><span>本手册对应 Qshell v1.5.97</span></div>
+<div class="footer-copy"><span>© 2026 Qshell · 终端工作台</span><span>本手册对应 Qshell v1.5.99</span></div>
 </div>
 </footer>
 <button aria-label="回到顶部" class="back-top" id="backTop" title="回到顶部" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 19V5m0 0-5 5m5-5 5 5"></path></svg></button>
