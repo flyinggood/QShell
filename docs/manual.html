@@ -18,7 +18,7 @@
 <a aria-label="Qshell 首页" class="brand-link" href="index.html">
 <img alt="" src="assets/site/appicon.png"/>
 <b>Qshell</b>
-<small>v1.5.99</small>
+<small>v1.5.100</small>
 </a>
 <nav aria-label="主导航" class="site-nav" data-site-nav="">
 <a href="index.html#features">功能</a>
@@ -49,7 +49,7 @@
 <h1>Qshell 使用手册</h1>
 <p class="sub">从安装、第一个 SSH 会话，到 QFTP 断点续传、AWS SSM、端口转发与效率技巧，一份手册覆盖日常使用的全部关键操作。</p>
 <div class="manual-meta">
-<span class="pill accent">适用版本 v1.5.99</span>
+<span class="pill accent">适用版本 v1.5.100</span>
 <span class="pill">Windows 10 / 11</span>
 <span class="pill">约 20 分钟阅读</span>
 <button class="pill btn-like" data-print="" type="button">打印 / 另存为 PDF</button>
@@ -178,7 +178,7 @@
 <article class="manual-article">
 <h1 id="qshell">Qshell 使用手册</h1>
 <blockquote>
-<p><strong>适用版本：v1.5.99</strong> · 更新日期：2026-12-29 · 适用平台：Windows 10 / 11 · macOS 12+（通用版）</p>
+<p><strong>适用版本：v1.5.100</strong> · 更新日期：2026-12-31 · 适用平台：Windows 10 / 11 · macOS 12+（通用版）</p>
 </blockquote>
 <p>Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH、Telnet、RLogin、串口、本地 Shell（含 WSL）、AWS SSM、SFTP / QFTP 文件传输、端口转发、ZMODEM 传输、多标签分屏与广播输入放进一个轻量的原生窗口里。本手册按「装好就能用」的顺序编写，既适合第一次接触 Qshell 的用户，也适合作为日常查阅的速查文档。</p>
 <h2 id="quick-start">1. 快速开始</h2>
@@ -193,7 +193,7 @@
 <tbody>
 <tr>
 <td>操作系统</td>
-<td>Windows 10 / 11（64 位）；macOS 12+（Apple Silicon / Intel 通用版，v1.5.99 同步发布）</td>
+<td>Windows 10 / 11（64 位）；macOS 12+（Apple Silicon / Intel 通用版，v1.5.100 同步发布）</td>
 </tr>
 <tr>
 <td>运行环境</td>
@@ -211,7 +211,7 @@
 </table>
 <h3 id="12">1.2 安装</h3>
 <ol>
-<li>打开<a href="index.html#download">下载页面</a>或 GitHub Releases，下载 <code>QShell-Setup-v1.5.99.exe</code>；macOS 下载 <code>QShell-v1.5.99-macos-universal.zip</code>。</li>
+<li>打开<a href="index.html#download">下载页面</a>或 GitHub Releases，下载 <code>QShell-Setup-v1.5.100.exe</code>；macOS 下载 <code>QShell-v1.5.100-macos-universal.zip</code>。</li>
 <li>双击运行安装程序，按向导确认安装位置与选项：
    - 是否创建桌面快捷方式与开始菜单快捷方式（快捷方式显示为 <strong>Qshell</strong>，文件名为 <code>Qshell.lnk</code>）；
    - 可附加安装 Android / 串口校准工具 <code>serialcal.exe</code>、AWS SSM 依赖检测等。</li>
@@ -219,7 +219,7 @@
 <li>从旧版本升级时直接运行新版安装程序覆盖即可；向导会自动保留已有会话、设置与密钥，并替换旧的 <code>QShell.lnk</code> 快捷方式。</li>
 </ol>
 <p>也可以直接下载便携版 <code>QShell.exe</code> 双击运行，免安装。首次运行会自动创建数据目录。</p>
-<p>macOS 通用版 <code>QShell-v1.5.99-macos-universal.zip</code>（Apple Silicon + Intel）已在 v1.5.99 同步发布，解压后运行 <code>QShell.app</code>。应用采用临时签名，未经 Apple 公证。后续版本仍按需发布，加 QQ 群 <code>747478069</code> 联系作者。</p>
+<p>macOS 通用版 <code>QShell-v1.5.100-macos-universal.zip</code>（Apple Silicon + Intel）已在 v1.5.100 发布，解压后运行 <code>QShell.app</code>。应用采用临时签名，未经 Apple 公证。后续版本仍按需发布，加 QQ 群 <code>747478069</code> 联系作者。</p>
 <h3 id="13">1.3 第一次打开</h3>
 <p>第一次启动会显示欢迎页，提供「新建会话」「打开本地 Shell」「快速连接」三个入口；之后启动会直接进入上次的工作状态。你可以：</p>
 <ul>
@@ -444,6 +444,9 @@
 <ul>
 <li>从工具栏打开「AI 助手」。在「模型 API 设置」中添加模型接口或选择离线规则。需要模型参考终端时，可在「附件」中主动选取终端选区或最近 200 行，预览并核对脱敏结果后再发送。</li>
 <li>打开已保存的 Linux SSH 会话，在 AI 助手里选择「自动排查」。核对目标、账号、跳板机和采集命令后批准。每一轮新增的只读检查都需要重新审批。检查在独立 SSH 通道运行，结果显示证据和建议。</li>
+<li>也可以直接输入「帮我看看这台服务器最近为什么访问很慢，先排查，不要修改任何配置。」首轮检查负载、连续性能采样和服务清单，后续可批准磁盘、近期日志和本机 HTTP 等检查。每轮最多三项，最多五轮。短时采样无法还原整个故障时段。</li>
+<li>明确要求只读时，任务限制跨窗口和重启保留，拒绝计划也不会解除。受限目标的助手变更、回滚及自定义巡检会被拦截。存在只读任务时，助手本机配置写入也会暂停。需要变更时，在「任务 → 只读授权」解除对应限制，随后单独审批操作。手动终端操作不受此限制。</li>
+<li>在线排查可主动选择同主机历史和本机知识，核对实际发送片段。查看「证据与交接」核对原因依据、缺口和修复建议。变更后对照原始指标，并用原业务请求验证结果。服务状态和本机 HTTP 不代表外部业务已恢复。可在排查时间线记录业务结果，核对交接稿后保存到本机知识库。</li>
 <li>在「任务」中可运行服务器巡检或基线巡检。选择主机、账号与检查项，核对计划后开始。可查看和导出 JSON 报告。AI 给出的命令草稿可放入撰写栏，实际发送前仍需人工确认。</li>
 </ul>
 <h2 id="file-transfer">6. 文件传输：SFTP 与 QFTP</h2>
@@ -744,7 +747,7 @@ QShell.exe --open-session s-xxxxxxxx
 <h3 id="q11">Q11：忘记锁定密码怎么办？</h3>
 <p>锁定终端仅遮挡当前窗口并保持连接，不保存可恢复的明文密码；如忘记解锁密码，可关闭 Qshell 进程后重新启动（会话不会丢失，已保存凭据仍由系统 DPAPI 保护）。</p>
 <h3 id="q12macos">Q12：macOS 版从哪里获取？</h3>
-<p>v1.5.99 已同步发布 macOS 通用版 <code>QShell-v1.5.99-macos-universal.zip</code>（Apple Silicon + Intel），可从 GitHub Releases 或 <a href="https://gitee.com/liwq12/qshell/releases/tag/v1.5.99">Gitee 国内镜像</a>下载；后续版本 macOS 版仍按需发布，加 QQ 群 747478069 联系作者。</p>
+<p>v1.5.100 已同步发布 macOS 通用版 <code>QShell-v1.5.100-macos-universal.zip</code>（Apple Silicon + Intel），可从 GitHub Releases 下载，或访问历史版本的 <a href="https://gitee.com/liwq12/qshell/releases/tag/v1.5.100">Gitee 国内镜像</a>下载；后续版本 macOS 版仍按需发布，加 QQ 群 747478069 联系作者。</p>
 <h2 id="pro">14. 免费版、Pro 授权与获取支持</h2>
 <h3 id="141">14.1 版本对比</h3>
 <table>
@@ -790,12 +793,12 @@ QShell.exe --open-session s-xxxxxxxx
 <li><strong>QQ 交流群：747478069</strong>（扫码或搜索群号加入；使用问题、版本更新、功能建议与 Pro 授权欢迎进群交流）。</li>
 <li><strong>微信群：Qshell交流群</strong>（扫描<a href="wechat.html">官方微信群入群页</a>加入；二维码有效期至 12 月 29 日，过期请加 QQ 群联系作者更新）。</li>
 <li><strong>GitHub Releases</strong>：获取最新安装包、SHA-256 校验值与更新日志。</li>
-<li><strong>Gitee 国内镜像</strong>：<code>https://gitee.com/liwq12/qshell/releases</code>（已同步发布 v1.5.99 Windows 与 macOS 安装包）。</li>
+<li><strong>Gitee 国内镜像</strong>：<code>https://gitee.com/liwq12/qshell/releases</code>（v1.5.100 待同步）。</li>
 <li>
 <li>反馈问题时建议附上：Qshell 版本号（关于 → 软件介绍，或标题栏版本徽标）、Windows 版本、协议与目标设备类型、完整错误提示或相关日志片段（请勿发送密码、私钥或未脱敏的敏感信息）。</li>
 </li>
 </ul>
-<h2 id="changelog">15. 版本与更新</h2><p>本手册对应 <strong>Qshell v1.5.99</strong>。本版新增命令面板、多目标快速命令模板、生产环境发送确认与连接诊断。SSH 隧道可在当前面板保存为永久规则。AI 助手提供巡检和逐轮审批的只读自动排查预览。Windows 与 macOS 同步发布至 GitHub 与 Gitee。</p></article>
+<h2 id="changelog">15. 版本与更新</h2><p>本手册对应 <strong>Qshell v1.5.100</strong>。本版新增命令面板、多目标快速命令模板、生产环境发送确认与连接诊断。SSH 隧道可在当前面板保存为永久规则。AI 助手提供巡检和逐轮审批的只读自动排查预览。Windows 与 macOS 已发布至 GitHub，Gitee 镜像待同步。</p></article>
 </main>
 </div>
 <footer class="site-footer">
@@ -809,7 +812,7 @@ QShell.exe --open-session s-xxxxxxxx
 <a href="https://gitee.com/liwq12/qshell" rel="noopener" target="_blank">Gitee 镜像</a>
 <a href="index.html#pro">交流群</a>
 </div>
-<div class="footer-copy"><span>© 2026 Qshell · 终端工作台</span><span>本手册对应 Qshell v1.5.99</span></div>
+<div class="footer-copy"><span>© 2026 Qshell · 终端工作台</span><span>本手册对应 Qshell v1.5.100</span></div>
 </div>
 </footer>
 <button aria-label="回到顶部" class="back-top" id="backTop" title="回到顶部" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 19V5m0 0-5 5m5-5 5 5"></path></svg></button>
