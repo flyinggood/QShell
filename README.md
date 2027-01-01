@@ -10,7 +10,7 @@ Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端�
 
 ## 下载
 
-前往 **[Releases](../../releases/latest)** 下载最新版本（当前 v1.5.105，Windows）：
+前往 **[Releases](../../releases/latest)** 下载最新版本（当前 v1.5.105，Windows + macOS）：
 
 | 文件 | 说明 |
 |---|---|
@@ -18,10 +18,12 @@ Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端�
 | `QShell.exe` | Windows 便携版，下载即用 |
 | `serialcal.exe` | 串口帧格式 / 波特率校准工具（Windows，配合 RS232 / 串口设备使用） |
 | `SHA256SUMS.txt` | 以上 Windows 文件的 SHA-256 校验值 |
+| `QShell-v1.5.105-macos-universal.zip` | macOS Apple Silicon + Intel 通用版 |
+| `QShell-v1.5.105-macos-universal.zip.sha256` | macOS 通用版 SHA-256 校验值 |
 
 - Windows 10 / 11，需要系统自带的 WebView2 运行时。
-- 从 [Gitee 国内镜像](https://gitee.com/liwq12/qshell/releases) 下载时，请核对版本号和 SHA-256 校验文件。
-- 本版仅发布 Windows；macOS 通用版按需发布，加 QQ 群 **747478069** 联系作者。
+- macOS 12 及以上版本支持 Apple Silicon 和 Intel。解压后将 `QShell.app` 拖入「应用程序」。应用采用临时签名，未经 Apple 公证。
+- [Gitee 国内镜像](https://gitee.com/liwq12/qshell/releases/tag/v1.5.105)提供同版本的安装包和 SHA-256 校验文件。
 - 安装 v1.5.0 及以上版本后，可在「关于 → 软件介绍」中检查并一键升级到新版本；从 v1.5.63 起，GitHub 不可达时会尝试 Gitee 国内镜像（镜像仅包含已同步版本，未完成同版本校验时不会降级覆盖）。
 
 ## 功能一览
@@ -128,7 +130,7 @@ Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端�
 
 ### v1.5.105
 
-本版 同步 Windows 与 macOS 发布版本元数据，统一安装包、更新日志和在线更新识别；完善本次发布的构建产物与校验文件，保持 GitHub 与 Gitee 下载内容一致。
+本次维护更新统一了 Windows 和 macOS 安装包、更新日志与在线更新显示的版本号。GitHub 和 Gitee 提供相同的安装包和 SHA-256 校验文件。
 
 [浏览终端背景社区](https://flyinggood.github.io/QShell/backgrounds.html) · [查看使用手册](https://flyinggood.github.io/QShell/manual.html)
 

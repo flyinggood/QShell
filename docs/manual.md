@@ -1,6 +1,6 @@
 # Qshell 使用手册
 
-> **适用版本：v1.5.103** · 更新日期：2027-01-01 · 适用平台：Windows 10 / 11（macOS 按需发布）
+> **适用版本：v1.5.105** · 更新日期：2027-01-01 · 适用平台：Windows 10 / 11 与 macOS 12+ 通用版
 
 Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH、Telnet、RLogin、串口、本地 Shell（含 WSL）、AWS SSM、SFTP / QFTP 文件传输、端口转发、ZMODEM 传输、多标签分屏与广播输入放进一个轻量的原生窗口里。本手册按「装好就能用」的顺序编写，既适合第一次接触 Qshell 的用户，也适合作为日常查阅的速查文档。
 
@@ -10,21 +10,25 @@ Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH
 
 | 项目 | 要求 |
 |---|---|
-| 操作系统 | Windows 10 / 11（64 位）；macOS 12+ 通用版按需发布 |
-| 运行环境 | 系统自带 WebView2 Runtime（Windows 11 默认内置；Windows 10 如缺失请安装 Microsoft Edge WebView2 Runtime） |
-| 安装权限 | 默认按当前用户安装到 `%LOCALAPPDATA%\Programs\Qshell`，**无需管理员权限** |
-| 数据目录 | `%APPDATA%\Qshell`（保存会话、设置、密钥索引与日志） |
+| 操作系统 | Windows 10 / 11（64 位）；macOS 12+ 通用版 |
+| Windows 运行环境 | Windows 11 默认内置 WebView2 Runtime。Windows 10 如缺失，请安装 Microsoft Edge WebView2 Runtime。 |
+| Windows 安装权限 | 默认按当前用户安装到 `%LOCALAPPDATA%\Programs\Qshell`，**无需管理员权限** |
+| Windows 数据目录 | `%APPDATA%\Qshell`（保存会话、设置、密钥索引与日志） |
 
 ### 1.2 安装
 
-1. 打开[官网下载页](index.html#download)或 [GitHub Releases](https://github.com/flyinggood/QShell/releases/tag/v1.5.103)，选择 Windows 安装版。
+从[官网下载页](index.html#download)、[GitHub Releases](https://github.com/flyinggood/QShell/releases/tag/v1.5.105) 或 [Gitee 国内镜像](https://gitee.com/liwq12/qshell/releases/tag/v1.5.105) 下载 v1.5.105。
+
+**Windows 安装版**
+
+1. 下载 `QShell-Setup-v1.5.105.exe`，可用同页的 `SHA256SUMS.txt` 核对文件。
 2. 双击安装程序，按向导确认安装位置，选择是否创建桌面与开始菜单快捷方式。需要串口校准时可附加安装 serialcal.exe。
 3. 点击「开始安装」，完成后可立即启动 Qshell。
 4. 从旧版升级时直接覆盖安装即可，向导会保留会话、设置与密钥，并更新旧快捷方式。
 
-Windows 便携版下载后双击运行，首次运行会自动创建数据目录。
+**Windows 便携版**下载后双击 `QShell.exe`，首次运行会自动创建数据目录。
 
-macOS 通用版按需发布；需要 Apple Silicon / Intel 通用版时，可加 QQ 群 **747478069** 联系作者。通用版解压后将应用拖入「应用程序」文件夹，采用临时签名，未经 Apple 公证。
+**macOS 通用版**支持 Apple Silicon 和 Intel。下载 [QShell-v1.5.105-macos-universal.zip](https://github.com/flyinggood/QShell/releases/download/v1.5.105/QShell-v1.5.105-macos-universal.zip) 和 [SHA-256 校验文件](https://github.com/flyinggood/QShell/releases/download/v1.5.105/QShell-v1.5.105-macos-universal.zip.sha256)。核对后解压，将 `QShell.app` 拖入「应用程序」。应用采用临时签名，未经 Apple 公证。
 
 ### 1.3 第一次打开
 
@@ -459,7 +463,7 @@ Qshell 已放开算法兼容（含国密 SM2 / SM3 / SM4、1024 位 DH-GEX、CBC
 锁定终端仅遮挡当前窗口并保持连接，不保存可恢复的明文密码；如忘记解锁密码，可关闭 Qshell 进程后重新启动（会话不会丢失，已保存凭据仍由系统 DPAPI 保护）。
 
 ### Q12：macOS 版从哪里获取？
-macOS 通用版按需发布。需要 Apple Silicon / Intel 通用版时，加 QQ 群 **747478069** 联系作者；本版官网下载页仅提供 Windows 安装版与便携版。
+在[官网下载页](index.html#download)选择「下载 macOS 通用版」。Apple Silicon 和 Intel 使用同一个压缩包，安装方法见[第 1.2 节](#12)。
 
 ## 14. 免费版、Pro 授权与获取支持
 
@@ -485,6 +489,18 @@ macOS 通用版按需发布。需要 Apple Silicon / Intel 通用版时，加 QQ
 - 反馈问题时请附上 Qshell 版本号、操作系统版本、协议、目标设备类型与已脱敏的错误提示或日志。请勿发送密码或私钥。
 
 ## 15. 版本与更新
+
+### <a id="v15105"></a>v1.5.105 · 版本维护与发布同步
+
+2027-01-01 · Windows 与 macOS · [GitHub Releases](https://github.com/flyinggood/QShell/releases/tag/v1.5.105)
+- 统一 Windows 和 macOS 安装包、更新日志与在线更新显示的版本号。
+- GitHub 和 Gitee 提供相同的安装包和 SHA-256 校验文件。
+
+### <a id="v15104"></a>v1.5.104 · QFTP 多服务器布局与分屏体验
+
+2027-01-01 · Windows 与 macOS · [GitHub Releases](https://github.com/flyinggood/QShell/releases/tag/v1.5.104)
+- QFTP 会话标签移至远程面板顶部。本地目录可用多个标签分别浏览，传输队列按服务器分组。
+- 三窗格自动排列为一个主窗格和两个副窗格，四窗格排成 2×2 网格。选中分隔条后可用方向键微调大小。
 
 ### <a id="v15103"></a>v1.5.103 · 模型切换、内置网络命令与导入分组
 
