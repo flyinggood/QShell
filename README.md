@@ -10,11 +10,11 @@ Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端�
 
 ## 下载
 
-前往 **[Releases](../../releases/latest)** 下载最新版本（当前 v1.5.103，Windows）：
+前往 **[Releases](../../releases/latest)** 下载最新版本（当前 v1.5.104，Windows）：
 
 | 文件 | 说明 |
 |---|---|
-| `QShell-Setup-v1.5.103.exe` | Windows 图形安装程序（按用户安装，无需管理员权限，支持应用内在线更新） |
+| `QShell-Setup-v1.5.104.exe` | Windows 图形安装程序（按用户安装，无需管理员权限，支持应用内在线更新） |
 | `QShell.exe` | Windows 便携版，下载即用 |
 | `serialcal.exe` | 串口帧格式 / 波特率校准工具（Windows，配合 RS232 / 串口设备使用） |
 | `SHA256SUMS.txt` | 以上 Windows 文件的 SHA-256 校验值 |
@@ -125,6 +125,12 @@ Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端�
 感谢每一位提交代码、参与测试和提出建议的同行者，也欢迎更多朋友来 GitHub 参与 Qshell。
 
 ## 更新日志
+
+### v1.5.104
+
+本版 QFTP 会话标签移入远程面板顶部，多服务器传输队列按服务器分组并显示会话徽标，传输开始自动展开队列；本地目录支持多标签独立路径，连接中的新会话也会显示在会话标签条中；分屏三窗格自动整理为主窗格加副窗格布局，四窗格排成 2×2 网格；分屏分隔条支持方向键微调与 Home / End 极限调整，窄窗格保留关闭入口，传输队列高度可拖动调整。
+
+[浏览终端背景社区](https://flyinggood.github.io/QShell/backgrounds.html) · [查看使用手册](https://flyinggood.github.io/QShell/manual.html)
 
 ### v1.5.103
 
