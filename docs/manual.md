@@ -1,6 +1,6 @@
 # Qshell 使用手册
 
-> **适用版本：v1.5.102** · 更新日期：2027-01-01 · 适用平台：Windows 10 / 11 · macOS 12+（通用版）
+> **适用版本：v1.5.103** · 更新日期：2027-01-01 · 适用平台：Windows 10 / 11（macOS 按需发布）
 
 Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH、Telnet、RLogin、串口、本地 Shell（含 WSL）、AWS SSM、SFTP / QFTP 文件传输、端口转发、ZMODEM 传输、多标签分屏与广播输入放进一个轻量的原生窗口里。本手册按「装好就能用」的顺序编写，既适合第一次接触 Qshell 的用户，也适合作为日常查阅的速查文档。
 
@@ -10,21 +10,21 @@ Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH
 
 | 项目 | 要求 |
 |---|---|
-| 操作系统 | Windows 10 / 11（64 位）；macOS 12+（Apple Silicon / Intel 通用版，v1.5.102 同步发布） |
+| 操作系统 | Windows 10 / 11（64 位）；macOS 12+ 通用版按需发布 |
 | 运行环境 | 系统自带 WebView2 Runtime（Windows 11 默认内置；Windows 10 如缺失请安装 Microsoft Edge WebView2 Runtime） |
 | 安装权限 | 默认按当前用户安装到 `%LOCALAPPDATA%\Programs\Qshell`，**无需管理员权限** |
 | 数据目录 | `%APPDATA%\Qshell`（保存会话、设置、密钥索引与日志） |
 
 ### 1.2 安装
 
-1. 打开[官网下载页](index.html#download)或 [GitHub Releases](https://github.com/flyinggood/QShell/releases/tag/v1.5.102)，选择 Windows 安装版。
+1. 打开[官网下载页](index.html#download)或 [GitHub Releases](https://github.com/flyinggood/QShell/releases/tag/v1.5.103)，选择 Windows 安装版。
 2. 双击安装程序，按向导确认安装位置，选择是否创建桌面与开始菜单快捷方式。需要串口校准时可附加安装 serialcal.exe。
 3. 点击「开始安装」，完成后可立即启动 Qshell。
 4. 从旧版升级时直接覆盖安装即可，向导会保留会话、设置与密钥，并更新旧快捷方式。
 
 Windows 便携版下载后双击运行，首次运行会自动创建数据目录。
 
-macOS 12 及以上用户请从[官网下载页](index.html#download)下载通用版，解压后将应用拖入「应用程序」文件夹。支持 Apple Silicon 和 Intel。应用采用临时签名，未经 Apple 公证。
+macOS 通用版按需发布；需要 Apple Silicon / Intel 通用版时，可加 QQ 群 **747478069** 联系作者。通用版解压后将应用拖入「应用程序」文件夹，采用临时签名，未经 Apple 公证。
 
 ### 1.3 第一次打开
 
@@ -136,7 +136,7 @@ SSH 是 Qshell 的核心协议，支持：
 
 ### 4.4 本地 Shell 与 WSL
 
-本地 Shell 使用内置的进程内纯 Go 命令解释器，不依赖 PowerShell / CMD / Git Bash：内置 `ls` / `cd` / `cat` / `grep` / `head` / `tail` / `wc` / `sort` / `uniq` / `curl` / `sha256sum` / `date` 等常用命令，支持管道、重定向、通配符、环境变量与别名。启动时 Qshell 会自动探测本机已安装的 WSL 发行版，并生成对应的「WSL · 发行版」会话（使用 Windows ConPTY）。本地 Shell / WSL 支持被拦截的 `ssh` 快捷命令、多标签与分屏，但不支持二进制协议（ZMODEM / XMODEM / YMODEM）与 SFTP。
+本地 Shell 使用内置的进程内纯 Go 命令解释器，不依赖 PowerShell / CMD / Git Bash：内置 `ls` / `cd` / `cat` / `grep` / `head` / `tail` / `wc` / `sort` / `uniq` / `curl` / `sha256sum` / `date` 等常用命令，并新增无需本机安装的 `telnet`、`nc` TCP 客户端与 `mtr` TCP 连通性采样；支持管道、重定向、通配符、环境变量与别名。启动时 Qshell 会自动探测本机已安装的 WSL 发行版，并生成对应的「WSL · 发行版」会话（使用 Windows ConPTY）。本地 Shell / WSL 支持被拦截的 `ssh` 快捷命令、多标签与分屏，但不支持二进制协议（ZMODEM / XMODEM / YMODEM）与 SFTP。
 
 ### 4.5 登录脚本
 
@@ -459,7 +459,7 @@ Qshell 已放开算法兼容（含国密 SM2 / SM3 / SM4、1024 位 DH-GEX、CBC
 锁定终端仅遮挡当前窗口并保持连接，不保存可恢复的明文密码；如忘记解锁密码，可关闭 Qshell 进程后重新启动（会话不会丢失，已保存凭据仍由系统 DPAPI 保护）。
 
 ### Q12：macOS 版从哪里获取？
-在[官网下载页](index.html#download)选择「下载 macOS 通用版」。v1.5.102 支持 Apple Silicon 与 Intel，同页提供 SHA-256 校验文件。
+macOS 通用版按需发布。需要 Apple Silicon / Intel 通用版时，加 QQ 群 **747478069** 联系作者；本版官网下载页仅提供 Windows 安装版与便携版。
 
 ## 14. 免费版、Pro 授权与获取支持
 
@@ -485,6 +485,15 @@ Qshell 已放开算法兼容（含国密 SM2 / SM3 / SM4、1024 位 DH-GEX、CBC
 - 反馈问题时请附上 Qshell 版本号、操作系统版本、协议、目标设备类型与已脱敏的错误提示或日志。请勿发送密码或私钥。
 
 ## 15. 版本与更新
+
+### <a id="v15103"></a>v1.5.103 · 模型切换、内置网络命令与导入分组
+
+2027-01-01 · Windows 版 · [GitHub Releases](https://github.com/flyinggood/QShell/releases/tag/v1.5.103)
+- AI 助手可在当前模型处切换已保存的模型或本地规则；「设置 → AI 模型」支持新增、修改和删除配置。
+- OpenSSH、PuTTY、CSV、资源包和 Xshell 导入均可指定目标分组；Xshell 支持逐行调整并阻止同组重名。
+- 本地 Shell 内置 `telnet`、`nc` 与 `mtr` TCP 连通性采样，无需本机安装。
+- 会话标签提示精简为会话名，连接或重连时显示简短状态；工具菜单移除网络工具箱。
+- 一键巡检沿用侧栏已选会话，分组计数可快速全选；关于与更新区域更适合窄窗口和深浅主题。
 
 ### <a id="v15102"></a>v1.5.102 · 自然语言排查与一键巡检
 

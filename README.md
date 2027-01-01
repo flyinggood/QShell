@@ -10,21 +10,18 @@ Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端�
 
 ## 下载
 
-前往 **[Releases](../../releases/latest)** 下载最新版本（当前 v1.5.103，Windows + macOS）：
+前往 **[Releases](../../releases/latest)** 下载最新版本（当前 v1.5.103，Windows）：
 
 | 文件 | 说明 |
 |---|---|
 | `QShell-Setup-v1.5.103.exe` | Windows 图形安装程序（按用户安装，无需管理员权限，支持应用内在线更新） |
 | `QShell.exe` | Windows 便携版，下载即用 |
-| `QShell-v1.5.102-macos-universal.zip` | macOS 通用版（Apple Silicon + Intel，解压后运行 `QShell.app`，临时签名，未经 Apple 公证） |
-| `QShell-v1.5.102-macos-universal.zip.sha256` | macOS 通用版 SHA-256 校验值 |
 | `serialcal.exe` | 串口帧格式 / 波特率校准工具（Windows，配合 RS232 / 串口设备使用） |
 | `SHA256SUMS.txt` | 以上 Windows 文件的 SHA-256 校验值 |
 
 - Windows 10 / 11，需要系统自带的 WebView2 运行时。
-- macOS 12 及以上（Apple Silicon / Intel 通用版），本地终端使用系统默认登录 Shell（zsh / bash）。
 - 从 [Gitee 国内镜像](https://gitee.com/liwq12/qshell/releases) 下载时，请核对版本号和 SHA-256 校验文件。
-- 后续版本 macOS 版按需发布，加 QQ 群 **747478069** 联系作者。
+- 本版仅发布 Windows；macOS 通用版按需发布，加 QQ 群 **747478069** 联系作者。
 - 安装 v1.5.0 及以上版本后，可在「关于 → 软件介绍」中检查并一键升级到新版本；从 v1.5.63 起，GitHub 不可达时会尝试 Gitee 国内镜像（镜像仅包含已同步版本，未完成同版本校验时不会降级覆盖）。
 
 ## 功能一览
@@ -36,7 +33,7 @@ Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端�
 ### 会话与终端
 - 协议：SSH、Telnet、RLogin、串口（RS232 / USB 转串口）、本地 Shell（内置纯 Go 命令解释器，含 WSL 入口）、AWS SSM。
 - 会话增量保存：会话文件按本进程实际变更增量写入，避免多窗口旧快照覆盖、删除或恢复其他进程的会话变更。
-- 本地 Shell 与 WSL：Windows 使用进程内纯 Go 命令解释器（内置 `ls` / `cd` / `cat` / `grep` / `curl` / `sha256sum` 等常用命令、管道、重定向、通配符、环境变量与别名，不依赖 PowerShell / CMD / Git Bash，并自动探测 WSL）；macOS 使用原生 PTY 启动系统默认登录 Shell（zsh / bash），支持窗口大小同步、真彩色与完整终端交互。支持 Tab 补全与当前目录解析，外部普通命令（如 git）走管道执行不再清屏。
+- 本地 Shell 与 WSL：Windows 使用进程内纯 Go 命令解释器（内置 `ls` / `cd` / `cat` / `grep` / `curl` / `sha256sum` 等常用命令，以及无需本机安装的 `telnet`、`nc` TCP 客户端与 `mtr` TCP 连通性采样；支持管道、重定向、通配符、环境变量与别名，不依赖 PowerShell / CMD / Git Bash，并自动探测 WSL）；macOS 使用原生 PTY 启动系统默认登录 Shell（zsh / bash），支持窗口大小同步、真彩色与完整终端交互。支持 Tab 补全与当前目录解析，外部普通命令（如 git）走管道执行不再清屏。
 - SSH 算法全面兼容：现代算法优先、老旧算法兜底，支持信创服务器国密套件（`sm2-sm3` 密钥交换、`sm2` 主机密钥 / 用户公钥与 SM2 签名、`sm4-ctr` / `sm4-cbc`、`hmac-sm3`，兼容 OpenSSH / PKCS#8 / SEC1 SM2 私钥）、公钥 + 密码 / 键盘交互组合认证（`AuthenticationMethods publickey,password` / `publickey,keyboard-interactive`）与 1024 位 DH-GEX；同时兼容只支持 `aes*-cbc`、`3des-cbc`、`cast128-cbc`、`blowfish-cbc`、`arcfour`、`hmac-md5`、`hmac-ripemd160`、`diffie-hellman-group1-sha1`、`group14-sha1`、`ssh-rsa`、`ssh-dss` 等老服务器 / 交换机 / 路由器。
 - 多标签页、按住标签向右拖动即左右分屏 / 向下拖动即上下分屏（拖拽时实时预览方向并显示将合并的标签页 / 窗格数量，超限时警示；标签栏内拖拽调整顺序），分屏时把当前打开的所有标签页按标签顺序一起排入布局、保留各自会话（单标签页时克隆当前会话）；分屏后每个窗格顶部自带独立标签栏（状态圆点 + 序号 + 标题 + 关闭 +「＋」新建 + 最大化 / 还原），焦点窗格以强调色高亮；分屏时不再显示全局标签栏，各窗格标签栏直接占据最上方一排（与 Xshell 一致），其他标签页可通过最后一个窗格标签栏的切换按钮在下拉菜单中选择；窗格之间分隔条可拖动调整大小、双击恢复等分，双击窗格标签或点最大化按钮可放大当前窗格；最多 4 窗格分屏、广播输入（可选择全部或指定标签发送一次命令，或开启持续同步输入，新开 / 重连终端不自动加入）、标签重命名 / 颜色标记、顶部分组栏、启动恢复上次标签页；`Ctrl+Shift+O` 按分组快速打开会话，`Ctrl+← / Ctrl+→` 在连接栏左右选择连接（均可自定义）；会话管理器开关固定在顶部工具栏最左侧，打开 / 收起始终同一位置，不占额外宽度、不遮挡终端。
 - SSH 会话选项：新建 / 编辑连接时可设置 QFTP 默认远程目录（支持 `~` 与绝对路径，留空使用用户主目录，目录不可用时自动回退并提示）、心跳间隔与字符编码。
