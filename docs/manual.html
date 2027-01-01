@@ -18,7 +18,7 @@
 <a aria-label="Qshell 首页" class="brand-link" href="index.html">
 <img alt="" src="assets/site/appicon.png"/>
 <b>Qshell</b>
-<small>v1.5.100</small>
+<small>v1.5.102</small>
 </a>
 <nav aria-label="主导航" class="site-nav" data-site-nav="">
 <a href="index.html#features">功能</a>
@@ -49,7 +49,7 @@
 <h1>Qshell 使用手册</h1>
 <p class="sub">从安装、第一个 SSH 会话，到 QFTP 断点续传、AWS SSM、端口转发与效率技巧，一份手册覆盖日常使用的全部关键操作。</p>
 <div class="manual-meta">
-<span class="pill accent">适用版本 v1.5.100</span>
+<span class="pill accent">适用版本 v1.5.102</span>
 <span class="pill">Windows 10 / 11</span>
 <span class="pill">约 20 分钟阅读</span>
 <button class="pill btn-like" data-print="" type="button">打印 / 另存为 PDF</button>
@@ -109,7 +109,8 @@
 <li><a href="#510-zmodem-xmodem-ymodem">5.10 ZMODEM / XMODEM / YMODEM</a></li>
 <li><a href="#511-notes">5.11 笔记便签</a></li>
 <li><a href="#command-palette">5.12 命令面板与发送确认</a></li>
-<li><a href="#ai-assistant">5.13 AI 助手与只读自动排查（预览）</a></li>
+<li><a href="#ai-assistant">5.13 AI 助手与只读排查</a></li>
+<li><a href="#inspection">5.14 一键巡检</a></li>
 </ul>
 </li>
 <li><a href="#file-transfer">6. 文件传输：SFTP 与 QFTP</a>
@@ -178,7 +179,7 @@
 <article class="manual-article">
 <h1 id="qshell">Qshell 使用手册</h1>
 <blockquote>
-<p><strong>适用版本：v1.5.100</strong> · 更新日期：2026-12-31 · 适用平台：Windows 10 / 11 · macOS 12+（通用版）</p>
+<p><strong>适用版本：v1.5.102</strong> · 更新日期：2027-01-01 · 适用平台：Windows 10 / 11 · macOS 12+（通用版）</p>
 </blockquote>
 <p>Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH、Telnet、RLogin、串口、本地 Shell（含 WSL）、AWS SSM、SFTP / QFTP 文件传输、端口转发、ZMODEM 传输、多标签分屏与广播输入放进一个轻量的原生窗口里。本手册按「装好就能用」的顺序编写，既适合第一次接触 Qshell 的用户，也适合作为日常查阅的速查文档。</p>
 <h2 id="quick-start">1. 快速开始</h2>
@@ -193,7 +194,7 @@
 <tbody>
 <tr>
 <td>操作系统</td>
-<td>Windows 10 / 11（64 位）；macOS 12+（Apple Silicon / Intel 通用版，v1.5.100 同步发布）</td>
+<td>Windows 10 / 11（64 位）；macOS 12+（Apple Silicon / Intel 通用版，v1.5.102 同步发布）</td>
 </tr>
 <tr>
 <td>运行环境</td>
@@ -201,25 +202,23 @@
 </tr>
 <tr>
 <td>安装权限</td>
-<td>默认按当前用户安装到 <code>%LOCALAPPDATA%\Programs\QShell</code>，<strong>无需管理员权限</strong></td>
+<td>默认按当前用户安装到 <code>%LOCALAPPDATA%\Programs\Qshell</code>，<strong>无需管理员权限</strong></td>
 </tr>
 <tr>
 <td>数据目录</td>
-<td><code>%APPDATA%\QShell</code>（保存会话、设置、密钥索引与日志）</td>
+<td><code>%APPDATA%\Qshell</code>（保存会话、设置、密钥索引与日志）</td>
 </tr>
 </tbody>
 </table>
 <h3 id="12">1.2 安装</h3>
 <ol>
-<li>打开<a href="index.html#download">下载页面</a>或 GitHub Releases，下载 <code>QShell-Setup-v1.5.100.exe</code>；macOS 下载 <code>QShell-v1.5.100-macos-universal.zip</code>。</li>
-<li>双击运行安装程序，按向导确认安装位置与选项：
-   - 是否创建桌面快捷方式与开始菜单快捷方式（快捷方式显示为 <strong>Qshell</strong>，文件名为 <code>Qshell.lnk</code>）；
-   - 可附加安装 Android / 串口校准工具 <code>serialcal.exe</code>、AWS SSM 依赖检测等。</li>
+<li>打开<a href="index.html#download">官网下载页</a>或 <a href="https://github.com/flyinggood/QShell/releases/tag/v1.5.102">GitHub Releases</a>，选择 Windows 安装版。</li>
+<li>双击安装程序，按向导确认安装位置，选择是否创建桌面与开始菜单快捷方式。需要串口校准时可附加安装 serialcal.exe。</li>
 <li>点击「开始安装」，完成后可立即启动 Qshell。</li>
-<li>从旧版本升级时直接运行新版安装程序覆盖即可；向导会自动保留已有会话、设置与密钥，并替换旧的 <code>QShell.lnk</code> 快捷方式。</li>
+<li>从旧版升级时直接覆盖安装即可，向导会保留会话、设置与密钥，并更新旧快捷方式。</li>
 </ol>
-<p>也可以直接下载便携版 <code>QShell.exe</code> 双击运行，免安装。首次运行会自动创建数据目录。</p>
-<p>macOS 通用版 <code>QShell-v1.5.100-macos-universal.zip</code>（Apple Silicon + Intel）已在 v1.5.100 发布，解压后运行 <code>QShell.app</code>。应用采用临时签名，未经 Apple 公证。后续版本仍按需发布，加 QQ 群 <code>747478069</code> 联系作者。</p>
+<p>Windows 便携版下载后双击运行，首次运行会自动创建数据目录。</p>
+<p>macOS 12 及以上用户请从<a href="index.html#download">官网下载页</a>下载通用版，解压后将应用拖入「应用程序」文件夹。支持 Apple Silicon 和 Intel。应用采用临时签名，未经 Apple 公证。</p>
 <h3 id="13">1.3 第一次打开</h3>
 <p>第一次启动会显示欢迎页，提供「新建会话」「打开本地 Shell」「快速连接」三个入口；之后启动会直接进入上次的工作状态。你可以：</p>
 <ul>
@@ -311,8 +310,9 @@
 <li>顶部分组栏支持重命名、删除分组与在该组新建会话。</li>
 </ul>
 <h3 id="34">3.4 导入、导出与从其他客户端迁移</h3><ul>
-<li><strong>导入 / 导出中心</strong>：点击侧栏底部「导入 / 导出」按钮，或菜单「文件 → 导入 / 导出中心…」。导出时可勾选要导出的资源（会话、快速命令、已知主机、脚本、宏、密钥库公钥、AWS SSM 连接），默认格式 <code>.qsh</code> 为 Qshell 资源包（默认全选，可按勾选资源导出）；<code>.qts</code> 为 Qshell 全资源包，<code>.xts</code> 为全资源包 ZIP（内含 <code>QShell/qshell.json</code> 与 <code>Xshell/*.xsh</code>，并兼容原生 Xshell <code>.xts</code> 导入），这两种格式固定包含全部资源；<code>.xsh</code> 仅导出 SSH / Telnet / RLogin 会话；<code>.xlsx / .csv / .tsv</code> 为表格导出。在 <code>.qsh</code> 与 <code>.xlsx</code> 之间切换会保留已勾选的资源。可勾选导出会话密码、私钥口令与代理密码。导入时选择格式（或自动识别）后，自动识别文件中的资源并预览；支持 <code>.qsh / .qts</code>、<code>.xsh / .xts</code>、<code>.xlsx / .csv / .tsv</code>、<code>.reg</code>、OpenSSH <code>config</code>，<code>.xsh / .xts</code> 会检测是否包含密码并可选择是否导入。</li>
+<li><strong>导入 / 导出中心</strong>：点击侧栏底部「导入 / 导出」按钮，或菜单「文件 → 导入 / 导出中心…」。导出时可勾选要导出的资源（会话、快速命令、已知主机、脚本、宏、密钥库公钥、AWS SSM 连接），默认格式 <code>.qsh</code> 为 Qshell 资源包（默认全选，可按勾选资源导出）；<code>.qts</code> 为 Qshell 全资源包，<code>.xts</code> 为全资源包 ZIP（内含 <code>qshell.json</code> 与 <code>Xshell/*.xsh</code>，并兼容原生 Xshell <code>.xts</code> 导入），这两种格式固定包含全部资源；<code>.xsh</code> 仅导出 SSH / Telnet / RLogin 会话；<code>.xlsx / .csv / .tsv</code> 为表格导出。在 <code>.qsh</code> 与 <code>.xlsx</code> 之间切换会保留已勾选的资源。可勾选导出会话密码、私钥口令与代理密码。导入时选择格式（或自动识别）后，自动识别文件中的资源并预览；支持 <code>.qsh / .qts</code>、<code>.xsh / .xts</code>、<code>.xlsx / .csv / .tsv</code>、<code>.reg</code>、OpenSSH <code>config</code>，<code>.xsh / .xts</code> 会检测是否包含密码并可选择是否导入。</li>
 <li><strong>资源包与 Xshell 会话</strong>：<code>.qsh</code> 可包含任意勾选资源及可选会话密码/口令；<code>.qts</code> 包含全部资源及可选会话密码/口令；<code>.qsh / .qts</code> 可设置导出密码（PBKDF2-SHA256 + AES-256-GCM），未设置密码时勾选导出密码会以明文写入，请妥善保管文件。<code>.xsh</code> 仅导出 SSH / Telnet / RLogin 会话，单个会话保存为 <code>.xsh</code> 文件，多个会话选择一个文件夹后每台服务器生成一个 <code>.xsh</code>（勾选密码时以 Xshell 兼容方式加密写入）。</li>
+<li>导入 Xshell 会话时，在预览中核对名称、目标地址、分组与认证状态。需要调整的内容可在导入前编辑。</li>
 <li><strong>导出资源范围</strong>：会话、快速命令、已知主机、脚本、宏（含步骤内容）、密钥库公钥（仅公钥清单）、AWS SSM 连接配置；未勾选「导出会话密码」时不包含会话密码、私钥口令与代理密码（「导出密码」用于对整个文件加密，不是凭据选择）。</li>
 <li><strong>从 Xshell / PuTTY / OpenSSH 导入</strong>：菜单「文件 → 从 Xshell / PuTTY / OpenSSH 导入…」，不检测软件安装位置，直接选择文件解析：<ul><li>OpenSSH：选择任意 <code>config</code> 文件（支持 Host / HostName / User / Port / IdentityFile / ServerAliveInterval / ForwardAgent，跳过通配符 Host 块）；</li><li>Xshell：选择 <code>.xts</code> 导出包、单个 <code>.xsh</code> 文件，或包含 <code>.xts</code> / <code>.xsh</code> 的会话文件夹（递归解析，最多 500 个会话；支持 UTF-16 / UTF-8 与 GBK 归档文件名）；</li><li>PuTTY：选择从 PuTTY 导出的 <code>.reg</code> 注册表文件（支持 UTF-16 与 UTF-8，解析主机、端口、用户名、公钥路径、Agent 转发）。</li></ul><p>解析后卡片会显示路径、数量与前几条样例，勾选来源即可导入；重复会话自动跳过，解析失败或有问题的文件会在卡片内提示。</p></li>
 </ul><h3 id="35">3.5 启动恢复与多窗口</h3>
@@ -346,7 +346,7 @@
 <li>随安装包提供的 <code>serialcal.exe</code> 可用于串口帧格式 / 波特率校准，详见发布包内的串口校准文档。</li>
 </ul>
 <h3 id="44">4.4 本地 Shell 与 WSL</h3>
-<p>本地 Shell 使用内置的进程内纯 Go 命令解释器，不依赖 PowerShell / CMD / Git Bash：内置 <code>ls</code> / <code>cd</code> / <code>cat</code> / <code>grep</code> / <code>head</code> / <code>tail</code> / <code>wc</code> / <code>sort</code> / <code>uniq</code> / <code>curl</code> / <code>sha256sum</code> / <code>date</code> 等常用命令，支持管道、重定向、通配符、环境变量与别名。启动时 QShell 会自动探测本机已安装的 WSL 发行版，并生成对应的「WSL · 发行版」会话（使用 Windows ConPTY）。本地 Shell / WSL 支持被拦截的 <code>ssh</code> 快捷命令、多标签与分屏，但不支持二进制协议（ZMODEM / XMODEM / YMODEM）与 SFTP。</p>
+<p>本地 Shell 使用内置的进程内纯 Go 命令解释器，不依赖 PowerShell / CMD / Git Bash：内置 <code>ls</code> / <code>cd</code> / <code>cat</code> / <code>grep</code> / <code>head</code> / <code>tail</code> / <code>wc</code> / <code>sort</code> / <code>uniq</code> / <code>curl</code> / <code>sha256sum</code> / <code>date</code> 等常用命令，支持管道、重定向、通配符、环境变量与别名。启动时 Qshell 会自动探测本机已安装的 WSL 发行版，并生成对应的「WSL · 发行版」会话（使用 Windows ConPTY）。本地 Shell / WSL 支持被拦截的 <code>ssh</code> 快捷命令、多标签与分屏，但不支持二进制协议（ZMODEM / XMODEM / YMODEM）与 SFTP。</p>
 <h3 id="45">4.5 登录脚本</h3>
 <p>会话属性中的「登录脚本」提供 Xshell 风格的 Expect / Send 规则列表：</p>
 <ul>
@@ -383,7 +383,7 @@
 <ul>
 <li>复制：<code>Ctrl+Shift+C</code> 或 <code>Ctrl+Insert</code>；粘贴：<code>Ctrl+Shift+V</code> 或 <code>Shift+Insert</code>。</li>
 <li>「选中即复制」默认开启；右键默认打开菜单，可在 设置 → 终端 开启「右键直接粘贴」（按住 <code>Shift</code> 再右键始终打开菜单）。</li>
-<li>粘贴包含换行符的文本时会弹出确认框，预览前几行与总行数，默认焦点在「取消」防止误发；可在设置中关闭该确认。</li>
+<li>粘贴多行文本时，先核对发送目标，再编辑内容并确认。勾选「不再提示」后，可在设置中重新开启「多行粘贴确认」。</li>
 </ul>
 <h3 id="53">5.3 查找、字体缩放与全屏</h3>
 <ul>
@@ -403,7 +403,7 @@
 <h3 id="56">5.6 快速命令栏与撰写栏</h3>
 <ul>
 <li><strong>快速命令栏</strong>：在设置 → 快速命令中配置常用命令芯片，点击即可发送到当前会话（可配置是否追加回车）。</li>
-<li><strong>撰写栏</strong>：<code>Ctrl+Shift+M</code> 或 视图菜单打开终端下方多行编辑区，<code>Ctrl+Enter</code> 发送，<code>Esc</code> 收起；适合粘贴较长的多行命令后再发送。</li>
+<li><strong>撰写栏</strong>可从「视图」菜单或按 Ctrl+Shift+M 打开。选定一个或多个发送目标，核对后按 Ctrl+Enter 发送，按 Esc 收起。</li>
 </ul>
 <h3 id="57">5.7 键映射、回车与退格方式</h3>
 <ul>
@@ -440,21 +440,26 @@
 <li>在会话属性中标记生产环境，在快速命令设置中追加危险命令关键词。确认覆盖快速命令、撰写栏、粘贴、单次广播和脚本中的完整输入。逐键输入、自动登录和宏内部按键不经过整条命令检查。</li>
 <li>右键 SSH 会话可打开连接诊断。SSH 和 FTP 连接测试可查看各阶段耗时并导出脱敏报告。</li>
 </ul>
-<h3 id="ai-assistant">5.13 AI 助手与只读自动排查（预览）</h3>
-<ul>
-<li>从工具栏打开「AI 助手」。在「模型 API 设置」中添加模型接口或选择离线规则。需要模型参考终端时，可在「附件」中主动选取终端选区或最近 200 行，预览并核对脱敏结果后再发送。</li>
-<li>打开已保存的 Linux SSH 会话，在 AI 助手里选择「自动排查」。核对目标、账号、跳板机和采集命令后批准。每一轮新增的只读检查都需要重新审批。检查在独立 SSH 通道运行，结果显示证据和建议。</li>
-<li>也可以直接输入「帮我看看这台服务器最近为什么访问很慢，先排查，不要修改任何配置。」首轮检查负载、连续性能采样和服务清单，后续可批准磁盘、近期日志和本机 HTTP 等检查。每轮最多三项，最多五轮。短时采样无法还原整个故障时段。</li>
-<li>明确要求只读时，任务限制跨窗口和重启保留，拒绝计划也不会解除。受限目标的助手变更、回滚及自定义巡检会被拦截。存在只读任务时，助手本机配置写入也会暂停。需要变更时，在「任务 → 只读授权」解除对应限制，随后单独审批操作。手动终端操作不受此限制。</li>
-<li>在线排查可主动选择同主机历史和本机知识，核对实际发送片段。查看「证据与交接」核对原因依据、缺口和修复建议。变更后对照原始指标，并用原业务请求验证结果。服务状态和本机 HTTP 不代表外部业务已恢复。可在排查时间线记录业务结果，核对交接稿后保存到本机知识库。</li>
-<li>在「任务」中可运行服务器巡检或基线巡检。选择主机、账号与检查项，核对计划后开始。可查看和导出 JSON 报告。AI 给出的命令草稿可放入撰写栏，实际发送前仍需人工确认。</li>
-</ul>
+<h3 id="ai-assistant">5.13 AI 助手与只读排查</h3>
+<ol>
+<li>连接 Linux SSH 终端，打开工具栏中的「AI 助手」。试着输入「哪个进程最占内存」，再改成「哪个进程最占 CPU」。检查计划会随描述变化。输入期间只在本机匹配方向，不读取终端输出、不调用模型、不执行命令。</li>
+<li>按 Enter 发送，Shift + Enter 换行。如果只说「帮我排查」，发送后助手会在本机参考终端选区或本次连接的最近输出。计划更新后需要再次发送。无法判断方向时，请补充现象或报错。</li>
+<li>默认逐轮确认。核对目标、账号和命令后点击「批准本轮」，每轮最多三项。使用「一键授权」时，只有当前连接和对话内已核对的只读检查可以自动执行。重连、停止或新建对话后需要重新授权。</li>
+<li>收起侧栏会保留草稿，切换终端后已批准的任务仍可继续。打开「任务」查看进度，点击指标核对命令、输出和退出码。已发起的模型调用可能在后台继续并产生费用。</li>
+<li>只想收集证据时，可以写「最近访问很慢，先排查，不要修改任何配置」。修复需要单独审批。处理后点击「处理后复查」，对照原来的异常指标，并重试最初失败的业务操作。</li>
+</ol>
+<h3 id="inspection">5.14 一键巡检</h3>
+<ol>
+<li>点击「会话管理器」标题旁的「一键巡检」。窗口打开时没有预选服务器。检查一台时，直接点选服务器即可。</li>
+<li>需要检查多台时，点击「多选」显示复选框。可逐台勾选、按分组选择或全选搜索结果。已选多台时退出多选会清空选择。</li>
+<li>核对目标和命令后，点击「授权并巡检」。Linux 基础巡检完成后，可在主机详情中连接并复查。新连接需要重新确认。</li>
+</ol>
 <h2 id="file-transfer">6. 文件传输：SFTP 与 QFTP</h2>
 <h3 id="61">6.1 打开方式</h3>
 <ul>
 <li><strong>侧边 SFTP 面板</strong>：连接 SSH 会话后按 <code>Ctrl+Shift+E</code> 或点击工具栏 SFTP 按钮，在窗口右侧打开；跟随当前活动的 SSH 标签页。</li>
-<li><strong>QFTP 独立窗口</strong>：工具栏的 QFTP 按钮按当前活动会话打开；标签右键「用 QFTP 打开」按该标签对应的服务器打开；文件菜单「打开 QFTP」打开 QFTP 首页/站点选择页。双栏文件管理器铺满整个窗口，不再与终端混排。QFTP 可单独建立并维护自己的 SSH / SFTP 站点列表（独立保存，不与 QShell 主会话列表互相同步），起始页与连接弹窗支持按分组浏览、搜索、快速连接、拖拽站点跨分组移动与拖拽分组排序；QFTP 支持多会话标签并存，切换标签保留目录与后台传输，关闭有传输任务的标签前会先确认；顶部与首页可直接输入 <code>user@host:端口</code> 快速连接。</li>
-<li><strong>堡垒机后的 SFTP（跳转目标）</strong>：在会话属性 → 连接 →「SFTP 跳转目标（可选）」选择保存有目标服务器凭据的 SSH 会话。终端仍登录堡垒机；打开 SFTP 时 QShell 通过当前 SSH 连接的 <code>direct-tcpip</code> 转发再连目标服务器，复用目标会话的主机、端口、用户名与已保存凭据（密码 / 私钥 / 键盘交互验证与主机密钥确认）。需堡垒机允许 TCP 转发，JumpServer / KoKo 等需开启转发；留空时仍连接当前会话主机。</li>
+<li><strong>QFTP 独立窗口</strong>：工具栏的 QFTP 按钮按当前活动会话打开；标签右键「用 QFTP 打开」按该标签对应的服务器打开；文件菜单「打开 QFTP」打开 QFTP 首页/站点选择页。双栏文件管理器铺满整个窗口，不再与终端混排。QFTP 可单独建立并维护自己的 SSH / SFTP 站点列表（独立保存，不与 Qshell 主会话列表互相同步），起始页与连接弹窗支持按分组浏览、搜索、快速连接、拖拽站点跨分组移动与拖拽分组排序；QFTP 支持多会话标签并存，切换标签保留目录与后台传输，关闭有传输任务的标签前会先确认；顶部与首页可直接输入 <code>user@host:端口</code> 快速连接。</li>
+<li><strong>堡垒机后的 SFTP（跳转目标）</strong>：在会话属性 → 连接 →「SFTP 跳转目标（可选）」选择保存有目标服务器凭据的 SSH 会话。终端仍登录堡垒机；打开 SFTP 时 Qshell 通过当前 SSH 连接的 <code>direct-tcpip</code> 转发再连目标服务器，复用目标会话的主机、端口、用户名与已保存凭据（密码 / 私钥 / 键盘交互验证与主机密钥确认）。需堡垒机允许 TCP 转发，JumpServer / KoKo 等需开启转发；留空时仍连接当前会话主机。</li>
 </ul>
 <h3 id="62">6.2 双栏文件管理基础</h3>
 <ul>
@@ -533,7 +538,7 @@
 <li><strong>其他布局</strong>：顶部分组栏、左侧会话栏可在查看菜单或设置中显示 / 收起；窗口置顶在查看菜单切换；关闭到托盘在设置 → 终端中开启。</li>
 </ul><h2 id="security">10. 设置与数据安全</h2>
 <h3 id="101">10.1 数据目录</h3>
-<p>Qshell 的数据默认保存在 <code>%APPDATA%\QShell</code>（可在 设置 → 数据与安全 中查看或更改）：</p>
+<p>Qshell 的数据默认保存在 <code>%APPDATA%\Qshell</code>（可在 设置 → 数据与安全 中查看或更改）：</p>
 <table>
 <thead>
 <tr>
@@ -719,9 +724,9 @@
 </tbody>
 </table>
 <p>示例：</p>
-<pre><code class="language-powershell">QShell.exe --connect ssh://deploy@192.168.1.20:2222
-QShell.exe --qftp
-QShell.exe --open-session s-xxxxxxxx
+<pre><code class="language-powershell">Qshell.exe --connect ssh://deploy@192.168.1.20:2222
+Qshell.exe --qftp
+Qshell.exe --open-session s-xxxxxxxx
 </code></pre>
 <h2 id="faq">13. 常见问题（FAQ）</h2>
 <h3 id="q1-ssh">Q1：第一次连接 SSH 提示「主机密钥未验证」怎么办？</h3>
@@ -729,9 +734,9 @@ QShell.exe --open-session s-xxxxxxxx
 <h3 id="q2">Q2：连接时提示没有共同算法或老服务器连不上？</h3>
 <p>Qshell 已放开算法兼容（含国密 SM2 / SM3 / SM4、1024 位 DH-GEX、CBC、3DES、hmac-md5、ssh-rsa、ssh-dss 等），若仍失败请展开错误信息，其中会列出服务器提供的算法；确认服务器地址与端口是否正确。</p>
 <h3 id="q3">Q3：保存的会话、设置放在哪里？升级会丢吗？</h3>
-<p>保存在 <code>%APPDATA%\QShell</code>（或你更改后的数据目录）。覆盖安装、升级与卸载都不会删除该目录；升级前仍建议在 设置 → 数据与安全 中查看数据目录位置并定期备份。</p>
+<p>保存在 <code>%APPDATA%\Qshell</code>（或你更改后的数据目录）。覆盖安装、升级与卸载都不会删除该目录；升级前仍建议在 设置 → 数据与安全 中查看数据目录位置并定期备份。</p>
 <h3 id="q4">Q4：桌面快捷方式叫什么？升级后为什么没有出现两个快捷方式？</h3>
-<p>新版快捷方式名称为 <strong>Qshell</strong>（<code>Qshell.lnk</code>）。从旧版升级时安装程序会自动替换原来的 <code>QShell.lnk</code>，不会留下重复项；卸载时会同时清理新旧名称。</p>
+<p>升级时安装程序会将旧快捷方式替换为 Qshell，卸载时会同时清理新旧快捷方式。</p>
 <h3 id="q5-sftp-pro">Q5：为什么有些 SFTP / 分屏 / 端口转发功能提示需要 Pro？</h3>
 <p>免费版可使用终端会话、会话管理、快速连接与 6 套精品主题、8 套独立终端配色；多标签分屏、广播输入、SFTP 文件传输与端口转发属于 Pro 功能。首次启动赠送 14 天 Pro 体验，到期自动回到免费版，不影响终端基础使用。可在 关于 → 激活专用页 中查看状态或激活授权。</p>
 <h3 id="q6sftp-qftp">Q6：SFTP / QFTP 里大文件传输中断了怎么办？</h3>
@@ -747,7 +752,7 @@ QShell.exe --open-session s-xxxxxxxx
 <h3 id="q11">Q11：忘记锁定密码怎么办？</h3>
 <p>锁定终端仅遮挡当前窗口并保持连接，不保存可恢复的明文密码；如忘记解锁密码，可关闭 Qshell 进程后重新启动（会话不会丢失，已保存凭据仍由系统 DPAPI 保护）。</p>
 <h3 id="q12macos">Q12：macOS 版从哪里获取？</h3>
-<p>v1.5.100 已同步发布 macOS 通用版 <code>QShell-v1.5.100-macos-universal.zip</code>（Apple Silicon + Intel），可从 GitHub Releases 或 <a href="https://gitee.com/liwq12/qshell/releases/tag/v1.5.100">Gitee 国内镜像</a>下载；后续版本 macOS 版仍按需发布，加 QQ 群 747478069 联系作者。</p>
+<p>在<a href="index.html#download">官网下载页</a>选择「下载 macOS 通用版」。v1.5.102 支持 Apple Silicon 与 Intel，同页提供 SHA-256 校验文件。</p>
 <h2 id="pro">14. 免费版、Pro 授权与获取支持</h2>
 <h3 id="141">14.1 版本对比</h3>
 <table>
@@ -793,12 +798,20 @@ QShell.exe --open-session s-xxxxxxxx
 <li><strong>QQ 交流群：747478069</strong>（扫码或搜索群号加入；使用问题、版本更新、功能建议与 Pro 授权欢迎进群交流）。</li>
 <li><strong>微信群：Qshell交流群</strong>（扫描<a href="wechat.html">官方微信群入群页</a>加入；二维码有效期至 12 月 29 日，过期请加 QQ 群联系作者更新）。</li>
 <li><strong>GitHub Releases</strong>：获取最新安装包、SHA-256 校验值与更新日志。</li>
-<li><strong>Gitee 国内镜像</strong>：<code>https://gitee.com/liwq12/qshell/releases</code>（v1.5.100 已同步）。</li>
-<li>
-<li>反馈问题时建议附上：Qshell 版本号（关于 → 软件介绍，或标题栏版本徽标）、Windows 版本、协议与目标设备类型、完整错误提示或相关日志片段（请勿发送密码、私钥或未脱敏的敏感信息）。</li>
-</li>
+<li><a href="https://gitee.com/liwq12/qshell/releases">Gitee 国内镜像</a>提供已同步的版本，下载前请核对版本号。</li>
+<li>反馈问题时请附上 Qshell 版本号、操作系统版本、协议、目标设备类型与已脱敏的错误提示或日志。请勿发送密码或私钥。</li>
 </ul>
-<h2 id="changelog">15. 版本与更新</h2><p>本手册对应 <strong>Qshell v1.5.100</strong>。本版新增命令面板、多目标快速命令模板、生产环境发送确认与连接诊断。SSH 隧道可在当前面板保存为永久规则。AI 助手提供巡检和逐轮审批的只读自动排查预览。Windows 与 macOS 已发布至 GitHub 与 Gitee。</p></article>
+<h2 id="changelog">15. 版本与更新</h2>
+<h3 id="v15102">v1.5.102 · 自然语言排查与一键巡检</h3>
+<p>2027-01-01 · Windows 与 macOS · <a href="https://github.com/flyinggood/QShell/releases/tag/v1.5.102">GitHub Releases</a></p>
+<ul>
+<li>AI 助手支持用自然语言预览检查计划。改写问题即可调整检查方向。窄窗口中可以核对命令和保留草稿，过期的修复方案需要重新确认。</li>
+<li>「一键巡检」移至「会话管理器」标题旁。先打开巡检窗口，再选择服务器。点击「多选」才显示复选框。</li>
+<li>撰写栏和多行粘贴可核对发送目标。导入 Xshell 会话时可以检查分组与认证状态。</li>
+<li>修复 QFTP 续传记录清理和远程文件首次保存的问题。</li>
+</ul>
+<h3 id="v15101">v1.5.101 · 会话导入与命令发送</h3>
+<p>2026-12-31 · Windows 版。改进 Xshell 导入预览和交换机退出识别。撰写栏可选择发送目标，多行粘贴支持发送前编辑。界面品牌统一为 Qshell。</p></article>
 </main>
 </div>
 <footer class="site-footer">
@@ -812,7 +825,7 @@ QShell.exe --open-session s-xxxxxxxx
 <a href="https://gitee.com/liwq12/qshell" rel="noopener" target="_blank">Gitee 镜像</a>
 <a href="index.html#pro">交流群</a>
 </div>
-<div class="footer-copy"><span>© 2026 Qshell · 终端工作台</span><span>本手册对应 Qshell v1.5.100</span></div>
+<div class="footer-copy"><span>© 2026 Qshell · 终端工作台</span><span>本手册对应 Qshell v1.5.102</span></div>
 </div>
 </footer>
 <button aria-label="回到顶部" class="back-top" id="backTop" title="回到顶部" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 19V5m0 0-5 5m5-5 5 5"></path></svg></button>
