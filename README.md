@@ -10,11 +10,11 @@ Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端�
 
 ## 下载
 
-前往 **[Releases](../../releases/latest)** 下载最新版本（当前 v1.5.102，Windows + macOS）：
+前往 **[Releases](../../releases/latest)** 下载最新版本（当前 v1.5.103，Windows + macOS）：
 
 | 文件 | 说明 |
 |---|---|
-| `QShell-Setup-v1.5.102.exe` | Windows 图形安装程序（按用户安装，无需管理员权限，支持应用内在线更新） |
+| `QShell-Setup-v1.5.103.exe` | Windows 图形安装程序（按用户安装，无需管理员权限，支持应用内在线更新） |
 | `QShell.exe` | Windows 便携版，下载即用 |
 | `QShell-v1.5.102-macos-universal.zip` | macOS 通用版（Apple Silicon + Intel，解压后运行 `QShell.app`，临时签名，未经 Apple 公证） |
 | `QShell-v1.5.102-macos-universal.zip.sha256` | macOS 通用版 SHA-256 校验值 |
@@ -128,6 +128,12 @@ Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端�
 感谢每一位提交代码、参与测试和提出建议的同行者，也欢迎更多朋友来 GitHub 参与 Qshell。
 
 ## 更新日志
+
+### v1.5.103
+
+本版 AI 助手支持在当前模型处切换已保存的模型或本地规则；「设置 → AI 模型」可新增、修改和删除配置，进行中的任务不能混用模型；OpenSSH、PuTTY、CSV、资源包和 Xshell 导入预览均可选择目标分组；Xshell 支持逐行调整分组并阻止同组重名；本地 Shell 新增内置 telnet、nc 和 mtr：telnet 与 nc 可直接进入连接，mtr 提供 TCP 连通性与延迟采样，无需本机安装；已连接会话的标签悬浮提示只显示会话名称，连接或重连时再显示简短状态；从工具菜单和界面中移除网络工具箱入口；一键巡检沿用侧栏已选会话，分组计数支持快速全选，多选与搜索折叠分别处理；精简软件介绍和软件更新区域，窄窗口及深浅主题下的按钮与状态信息更紧凑。
+
+[浏览终端背景社区](https://flyinggood.github.io/QShell/backgrounds.html) · [查看使用手册](https://flyinggood.github.io/QShell/manual.html)
 
 ### v1.5.102
 
