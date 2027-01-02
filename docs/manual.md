@@ -1,6 +1,6 @@
 # Qshell 使用手册
 
-> **适用版本：v1.5.108** · 更新日期：2027-01-02 · 适用平台：Windows 10 / 11 与 macOS 12+ 通用版
+> **适用版本：v1.5.109** · 更新日期：2027-01-02 · 适用平台：Windows 10 / 11 与 macOS 12+ 通用版
 
 Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH、Telnet、RLogin、串口、本地 Shell（含 WSL）、AWS SSM、SFTP / QFTP 文件传输、端口转发、ZMODEM 传输、多标签分屏与广播输入放进一个轻量的原生窗口里。本手册按「装好就能用」的顺序编写，既适合第一次接触 Qshell 的用户，也适合作为日常查阅的速查文档。
 
@@ -17,18 +17,18 @@ Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH
 
 ### 1.2 安装
 
-从[官网下载页](index.html#download)、[GitHub Releases](https://github.com/flyinggood/QShell/releases/tag/v1.5.108) 或 [Gitee 国内镜像](https://gitee.com/liwq12/qshell/releases/tag/v1.5.108) 下载 v1.5.108。
+从[官网下载页](index.html#download)、[GitHub Releases](https://github.com/flyinggood/QShell/releases/tag/v1.5.109) 或 [Gitee 国内镜像](https://gitee.com/liwq12/qshell/releases/tag/v1.5.109) 下载 v1.5.109。
 
 **Windows 安装版**
 
-1. 下载 `QShell-Setup-v1.5.108.exe`，可用同页的 `SHA256SUMS.txt` 核对文件。
+1. 下载 `QShell-Setup-v1.5.109.exe`，可用同页的 `SHA256SUMS.txt` 核对文件。
 2. 双击安装程序，按向导确认安装位置，选择是否创建桌面与开始菜单快捷方式。需要串口校准时可附加安装 serialcal.exe。
 3. 点击「开始安装」，完成后可立即启动 Qshell。
 4. 从旧版升级时直接覆盖安装即可，向导会保留会话、设置与密钥，并更新旧快捷方式。
 
 **Windows 便携版**下载后双击 `QShell.exe`，首次运行会自动创建数据目录。
 
-**macOS 通用版**支持 Apple Silicon 和 Intel。下载 [QShell-v1.5.108-macos-universal.zip](https://github.com/flyinggood/QShell/releases/download/v1.5.108/QShell-v1.5.108-macos-universal.zip) 和 [SHA-256 校验文件](https://github.com/flyinggood/QShell/releases/download/v1.5.108/QShell-v1.5.108-macos-universal.zip.sha256)。将两个文件放在同一目录，在该目录运行 `shasum -a 256 -c QShell-v1.5.108-macos-universal.zip.sha256`。看到 `OK` 后解压，将 `QShell.app` 拖入「应用程序」。应用采用临时签名，未经 Apple 公证。
+**macOS 通用版**支持 Apple Silicon 和 Intel。下载 [QShell-v1.5.109-macos-universal.zip](https://github.com/flyinggood/QShell/releases/download/v1.5.109/QShell-v1.5.109-macos-universal.zip) 和 [SHA-256 校验文件](https://github.com/flyinggood/QShell/releases/download/v1.5.109/QShell-v1.5.109-macos-universal.zip.sha256)。将两个文件放在同一目录，在该目录运行 `shasum -a 256 -c QShell-v1.5.109-macos-universal.zip.sha256`。看到 `OK` 后解压，将 `QShell.app` 拖入「应用程序」。应用采用临时签名，未经 Apple 公证。
 
 ### 1.3 第一次打开
 
@@ -89,7 +89,9 @@ Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH
 
 - 左侧边栏的「+」或分组右键可新建分组；分组名支持双击、铅笔按钮或右键菜单重命名。
 - 侧栏顶部搜索框按名称、主机、用户名、标签或系统类型实时过滤会话；`Ctrl+Shift+P` 可聚焦搜索。
-- 点击工具栏「会话管理器」或按 `Ctrl+Shift+O` 打开会话管理器弹窗：支持分组标签筛选、`Alt+←/→` 切换分组、`↑/↓` 选择会话、右键管理连接。按 `Enter`（或鼠标单击、`Shift+Enter`）始终在**新建标签页**连接所选会话，即使该会话已经打开；按 `Ctrl+Enter`（macOS 为 `Cmd+Enter`，或按住 `Ctrl/Cmd` 单击）切换到该会话已打开的窗格。
+- 点击工具栏「会话管理器」或按 `Ctrl+Shift+O`。分组默认收起，点击分组名逐级展开，也可点击「全部展开」或「全部收起」。新建分组后会自动定位到该目录。
+- 在搜索框输入关键词，匹配的分组会自动展开。按 `Alt+←/→` 切换分组，按 `↑/↓` 选择会话。
+- 单击主机选中，双击或按 `Enter`、`Shift+Enter` 在新标签页连接。要切换到已连接的窗格，按 `Ctrl+Enter`（macOS 上按 `Cmd+Enter`），或按住 `Ctrl`（macOS 上按 `Cmd`）双击主机。
 - 右键会话可新建、编辑、复制、移动到其他分组、删除或导出。
 - 标签右键「添加到分组栏」可把当前标签加入顶部分组栏的「分组栏链接」区域（已添加时菜单显示「取消收藏」）；链接 chip 单击直接打开对应会话，悬停显示 `×` 可取消收藏，右键菜单也可「取消收藏」，也可把链接 chip 拖到分组芯片上移动分组。
 - 顶部分组栏支持重命名、删除分组与在该组新建会话。
@@ -389,7 +391,7 @@ Qshell 的数据默认保存在 `%APPDATA%\Qshell`（可在 设置 → 数据与
 | 新建本地 Shell | `Ctrl+Shift+T` |
 | 快速连接 | `Ctrl+K` |
 | 搜索会话 | `Ctrl+Shift+P` |
-| 会话管理器（分组选择；`Enter` 新建标签连接，`Ctrl+Enter` 切换已连接窗格） | `Ctrl+Shift+O` |
+| 打开会话管理器（双击或按 `Enter` 新建连接，`Ctrl+Enter` 切换到已连接的窗格） | `Ctrl+Shift+O` |
 | 关闭当前标签 | `Ctrl+W`（终端内默认删词，可在设置关闭） |
 | 重命名标签页 | `F2` |
 | 下一个 / 上一个标签 | `Ctrl+Tab` / `Ctrl+Shift+Tab`、`Ctrl+PgDown` / `Ctrl+PgUp` |
@@ -491,6 +493,13 @@ Qshell 已放开算法兼容（含国密 SM2 / SM3 / SM4、1024 位 DH-GEX、CBC
 - 反馈问题时请附上 Qshell 版本号、操作系统版本、协议、目标设备类型与已脱敏的错误提示或日志。请勿发送密码或私钥。
 
 ## 15. 版本与更新
+
+### <a id="v15109"></a>v1.5.109 · 会话管理器分组折叠与双击连接
+
+2027-01-02 · Windows 与 macOS · [GitHub Releases](https://github.com/flyinggood/QShell/releases/tag/v1.5.109) · [Gitee 国内镜像](https://gitee.com/liwq12/qshell/releases/tag/v1.5.109)
+- 分组默认收起，可逐级展开或一键展开、收起全部分组。新建分组后自动定位到该目录，空分组也会显示。
+- 单击主机只选中，双击或按 `Enter` 在新标签页连接。按 `Ctrl+Enter`（macOS 上按 `Cmd+Enter`）切换到已连接的窗格。
+- 搜索时自动展开匹配的目录，隐藏放大镜图标。搜索框下方的分组按钮栏已移除。
 
 ### <a id="v15108"></a>v1.5.108 · 会话管理器回车新建连接
 
