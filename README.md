@@ -10,11 +10,11 @@ Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端�
 
 ## 下载
 
-前往 **[Releases](../../releases/latest)** 下载最新版本（当前 v1.5.106，Windows + macOS）：
+前往 **[Releases](../../releases/latest)** 下载最新版本（当前 v1.5.107，Windows + macOS）：
 
 | 文件 | 说明 |
 |---|---|
-| `QShell-Setup-v1.5.106.exe` | Windows 图形安装程序（按用户安装，无需管理员权限，支持应用内在线更新） |
+| `QShell-Setup-v1.5.107.exe` | Windows 图形安装程序（按用户安装，无需管理员权限，支持应用内在线更新） |
 | `QShell.exe` | Windows 便携版，下载即用 |
 | `serialcal.exe` | 串口帧格式 / 波特率校准工具（Windows，配合 RS232 / 串口设备使用） |
 | `SHA256SUMS.txt` | 以上 Windows 文件的 SHA-256 校验值 |
@@ -127,6 +127,12 @@ Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端�
 感谢每一位提交代码、参与测试和提出建议的同行者，也欢迎更多朋友来 GitHub 参与 Qshell。
 
 ## 更新日志
+
+### v1.5.107
+
+本版 工具栏将新建连接与会话管理器拆分为两个清晰按钮；会话管理器改为独立弹窗，支持搜索、分组和连接管理；打开和关闭弹窗同步按钮状态，并统一快捷键与帮助文案。
+
+[浏览终端背景社区](https://flyinggood.github.io/QShell/backgrounds.html) · [查看使用手册](https://flyinggood.github.io/QShell/manual.html)
 
 ### v1.5.106
 
