@@ -18,12 +18,12 @@ Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端�
 | `QShell.exe` | Windows 便携版，下载即用 |
 | `serialcal.exe` | 串口帧格式 / 波特率校准工具（Windows，配合 RS232 / 串口设备使用） |
 | `SHA256SUMS.txt` | 以上 Windows 文件的 SHA-256 校验值 |
-| `QShell-v1.5.105-macos-universal.zip` | macOS Apple Silicon + Intel 通用版 |
-| `QShell-v1.5.105-macos-universal.zip.sha256` | macOS 通用版 SHA-256 校验值 |
+| `QShell-v1.5.106-macos-universal.zip` | macOS Apple Silicon + Intel 通用版 |
+| `QShell-v1.5.106-macos-universal.zip.sha256` | macOS 通用版 SHA-256 校验值 |
 
 - Windows 10 / 11，需要系统自带的 WebView2 运行时。
 - macOS 12 及以上版本支持 Apple Silicon 和 Intel。解压后将 `QShell.app` 拖入「应用程序」。应用采用临时签名，未经 Apple 公证。
-- [Gitee 国内镜像](https://gitee.com/liwq12/qshell/releases/tag/v1.5.105)提供同版本的安装包和 SHA-256 校验文件。
+- [Gitee 国内镜像](https://gitee.com/liwq12/qshell/releases/tag/v1.5.106)提供同版本的安装包和 SHA-256 校验文件。
 - 安装 v1.5.0 及以上版本后，可在「关于 → 软件介绍」中检查并一键升级到新版本；从 v1.5.63 起，GitHub 不可达时会尝试 Gitee 国内镜像（镜像仅包含已同步版本，未完成同版本校验时不会降级覆盖）。
 
 ## 功能一览
@@ -130,7 +130,7 @@ Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端�
 
 ### v1.5.106
 
-本版 分屏按钮点击后直接创建左右布局，右侧箭头可选择上下布局；分屏后新建本地终端会追加到当前工作区，不再打开独立窗口；收敛分屏标题栏、焦点提示和拖拽引导视觉，减少重复控件；新增分屏架构说明与当前工作区新增终端回归用例。
+点击「分屏」即可左右分屏，右侧箭头可选择上下分屏。分屏后，点击窗格顶部的「+」即可在当前工作区新建本地终端。
 
 [浏览终端背景社区](https://flyinggood.github.io/QShell/backgrounds.html) · [查看使用手册](https://flyinggood.github.io/QShell/manual.html)
 
