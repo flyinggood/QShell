@@ -18,7 +18,7 @@
 <a aria-label="Qshell 首页" class="brand-link" href="index.html">
 <img alt="" src="assets/site/appicon.png"/>
 <b>Qshell</b>
-<small>v1.5.109</small>
+<small>v1.5.110</small>
 </a>
 <nav aria-label="主导航" class="site-nav" data-site-nav="">
 <a href="index.html#features">功能</a>
@@ -49,7 +49,7 @@
 <h1>Qshell 使用手册</h1>
 <p class="sub">从安装、第一个 SSH 会话，到 QFTP 断点续传、AWS SSM、端口转发与效率技巧，一份手册覆盖日常使用的全部关键操作。</p>
 <div class="manual-meta">
-<span class="pill accent">适用版本 v1.5.109</span>
+<span class="pill accent">适用版本 v1.5.110</span>
 <span class="pill">Windows 10 / 11</span>
 <span class="pill">约 20 分钟阅读</span>
 <button class="pill btn-like" data-print="" type="button">打印 / 另存为 PDF</button>
@@ -109,7 +109,7 @@
 <li><a href="#510-zmodem-xmodem-ymodem">5.10 ZMODEM / XMODEM / YMODEM</a></li>
 <li><a href="#511-notes">5.11 笔记便签</a></li>
 <li><a href="#command-palette">5.12 命令面板与发送确认</a></li>
-<li><a href="#ai-assistant">5.13 AI 助手与只读排查</a></li>
+<li><a href="#ai-assistant">5.13 AI 助手与命令审批</a></li>
 <li><a href="#inspection">5.14 一键巡检</a></li>
 </ul>
 </li>
@@ -179,7 +179,7 @@
 <article class="manual-article">
 <h1 id="qshell">Qshell 使用手册</h1>
 <blockquote>
-<p><strong>适用版本：v1.5.109</strong> · 更新日期：2027-01-02 · 适用平台：Windows 10 / 11 与 macOS 12+ 通用版</p>
+<p><strong>适用版本：v1.5.110</strong> · 更新日期：2027-01-03 · 适用平台：Windows 10 / 11 与 macOS 12+ 通用版</p>
 </blockquote>
 <p>Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH、Telnet、RLogin、串口、本地 Shell（含 WSL）、AWS SSM、SFTP / QFTP 文件传输、端口转发、ZMODEM 传输、多标签分屏与广播输入放进一个轻量的原生窗口里。本手册按「装好就能用」的顺序编写，既适合第一次接触 Qshell 的用户，也适合作为日常查阅的速查文档。</p>
 <h2 id="quick-start">1. 快速开始</h2>
@@ -211,16 +211,16 @@
 </tbody>
 </table>
 <h3 id="12">1.2 安装</h3>
-<p>从<a href="index.html#download">官网下载页</a>、<a href="https://github.com/flyinggood/QShell/releases/tag/v1.5.109">GitHub Releases</a> 或 <a href="https://gitee.com/liwq12/qshell/releases/tag/v1.5.109">Gitee 国内镜像</a> 下载 v1.5.109。</p>
+<p>从<a href="index.html#download">官网下载页</a>或 <a href="https://github.com/flyinggood/QShell/releases/tag/v1.5.110">GitHub Releases</a> 下载 v1.5.110。</p>
 <p><strong>Windows 安装版</strong></p>
 <ol>
-<li>下载 <code>QShell-Setup-v1.5.109.exe</code>，可用同页的 <code>SHA256SUMS.txt</code> 核对文件。</li>
+<li>下载 <code>QShell-Setup-v1.5.110.exe</code>，可用同页的 <code>SHA256SUMS.txt</code> 核对文件。在 PowerShell 中运行 <code>Get-FileHash .\QShell-Setup-v1.5.110.exe -Algorithm SHA256</code>，将结果与安装包对应的校验值比对。</li>
 <li>双击安装程序，按向导确认安装位置，选择是否创建桌面与开始菜单快捷方式。需要串口校准时可附加安装 serialcal.exe。</li>
 <li>点击「开始安装」，完成后可立即启动 Qshell。</li>
 <li>从旧版升级时直接覆盖安装即可，向导会保留会话、设置与密钥，并更新旧快捷方式。</li>
 </ol>
 <p><strong>Windows 便携版</strong>下载后双击 <code>QShell.exe</code>，首次运行会自动创建数据目录。</p>
-<p><strong>macOS 通用版</strong>支持 Apple Silicon 和 Intel。下载 <a href="https://github.com/flyinggood/QShell/releases/download/v1.5.109/QShell-v1.5.109-macos-universal.zip">QShell-v1.5.109-macos-universal.zip</a> 和 <a href="https://github.com/flyinggood/QShell/releases/download/v1.5.109/QShell-v1.5.109-macos-universal.zip.sha256">SHA-256 校验文件</a>。将两个文件放在同一目录，在该目录运行 <code>shasum -a 256 -c QShell-v1.5.109-macos-universal.zip.sha256</code>。看到 <code>OK</code> 后解压，将 <code>QShell.app</code> 拖入「应用程序」。应用采用临时签名，未经 Apple 公证。</p>
+<p><strong>macOS 通用版</strong>支持 Apple Silicon 和 Intel。下载 <a href="https://github.com/flyinggood/QShell/releases/download/v1.5.110/QShell-v1.5.110-macos-universal.zip">QShell-v1.5.110-macos-universal.zip</a> 和 <a href="https://github.com/flyinggood/QShell/releases/download/v1.5.110/QShell-v1.5.110-macos-universal.zip.sha256">SHA-256 校验文件</a>。将两个文件放在同一目录，在该目录运行 <code>shasum -a 256 -c QShell-v1.5.110-macos-universal.zip.sha256</code>。看到 <code>OK</code> 后解压，将 <code>QShell.app</code> 拖入「应用程序」。应用采用临时签名，未经 Apple 公证。</p>
 <h3 id="13">1.3 第一次打开</h3>
 <p>第一次启动会显示欢迎页，提供「新建会话」「打开本地 Shell」「快速连接」三个入口；之后启动会直接进入上次的工作状态。你可以：</p>
 <ul>
@@ -259,7 +259,7 @@
 </tr>
 <tr>
 <td>侧边会话栏</td>
-<td>分组树管理保存的会话，支持搜索、分组栏快捷链接、双击打开、拖拽到分组、右键菜单与侧栏标题旁的「一键巡检」；按 <code>Ctrl+Shift+B</code> 或侧栏顶部收起按钮显示 / 收起</td>
+<td>分组树管理保存的会话，支持搜索、分组栏快捷链接、双击打开、拖拽到分组、右键菜单与会话列表上方的「一键巡检」；按 <code>Ctrl+Shift+B</code> 或侧栏顶部收起按钮显示 / 收起</td>
 </tr>
 <tr>
 <td>顶部分组栏</td>
@@ -446,17 +446,18 @@
 <li>在会话属性中标记生产环境，在快速命令设置中追加危险命令关键词。确认覆盖快速命令、撰写栏、粘贴、单次广播和脚本中的完整输入。逐键输入、自动登录和宏内部按键不经过整条命令检查。</li>
 <li>右键 SSH 会话可打开连接诊断。SSH 和 FTP 连接测试可查看各阶段耗时并导出脱敏报告。</li>
 </ul>
-<h3 id="ai-assistant">5.13 AI 助手与只读排查</h3>
+<h3 id="ai-assistant">5.13 AI 助手与命令审批</h3>
 <ol>
-<li>连接 Linux SSH 终端，打开工具栏中的「AI 助手」。试着输入「哪个进程最占内存」，再改成「哪个进程最占 CPU」。检查计划会随描述变化。输入期间只在本机匹配方向，不读取终端输出、不调用模型、不执行命令。</li>
-<li>按 Enter 发送，Shift + Enter 换行。如果只说「帮我排查」，发送后助手会在本机参考终端选区或本次连接的最近输出。计划更新后需要再次发送。无法判断方向时，请补充现象或报错。</li>
-<li>默认逐轮确认。核对目标、账号和命令后点击「批准本轮」，每轮最多三项。使用「一键授权」时，只有当前连接和对话内已核对的只读检查可以自动执行。重连、停止或新建对话后需要重新授权。</li>
-<li>收起侧栏会保留草稿，切换终端后已批准的任务仍可继续。打开「任务」查看进度，点击指标核对命令、输出和退出码。已发起的模型调用可能在后台继续并产生费用。</li>
-<li>只想收集证据时，可以写「最近访问很慢，先排查，不要修改任何配置」。修复需要单独审批。处理后点击「处理后复查」，对照原来的异常指标，并重试最初失败的业务操作。</li>
+<li>连接 Linux SSH 终端，打开工具栏的「AI 助手」，试着提问「哪个进程最占内存？」按 Enter 发送，按 Shift+Enter 换行。输入时不会调用模型、读取终端输出或执行命令。</li>
+<li>选好模型后，先核对提问，再点「发送给模型」。助手可以直接回答，也可以列出检查计划。终端历史和之前的对话不会自动发给模型。模型调用可能产生费用。</li>
+<li>需要现场检查时，核对 SSH 目标、账号和完整命令。对于内置检查，点「批准本轮」，每轮最多三项。对于通用命令，点「批准此命令」，每次只执行一条。预览仅限当前连接，五分钟内可用一次。请确认命令及其调用的工具没有意外副作用。</li>
+<li>点「AI 分析结果」核对问题和摘要。通用命令默认只附命令和执行状态。如需提供输出，点「附上命令输出节选」，删去敏感信息后再发送。模型建议补查时，点「核对补查计划」重新审批。</li>
+<li>不使用模型时可选「本地规则」。已选模型时也可点「使用本地计划」。本地排查默认逐轮确认。「一键授权」只适用于当前连接和对话中已授权的只读检查，重连、停止或新建对话后失效。AI 问答和补查仍需确认，修复需另行审批。</li>
+<li>收起侧栏会保留草稿，切换终端后已批准的任务可继续。点「任务」查看进度，点「记录」回看最近 5 轮已完成的问答。展开「执行记录」核对命令、输出和退出码。复制回答会保留 Markdown 格式，代码块右上角的按钮只复制代码。</li>
 </ol>
 <h3 id="inspection">5.14 一键巡检</h3>
 <ol>
-<li>点击左侧会话栏标题旁的「一键巡检」，或菜单「工具 → 一键巡检…」。窗口打开时没有预选服务器。检查一台时，直接点选服务器即可。</li>
+<li>点击左侧会话列表上方的「一键巡检」，或菜单「工具 → 一键巡检…」。从侧栏打开时会沿用已选的 Linux SSH 会话。检查一台时，直接点选服务器即可。</li>
 <li>需要检查多台时，点击「多选」显示复选框。可逐台勾选、按分组选择或全选搜索结果。已选多台时退出多选会清空选择。</li>
 <li>核对目标和命令后，点击「授权并巡检」。Linux 基础巡检完成后，可在主机详情中连接并复查。新连接需要重新确认。</li>
 </ol>
@@ -808,6 +809,15 @@ Qshell.exe --open-session s-xxxxxxxx
 <li>反馈问题时请附上 Qshell 版本号、操作系统版本、协议、目标设备类型与已脱敏的错误提示或日志。请勿发送密码或私钥。</li>
 </ul>
 <h2 id="changelog">15. 版本与更新</h2>
+<h3 id="v15110">v1.5.110 · AI 问答、命令审批与对话回看</h3>
+<p>2027-01-03 · Windows 与 macOS · <a href="https://github.com/flyinggood/QShell/releases/tag/v1.5.110">GitHub Releases</a></p>
+<ul>
+<li>AI 助手可回答知识问题，也可根据提问列出系统、服务、进程或磁盘检查计划，并依据结果继续补查。</li>
+<li>通用命令逐条审批，可自行决定是否向模型发送输出节选。</li>
+<li>最近 5 轮问答支持表格和代码块，回答与代码可以分别复制。</li>
+<li>调整会话列表上方的一键巡检、多选和收起按钮，改善窄侧栏的显示。</li>
+</ul>
+
 <h3 id="v15109">v1.5.109 · 会话管理器分组折叠与双击连接</h3>
 <p>2027-01-02 · Windows 与 macOS · <a href="https://github.com/flyinggood/QShell/releases/tag/v1.5.109">GitHub Releases</a> · <a href="https://gitee.com/liwq12/qshell/releases/tag/v1.5.109">Gitee 国内镜像</a></p>
 <ul>
@@ -885,7 +895,7 @@ Qshell.exe --open-session s-xxxxxxxx
 <a href="https://gitee.com/liwq12/qshell" rel="noopener" target="_blank">Gitee 镜像</a>
 <a href="index.html#pro">交流群</a>
 </div>
-<div class="footer-copy"><span>© 2026 Qshell · 终端工作台</span><span>本手册对应 Qshell v1.5.109</span></div>
+<div class="footer-copy"><span>© 2026 Qshell · 终端工作台</span><span>本手册对应 Qshell v1.5.110</span></div>
 </div>
 </footer>
 <button aria-label="回到顶部" class="back-top" id="backTop" title="回到顶部" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 19V5m0 0-5 5m5-5 5 5"></path></svg></button>

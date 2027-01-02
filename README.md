@@ -10,27 +10,27 @@ Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端�
 
 ## 下载
 
-前往 **[Releases](../../releases/latest)** 下载最新版本（当前 v1.5.109，Windows + macOS）：
+前往 **[Releases](../../releases/latest)** 下载最新版本（当前 v1.5.110，Windows + macOS）：
 
 | 文件 | 说明 |
 |---|---|
-| `QShell-Setup-v1.5.109.exe` | Windows 图形安装程序（按用户安装，无需管理员权限，支持应用内在线更新） |
+| `QShell-Setup-v1.5.110.exe` | Windows 图形安装程序（按用户安装，无需管理员权限，支持应用内在线更新） |
 | `QShell.exe` | Windows 便携版，下载即用 |
 | `serialcal.exe` | 串口帧格式 / 波特率校准工具（Windows，配合 RS232 / 串口设备使用） |
 | `SHA256SUMS.txt` | 以上 Windows 文件的 SHA-256 校验值 |
-| `QShell-v1.5.109-macos-universal.zip` | macOS 通用版（Apple Silicon + Intel） |
-| `QShell-v1.5.109-macos-universal.zip.sha256` | macOS 通用版 SHA-256 校验文件 |
+| `QShell-v1.5.110-macos-universal.zip` | macOS 通用版（Apple Silicon + Intel） |
+| `QShell-v1.5.110-macos-universal.zip.sha256` | macOS 通用版 SHA-256 校验文件 |
 
 - Windows 10 / 11，需要系统自带的 WebView2 运行时。
-- macOS 12 及以上版本支持 Apple Silicon 和 Intel。解压后将 `QShell.app` 拖入「应用程序」。应用采用临时签名，未经 Apple 公证。
-- [Gitee 国内镜像](https://gitee.com/liwq12/qshell/releases/tag/v1.5.109) 同步提供本版本的安装包与 SHA-256 校验文件。
+- macOS 12 及以上版本支持 Apple Silicon 和 Intel。解压后将 `QShell.app` 拖入「应用程序」。应用采用临时签名，未经 Apple 公证。把压缩包和校验文件放在同一目录，运行 `shasum -a 256 -c QShell-v1.5.110-macos-universal.zip.sha256` 核对。
+- [Gitee 国内镜像](https://gitee.com/liwq12/qshell/releases) 仅提供已同步的版本，请核对版本号。
 - 安装 v1.5.0 及以上版本后，可在「关于 → 软件介绍」中检查并一键升级到新版本；从 v1.5.63 起，GitHub 不可达时会尝试 Gitee 国内镜像（镜像仅包含已同步版本，未完成同版本校验时不会降级覆盖）。
 
 ## 功能一览
 
 ### AI 助手与巡检
-- 在 Linux SSH 终端中直接描述故障，核对只读检查计划后分轮执行。修复需另行授权。
-- 点击「会话管理器」旁的「一键巡检」选择服务器，点击「多选」可按分组或搜索结果批量选择。[查看操作步骤](https://flyinggood.github.io/QShell/manual.html#inspection)
+- 在 Linux SSH 终端提问，使用模型或本地规则。通用命令逐条批准，可回看最近 5 轮问答和执行记录。修复需另行授权。[查看 AI 助手指南](https://flyinggood.github.io/QShell/manual.html#ai-assistant)
+- 点击左侧会话列表上方的「一键巡检」选择服务器，点击「多选」可按分组或搜索结果批量选择。[查看操作步骤](https://flyinggood.github.io/QShell/manual.html#inspection)
 
 ### 会话与终端
 - 协议：SSH、Telnet、RLogin、串口（RS232 / USB 转串口）、本地 Shell（内置纯 Go 命令解释器，含 WSL 入口）、AWS SSM。
@@ -127,6 +127,12 @@ Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端�
 感谢每一位提交代码、参与测试和提出建议的同行者，也欢迎更多朋友来 GitHub 参与 Qshell。
 
 ## 更新日志
+
+### v1.5.110
+
+在 Linux SSH 会话中，AI 助手可以直接回答问题，也可以列出待核对的检查计划。通用命令需逐条批准，输出节选由你决定是否附上。可回看最近 5 轮问答，分别复制回答和代码。会话列表顶部重新排列了一键巡检、多选和收起按钮。
+
+[浏览终端背景社区](https://flyinggood.github.io/QShell/backgrounds.html) · [查看使用手册](https://flyinggood.github.io/QShell/manual.html)
 
 ### v1.5.109
 
