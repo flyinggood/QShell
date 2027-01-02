@@ -10,18 +10,20 @@ Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端�
 
 ## 下载
 
-前往 **[Releases](../../releases/latest)** 下载最新版本（当前 v1.5.107，Windows）：
+前往 **[Releases](../../releases/latest)** 下载最新版本（当前 v1.5.108，Windows + macOS）：
 
 | 文件 | 说明 |
 |---|---|
-| `QShell-Setup-v1.5.107.exe` | Windows 图形安装程序（按用户安装，无需管理员权限，支持应用内在线更新） |
+| `QShell-Setup-v1.5.108.exe` | Windows 图形安装程序（按用户安装，无需管理员权限，支持应用内在线更新） |
 | `QShell.exe` | Windows 便携版，下载即用 |
 | `serialcal.exe` | 串口帧格式 / 波特率校准工具（Windows，配合 RS232 / 串口设备使用） |
 | `SHA256SUMS.txt` | 以上 Windows 文件的 SHA-256 校验值 |
+| `QShell-v1.5.108-macos-universal.zip` | macOS 通用版（Apple Silicon + Intel） |
+| `QShell-v1.5.108-macos-universal.zip.sha256` | macOS 通用版 SHA-256 校验文件 |
 
 - Windows 10 / 11，需要系统自带的 WebView2 运行时。
-- macOS 版按需发布，加 QQ 群 [已隐藏敏感值] 联系作者。
-- [Gitee 国内镜像](https://gitee.com/liwq12/qshell/releases/tag/v1.5.107)提供同版本的 Windows 安装包和 SHA-256 校验文件。
+- macOS 12 及以上版本支持 Apple Silicon 和 Intel。解压后将 `QShell.app` 拖入「应用程序」。应用采用临时签名，未经 Apple 公证。
+- [Gitee 国内镜像](https://gitee.com/liwq12/qshell/releases/tag/v1.5.108) 同步提供本版本的安装包与 SHA-256 校验文件。
 - 安装 v1.5.0 及以上版本后，可在「关于 → 软件介绍」中检查并一键升级到新版本；从 v1.5.63 起，GitHub 不可达时会尝试 Gitee 国内镜像（镜像仅包含已同步版本，未完成同版本校验时不会降级覆盖）。
 
 ## 功能一览
@@ -125,6 +127,12 @@ Qshell 是一款面向工程师与运维人员的 Windows / macOS 桌面终端�
 感谢每一位提交代码、参与测试和提出建议的同行者，也欢迎更多朋友来 GitHub 参与 Qshell。
 
 ## 更新日志
+
+### v1.5.108
+
+本版 修复快速打开/会话管理器中已连接会话按回车只切换不新建的问题；回车（或 Shift+Enter）始终在新建标签页建立连接，Ctrl/Cmd+Enter 切换到已打开的窗格。
+
+[浏览终端背景社区](https://flyinggood.github.io/QShell/backgrounds.html) · [查看使用手册](https://flyinggood.github.io/QShell/manual.html)
 
 ### v1.5.107
 
