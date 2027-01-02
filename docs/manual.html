@@ -18,7 +18,7 @@
 <a aria-label="Qshell 首页" class="brand-link" href="index.html">
 <img alt="" src="assets/site/appicon.png"/>
 <b>Qshell</b>
-<small>v1.5.106</small>
+<small>v1.5.108</small>
 </a>
 <nav aria-label="主导航" class="site-nav" data-site-nav="">
 <a href="index.html#features">功能</a>
@@ -49,7 +49,7 @@
 <h1>Qshell 使用手册</h1>
 <p class="sub">从安装、第一个 SSH 会话，到 QFTP 断点续传、AWS SSM、端口转发与效率技巧，一份手册覆盖日常使用的全部关键操作。</p>
 <div class="manual-meta">
-<span class="pill accent">适用版本 v1.5.106</span>
+<span class="pill accent">适用版本 v1.5.108</span>
 <span class="pill">Windows 10 / 11</span>
 <span class="pill">约 20 分钟阅读</span>
 <button class="pill btn-like" data-print="" type="button">打印 / 另存为 PDF</button>
@@ -179,7 +179,7 @@
 <article class="manual-article">
 <h1 id="qshell">Qshell 使用手册</h1>
 <blockquote>
-<p><strong>适用版本：v1.5.106</strong> · 更新日期：2027-01-02 · 适用平台：Windows 10 / 11 与 macOS 12+ 通用版</p>
+<p><strong>适用版本：v1.5.108</strong> · 更新日期：2027-01-02 · 适用平台：Windows 10 / 11 与 macOS 12+ 通用版</p>
 </blockquote>
 <p>Qshell 是一款面向工程师与运维人员的桌面终端工作台：把 SSH、Telnet、RLogin、串口、本地 Shell（含 WSL）、AWS SSM、SFTP / QFTP 文件传输、端口转发、ZMODEM 传输、多标签分屏与广播输入放进一个轻量的原生窗口里。本手册按「装好就能用」的顺序编写，既适合第一次接触 Qshell 的用户，也适合作为日常查阅的速查文档。</p>
 <h2 id="quick-start">1. 快速开始</h2>
@@ -211,29 +211,29 @@
 </tbody>
 </table>
 <h3 id="12">1.2 安装</h3>
-<p>从<a href="index.html#download">官网下载页</a>、<a href="https://github.com/flyinggood/QShell/releases/tag/v1.5.106">GitHub Releases</a> 或 <a href="https://gitee.com/liwq12/qshell/releases/tag/v1.5.106">Gitee 国内镜像</a> 下载 v1.5.106。</p>
+<p>从<a href="index.html#download">官网下载页</a>、<a href="https://github.com/flyinggood/QShell/releases/tag/v1.5.108">GitHub Releases</a> 或 <a href="https://gitee.com/liwq12/qshell/releases/tag/v1.5.108">Gitee 国内镜像</a> 下载 v1.5.108。</p>
 <p><strong>Windows 安装版</strong></p>
 <ol>
-<li>下载 <code>QShell-Setup-v1.5.106.exe</code>，可用同页的 <code>SHA256SUMS.txt</code> 核对文件。</li>
+<li>下载 <code>QShell-Setup-v1.5.108.exe</code>，可用同页的 <code>SHA256SUMS.txt</code> 核对文件。</li>
 <li>双击安装程序，按向导确认安装位置，选择是否创建桌面与开始菜单快捷方式。需要串口校准时可附加安装 serialcal.exe。</li>
 <li>点击「开始安装」，完成后可立即启动 Qshell。</li>
 <li>从旧版升级时直接覆盖安装即可，向导会保留会话、设置与密钥，并更新旧快捷方式。</li>
 </ol>
 <p><strong>Windows 便携版</strong>下载后双击 <code>QShell.exe</code>，首次运行会自动创建数据目录。</p>
-<p><strong>macOS 通用版</strong>支持 Apple Silicon 和 Intel。下载 <a href="https://github.com/flyinggood/QShell/releases/download/v1.5.106/QShell-v1.5.106-macos-universal.zip">QShell-v1.5.106-macos-universal.zip</a> 和 <a href="https://github.com/flyinggood/QShell/releases/download/v1.5.106/QShell-v1.5.106-macos-universal.zip.sha256">SHA-256 校验文件</a>。将两个文件放在同一目录，在该目录运行 <code>shasum -a 256 -c QShell-v1.5.106-macos-universal.zip.sha256</code>。看到 <code>OK</code> 后解压，将 <code>QShell.app</code> 拖入「应用程序」。应用采用临时签名，未经 Apple 公证。</p>
+<p><strong>macOS 通用版</strong>支持 Apple Silicon 和 Intel。下载 <a href="https://github.com/flyinggood/QShell/releases/download/v1.5.108/QShell-v1.5.108-macos-universal.zip">QShell-v1.5.108-macos-universal.zip</a> 和 <a href="https://github.com/flyinggood/QShell/releases/download/v1.5.108/QShell-v1.5.108-macos-universal.zip.sha256">SHA-256 校验文件</a>。将两个文件放在同一目录，在该目录运行 <code>shasum -a 256 -c QShell-v1.5.108-macos-universal.zip.sha256</code>。看到 <code>OK</code> 后解压，将 <code>QShell.app</code> 拖入「应用程序」。应用采用临时签名，未经 Apple 公证。</p>
 <h3 id="13">1.3 第一次打开</h3>
 <p>第一次启动会显示欢迎页，提供「新建会话」「打开本地 Shell」「快速连接」三个入口；之后启动会直接进入上次的工作状态。你可以：</p>
 <ul>
-<li>点击 <strong>新建会话</strong> 打开会话编辑器，保存一条可复用的 SSH / Telnet / RLogin / 串口 / AWS SSM 连接；</li>
+<li>点击 <strong>新建连接</strong> 打开会话编辑器，保存一条可复用的 SSH / Telnet / RLogin / 串口 / AWS SSM 连接；</li>
 <li>在工具栏的 <strong>快速连接</strong> 输入框直接输入 <code>ssh root@192.168.1.10</code>、<code>telnet 10.0.0.1</code> 或 <code>ssh://user@host:2222</code> 回车；</li>
 <li>点击欢迎页的 <strong>打开本地 Shell</strong>，直接进入内置的本地 Shell（自动探测到的 WSL 发行版也会出现在会话列表与会话编辑器中）。</li>
 </ul>
 <h3 id="14">1.4 五分钟上手</h3>
 <ol>
-<li><strong>新建连接</strong>：顶部工具栏点「新建会话」，选择协议，填写主机、端口、用户名与认证方式。</li>
+<li><strong>新建连接</strong>：顶部工具栏点「新建连接」（或按 <code>Ctrl+Shift+N</code>），选择协议，填写主机、端口、用户名与认证方式。</li>
 <li><strong>保存并连接</strong>：点击「保存并连接」后，首次连接 SSH 会显示主机密钥指纹，确认后输入密码或完成认证。</li>
 <li><strong>打开文件面板</strong>：点击工具栏的 SFTP 按钮或按 <code>Ctrl+Shift+E</code>，右侧会出现 SFTP 双栏文件面板；也可在 SSH 会话上右键选择「用 QFTP 打开」打开独立文件传输窗口。</li>
-<li><strong>多标签与分屏</strong>　点击工具栏的「分屏」创建左右布局，或点右侧箭头选择上下布局。点击窗格顶部的 <code>+</code> 可在当前工作区新建本地终端。拖动分隔条可调整大小，双击恢复等分。</li>
+<li><strong>多标签与分屏</strong>　在菜单栏「终端」中选择「左右分屏」或「上下分屏」（也可右键标签选择分屏方向，或按住标签拖拽分屏）。点击窗格顶部的 <code>+</code> 可在当前工作区新建本地终端。拖动分隔条可调整大小，双击恢复等分。</li>
 <li><strong>调整外观</strong>：设置 → 外观可切换 6 套精品主题（3 套暗色：曜石黑、东京夜、复古暖棕；3 套亮色：云母白、琥珀晨光、雾紫），也可在「终端页面配色」或 查看 → 终端配色 中为终端单独选择 8 套独立配色，并可自定义强调色与竖线光标宽度。</li>
 </ol>
 <h2 id="ui-tour">2. 界面导览</h2>
@@ -255,11 +255,11 @@
 </tr>
 <tr>
 <td>工具栏</td>
-<td>新建会话（带下拉箭头）、快速连接、断开 / 重连、分屏、复制 / 粘贴、查找、广播、侧栏、快速命令、SFTP 与设置</td>
+<td>「新建连接」主按钮、会话管理器独立弹窗按钮（<code>Ctrl+Shift+O</code>）、快速连接输入框、重连 / 查找按钮与 QFTP 独立窗口入口</td>
 </tr>
 <tr>
 <td>侧边会话栏</td>
-<td>分组树管理保存的会话，支持搜索、分组栏快捷链接、双击打开、拖拽到分组、右键菜单；按 <code>Ctrl+Shift+B</code> 显示或收起，开关固定在顶部工具栏最左侧，打开 / 收起位置不变，不占用额外宽度、不遮挡终端</td>
+<td>分组树管理保存的会话，支持搜索、分组栏快捷链接、双击打开、拖拽到分组、右键菜单与侧栏标题旁的「一键巡检」；按 <code>Ctrl+Shift+B</code> 或侧栏顶部收起按钮显示 / 收起</td>
 </tr>
 <tr>
 <td>顶部分组栏</td>
@@ -285,7 +285,7 @@
 </table>
 <h2 id="sessions">3. 会话管理</h2>
 <h3 id="31">3.1 新建会话</h3>
-<p>点击工具栏「新建会话」或按 <code>Ctrl+Shift+N</code>，在会话编辑器中按步骤填写：</p>
+<p>点击工具栏「新建连接」或按 <code>Ctrl+Shift+N</code>，在会话编辑器中按步骤填写：</p>
 <ul>
 <li><strong>常规</strong>：会话名称、所属分组、标签、系统类型、描述、断线后自动重连；</li>
 <li><strong>连接</strong>：协议（SSH / Telnet / RLogin / 串口 / 本地 Shell / WSL / AWS SSM）、主机、端口、会话代理；</li>
@@ -307,6 +307,7 @@
 <ul>
 <li>左侧边栏的「+」或分组右键可新建分组；分组名支持双击、铅笔按钮或右键菜单重命名。</li>
 <li>侧栏顶部搜索框按名称、主机、用户名、标签或系统类型实时过滤会话；<code>Ctrl+Shift+P</code> 可聚焦搜索。</li>
+<li>点击工具栏「会话管理器」或按 <code>Ctrl+Shift+O</code> 打开会话管理器弹窗：支持分组标签筛选、<code>Alt+←/→</code> 切换分组、<code>↑/↓</code> 选择会话、右键管理连接。按 <code>Enter</code>（或鼠标单击、<code>Shift+Enter</code>）始终在<strong>新建标签页</strong>连接所选会话，即使该会话已经打开；按 <code>Ctrl+Enter</code>（macOS 为 <code>Cmd+Enter</code>，或按住 <code>Ctrl/Cmd</code> 单击）切换到该会话已打开的窗格。</li>
 <li>右键会话可新建、编辑、复制、移动到其他分组、删除或导出。</li>
 <li>标签右键「添加到分组栏」可把当前标签加入顶部分组栏的「分组栏链接」区域（已添加时菜单显示「取消收藏」）；链接 chip 单击直接打开对应会话，悬停显示 <code>×</code> 可取消收藏，右键菜单也可「取消收藏」，也可把链接 chip 拖到分组芯片上移动分组。</li>
 <li>顶部分组栏支持重命名、删除分组与在该组新建会话。</li>
@@ -453,7 +454,7 @@
 </ol>
 <h3 id="inspection">5.14 一键巡检</h3>
 <ol>
-<li>点击「会话管理器」标题旁的「一键巡检」。窗口打开时没有预选服务器。检查一台时，直接点选服务器即可。</li>
+<li>点击左侧会话栏标题旁的「一键巡检」，或菜单「工具 → 一键巡检…」。窗口打开时没有预选服务器。检查一台时，直接点选服务器即可。</li>
 <li>需要检查多台时，点击「多选」显示复选框。可逐台勾选、按分组选择或全选搜索结果。已选多台时退出多选会清空选择。</li>
 <li>核对目标和命令后，点击「授权并巡检」。Linux 基础巡检完成后，可在主机详情中连接并复查。新连接需要重新确认。</li>
 </ol>
@@ -617,7 +618,7 @@
 <td><code>Ctrl+Shift+P</code></td>
 </tr>
 <tr>
-<td>快速打开会话（按分组选择）</td>
+<td>会话管理器（分组选择；<code>Enter</code> 新建标签连接，<code>Ctrl+Enter</code> 切换已连接窗格）</td>
 <td><code>Ctrl+Shift+O</code></td>
 </tr>
 <tr>
@@ -805,6 +806,21 @@ Qshell.exe --open-session s-xxxxxxxx
 <li>反馈问题时请附上 Qshell 版本号、操作系统版本、协议、目标设备类型与已脱敏的错误提示或日志。请勿发送密码或私钥。</li>
 </ul>
 <h2 id="changelog">15. 版本与更新</h2>
+<h3 id="v15108">v1.5.108 · 会话管理器回车新建连接</h3>
+<p>2027-01-02 · Windows 与 macOS · <a href="https://github.com/flyinggood/QShell/releases/tag/v1.5.108">GitHub Releases</a></p>
+<ul>
+<li>修复会话管理器回车逻辑：对已连接会话按回车（或鼠标单击、Shift+Enter）现在会正常新建标签页连接，不再只切换到旧窗格。</li>
+<li>需要切换到已打开的窗格时，按 <code>Ctrl+Enter</code>（macOS 为 <code>Cmd+Enter</code>，或按住 Ctrl/Cmd 单击会话）。</li>
+<li>工具栏将「新建连接」与「会话管理器」拆分为两个独立入口（承接 v1.5.107），会话管理器弹窗支持分组筛选、搜索与右键管理。</li>
+<li>同步发布 Windows 安装版 / 便携版与 macOS 通用版（Apple Silicon + Intel），并在 GitHub Releases 与 Gitee 国内镜像同步上线。</li>
+</ul>
+
+<h3 id="v15107">v1.5.107 · 新建连接与会话管理器</h3>
+<p>2027-01-02 · Windows 正式版（macOS 随 v1.5.108 同步更新）</p>
+<ul>
+<li>工具栏将「新建连接」与「会话管理器」拆分为两个清晰按钮，会话管理器改为独立弹窗并支持右键管理连接。</li>
+</ul>
+
 <h3 id="v15106">v1.5.106 · 分屏工作区体验优化</h3>
 <p>2027-01-02 · Windows 与 macOS · <a href="https://github.com/flyinggood/QShell/releases/tag/v1.5.106">GitHub Releases</a></p>
 <ul>
@@ -859,7 +875,7 @@ Qshell.exe --open-session s-xxxxxxxx
 <a href="https://gitee.com/liwq12/qshell" rel="noopener" target="_blank">Gitee 镜像</a>
 <a href="index.html#pro">交流群</a>
 </div>
-<div class="footer-copy"><span>© 2026 Qshell · 终端工作台</span><span>本手册对应 Qshell v1.5.106</span></div>
+<div class="footer-copy"><span>© 2026 Qshell · 终端工作台</span><span>本手册对应 Qshell v1.5.108</span></div>
 </div>
 </footer>
 <button aria-label="回到顶部" class="back-top" id="backTop" title="回到顶部" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 19V5m0 0-5 5m5-5 5 5"></path></svg></button>
